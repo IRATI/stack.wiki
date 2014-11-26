@@ -1,0 +1,15 @@
+This section provides an overview of the software architecture and components of the IRATI prototype. For a more detailed explanation we direct the reader to [FP7 IRATI's](http://irati.eu) [D3.1](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.1-v1.0.pdf), [D3.2](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.2-v1.0.pdf) and [D3.3](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.3-bundle.zip). The software architecture of the IRATI prototype is shown in Figure 1. 
+
+![Figure 1. Main software components of the RINA implementation by the FP7 IRATI project](http://irati.eu/wp-content/uploads/2013/10/Untitled.png)
+
+The main components of the RINA implementation have been divided into four packages:
+
+1. **Daemons** (_rinad_). This package contains two types of daemons (OS Processes that run in the background), implemented in C++.
+   * **IPC Manager Daemon** (_rinad/ipcm_). The IPC Manager Daemon is the core of IPC Management in the system, acting both as the manager of IPC Processes and a broker between applications and IPC Processes (enforcing access rights, mapping flow allocation or application registration requests to the right IPC Processes, etc.)
+   * **IPC Process Daemon**  (_rinad/ipcp_). The IPC Process Daemons (one per running IPC Process in the system) implement the layer management components of an IPC Process (enrollment, flow allocation, PDU Forwarding table generation or distributed resource allocation functions).
+
+2. **Librina** (_librina_). The librina package contains all the IRATI stack libraries that have been introduced to abstract from the user all the kernel interactions (such as syscalls and Netlink details). Librina provides its functionalities to user-space RINA programs via scripting language extensions or statically/dynamically linkable libraries (i.e. for C/C++ programs). Librina is more a framework/middleware than a library: it has its own memory model (explicit, no garbage collection), its execution model is event-driven and it uses concurrency mechanics (its own threads) to do part of its work.
+
+3. **Kernel components** (_linux/net/rina_). The kernel contains the implementation of the data transfer / data transfer control components of normal IPC Processes as well as the implementation of shim DIFs - which usually need to access functionality only available at the kernel. The Kernel IPC Manager (KIPCM) manages the lifetime (creation, destruction, monitoring) of the other component instances in the kernel, as well as its configuration. It also provides coordination at the boundary between the different IPC processes.
+
+4. **Test applications and tools** (_rina-tools_). This package contains test applications and tools to test and debug the RINA Prototype. Right now the rina-tools package contains the rina-echo-time application, which can work both in “echo” (ping-like behavior between two application instances) or “performance” mode (iperf-like behaviour).
