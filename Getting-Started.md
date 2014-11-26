@@ -1,7 +1,7 @@
-## How to install the IRATI stack
+# How to install the IRATI stack
 The IRATI stack should run on all GNU/Linux OS platforms, if it does not, please file a [bug report](https://github.com/IRATI/stack/issues/new).
 
-### How to install the stack in Debian/Linux 7.0 (wheezy)
+## How to install the stack in Debian/Linux 7.0 (wheezy)
 For the kernel parts, the following packages are required:
 * kernel-package
 * libncurses5-dev
@@ -44,7 +44,7 @@ Alternatively, you can install the kernel manually. To compile and install the k
 
 Afterwards, run the `install-user-from-scratch` script to install the user-space parts.
 
-## Running the IRATI stack
+# Running the IRATI stack
 First the appropriate kernel space components have to be modprobed. If you want to use a normal IPC process use:
 
 `modprobe normal-ipc`
@@ -64,3 +64,12 @@ Each one can be loaded with the correct command:
 * `modprobe shim-hv`
 
 Next, the IPC Manager (IPCM) has to be started in userspace, which is the local management agent. The IPCM needs some configuration information.
+
+## Configuring the stack via the IPC Manager
+There are two ways of configuring the IPC Manager, either by using a configuration file, which is written in JSON, or by telnetting to a console after the IPCM has started.
+
+### The JSON configuration file
+For an example of different JSON configuration files, you can take a look in [tests/conf](https://github.com/IRATI/stack/tree/master/tests/conf). The configuration file has the following parts:
+
+    this is code
+    oh yeah
