@@ -17,3 +17,13 @@ IRATI was initially developed by the [FP7 IRATI project](http://irati.eu) and is
 * Sander Vrijders ([@sandervrijders](http://github.com/sandervrijders)) - Ghent University/iMinds, BE
 * Vincenzo Maffione ([@vmaffione](http://github.com/vmaffione)) - Nextworks s.r.l., IT
 
+### License
+**librina**: See [librina/LICENSE](https://github.com/IRATI/stack/blob/master/librina/LICENSE) for the main license (LGPL). See [librina/LICENSE-protobuf](https://github.com/IRATI/stack/blob/master/librina/LICENSE-protobuf) for the protocol buffers license.
+
+**linux**: See [linux/COPYNG](https://github.com/IRATI/stack/blob/master/linux/COPYING) for the Linux kernel license (GPL).
+
+**rina-tools**: See [rina-tools/LICENSE](https://github.com/IRATI/stack/blob/master/rina-tools/LICENSE) for the license (GPL).
+
+**rinad**: See [rinad/LICENSE](https://github.com/IRATI/stack/blob/master/rinad/LICENSE) for the main license (GPL). See [rinad/LICENSE-protobuf](https://github.com/IRATI/stack/blob/master/rinad/LICENSE-protobuf) for the protocol buffers license. See [rinad/LICENSE-jsoncpp](https://github.com/IRATI/stack/blob/master/rinad/LICENSE-jsoncpp) for the jsoncpp license (MIT). See [rinad/LICENSE-tclap](https://github.com/IRATI/stack/blob/master/rinad/LICENSE-tclap) for the TCLAP license.
+
+**wireshark**: See [wireshark/COPYING](https://github.com/IRATI/stack/blob/master/wireshark/COPYING) for the license (GPL).
