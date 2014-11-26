@@ -117,7 +117,7 @@ The KIPCM is the counterpart in kernel-space of the IPC Manager in user-space. I
  * It manages the lifecycle of several components in the kernel, such as IPC Processes and the KFA. 
  * It is in charge of retrieving the corresponding IPC Process instance when it has to perform any task triggered by a call to the to-user-space interface (i.e. flow allocation, register application to IPC process, etc).
  * It abstracts the nature of the IPC Process to the applications by providing a unique API for reading and writing SDUs.
-* It is the main hub to the RNL Layer presented in section 1.3.2 correlating incoming/outgoing (replies/requests) messages by means of their sequence numbers.
+ * It is the main hub to the RNL Layer presented in section 1.3.2 correlating incoming/outgoing (replies/requests) messages by means of their sequence numbers.
 
 The KFA is in charge of flow management related functionalities such as creation, binding to IPC processes, de-allocation, etc. These functionalities are offered to both the KIPCM via its northbound interface, and to the IPC Processes via its southbound interface. The management of port identifiers and its association to flow instances is the most important functionality provided by the KFA through its Port ID Manager (PIDM). Moreover, the KFA binds the KIPCM and IPC Processes by means of the flow it manages. For this reason, the KFA creates a flow structure for each flow and binds together its port identifier and the identifier of the IPC Process supporting the flow. The flow structure also contains information such as the flow instance allocation state and the queue of SDUs ready to be consumed by user space applications.
 
