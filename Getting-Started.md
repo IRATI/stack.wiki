@@ -38,8 +38,29 @@ To install both the kernel and userspace, you can use the `install-from-scratch`
 
 Alternatively, you can install the kernel manually. To compile and install the kernel (and its headers), do the following:
 
-`make headers_install
-make bzImage modules
-make modules_install install`
+* `make headers_install`
+* `make bzImage modules`
+* `make modules_install install`
 
 Afterwards, run the `install-user-from-scratch` script to install the user-space parts.
+
+## Running the IRATI stack
+First the appropriate kernel space components have to be modprobed. If you want to use a normal IPC process use:
+
+`modprobe normal-ipc`
+
+Currently, there are 4 shim IPC processes available in the IRATI stack:
+
+* The shim IPC process for 802.1Q (VLANs), which requires a virtual interface to be created on a VLAN before being inserted as a Linux kernel module. The VLAN id is a synonym for the DIF name.
+* The shim IPC process for TCP/UDP.
+* The shim dummy IPC process, which should be used only for debugging purposes. It acts as a local loopback DIF. The normal IPC process should also support this kind of behaviour, but it is currently not yet supported.
+* The shim IPC process for Hypervisors, which supports communication between a virtual machine and its host.
+
+Each one can be loaded with the correct command:
+
+* `modprobe shim-eth-vlan`
+* `modprobe shim-tcp-udp`
+* `modprobe shim-dummy`
+* `modprobe shim-hv`
+
+Next, the IPC Manager (IPCM) has to be started in userspace, which is the local management agent. The IPCM needs some configuration information.
