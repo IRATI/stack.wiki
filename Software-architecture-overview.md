@@ -66,4 +66,28 @@ The _rinad::NMinusOneFlowManager_ class manages the allocation and deallocation 
 
 The PDU Forwarding Table Generator is responsible for the generation of the PDU Forwarding Table (PDUFT), obtained through the use of a specific (routing) policy. The PDUFT maps destination addresses and QoS identifiers to the port identifiers of N-1 flows. These flows connect the IPC Process to its neighbours in the DIF. The PDUFT is used by the RMT – a software component residing in kernel-space – in order to multiplex/demultiplex the PDUs.
 The IRATI stack implements a link-state based routing approach. It maintains a graph representing the current knowledge of the connectivity of the DIF. Each vertex of the graph represents an IPC Process while each vertex pair represents an N-1 flow interconnecting the corresponding IPC Processes. An algorithm - e.g. the Dijkstra’s shortest path - is applied to the graph in order to compute the routes from a source IPC Process to every other IPC Process in the DIF. These routes are used to fill the PDUFT with entries mapping an <address, QoS> pair to the list of N-1 ports that have to be used to reach the next hop in the path towards the destination. 
-Security Manager. The security manager is the IPC Process component responsible for managing all the security-related behaviours (i.e. authentication, access control, SDU Protection, credential management, auditing). Within the scope of IRATI, the implementation just provides a trivial implementation of two access-control related functions.
+
+**_Security Manager_**. The security manager is the IPC Process component responsible for managing all the security-related behaviours (i.e. authentication, access control, SDU Protection, credential management, auditing). Within the scope of IRATI, the implementation just provides a trivial implementation of two access-control related functions.
+
+# [Librina](https://github.com/IRATI/stack/tree/master/librina)
+The IRATI implementation provides the following libraries to support the operation of user-space daemons and applications. All libraries already have an initial, complete implementation unless otherwise stated.
+
+* **_librina-application_**: Provides the APIs that allow an application to use RINA natively, enabling it to allocate and deallocate flows, read and write SDUs to that flows, and register/unregister to one or more DIFs.
+
+* **_librina-ipc-manager_**: Provides the APIs that facilitate the IPC Manager to perform the tasks related to IPC Process creation, deletion and configuration.
+
+* **_librina-ipc-process_**: APIs exposed by this library allow an IPC Process to configure the PDU forwarding table (through Netlink sockets), to create and delete EFCP instances (through Netlink sockets also), to request the allocation of kernel resources to support a flow (through system calls) and so on.
+
+* **_librina-faux-sockets_**: Allow adapting a non-native RINA application (a traditional UNIX socket based application) to lay over the RINA stack. A proof of concept implementation of this library is under development and expected to be ready by the end of the IRATI project.
+
+* **_librina-cdap_**: Implementation of the CDAP protocol.
+
+* **_librina-sdu-protection_**: APIs and implementation to use the SDU-protection module in user space to protect and unprotect SDUs (add CRCs, encryption, etc).
+
+* **_librina-common_**: Common interfaces and data structures.
+
+* **_librina-ipc-daemons_**: Interfaces and data structures common to the IPC Process and the IPC Manager Daemons.
+
+* **_librina-configuration_**: Classes to model the configuration of the components of an IPC Process and their policies (EFCP, RMT, Enrollment, Resource Allocation, Flow Allocation, etc)
+
+* **_librina-rib_**: Classes that provide an almost complete implementation of a RIB Daemon, a RIB and the “façade objects” that users of the library have to implement. The RIB Daemon converts incoming CDAP messages to operations on local objects, and operations on remote objects to outgoing CDAP messages.
