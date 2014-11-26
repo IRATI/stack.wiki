@@ -22,17 +22,15 @@ For the user-space parts, the following packages are required:
    * Depending on your intended setup, libpcre3-dev might be required. If you don’t want its support, just configure SWIG without it by passing the –without-pcre option to its `configure’ script.
 * libnl-genl-3-dev and libnl-3-dev:
    * Add ‘deb http://ftp.de.debian.org/debian jessie main’ in /etc/apt/sources.list
-   * Run ‘apt-get update’
-   * Run ‘apt-get install libnl-genl-3-dev libnl-3-dev’
+   * Run `apt-get update`
+   * Run `apt-get install libnl-genl-3-dev libnl-3-dev`
 
 To use the shim-eth-vlan module you also need to install the ‘vlan’ package.
 
-To install the stack, start by running ‘make menuconfig’ in the linux directory. The IRATI parts can be found at:
+To install the stack, start by running `make menuconfig` in the [linux directory](https://github.com/IRATI/stack/tree/master/linux). The IRATI parts can be found at:
 
-`
 +- Networking support
 |  +- RINA support 
-`
 
 To get a functioning stack, at least the ‘Default Personality Support’ has to be built as a module, and one or more IPC processes as well. If you are using the shim Ethernet IPC process, it is also required to build the RFC-826 ARP compliant implementation and the RINA ARP implementation. In order to fully be able to use the IRATI stack, we advise to also build the normal IPC process.
 
