@@ -25,6 +25,20 @@ For this simple experiment we will use the _shim DIF over 802.1q_ and the _norma
     modprobe normal-ipcp
 
 ### Editing the configuration file
+The IPC Manager configuration file is located at `$INSTALLATION_PATH`/etc/ipcmanager.conf. Edit the file with your preferred editor and look for the section _ipcProcessesToCreate_.
+
+  "ipcProcessesToCreate" : [ {
+    "type" : "shim-eth-vlan",
+    "apName" : "test-eth-vlan",
+    "apInstance" : "1",
+    "difName" : "100"
+   }, {
+    "type" : "normal-ipc",
+    "apName" : "test1.IRATI",
+    "apInstance" : "1",
+    "difName" : "normal.DIF",
+    "difsToRegisterAt" : ["100"]
+   } ],
 
 
 
