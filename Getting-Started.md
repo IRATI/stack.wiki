@@ -206,3 +206,12 @@ IPC process is always the shim IPC process for 802.1Q. The names of the IPC proc
     ]
 
 For an example of different JSON configuration files, you can take a look in [tests/conf](https://github.com/IRATI/stack/tree/master/tests/conf).
+
+### The telnet console
+A different way is to use the telnet console, which allows the same flexibility in configuring. After starting the IPC Manager Daemon, type
+
+    telnet localhost <port number specified in JSON config, deafult is 32766>
+
+Type `help` to get an overview of all available commands.
+
+Now applications can be run that use the IPC API. Look at the [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials) section for some step-by-step examples on how to use the _rina-echo-time_ test application to experiment with the IRATI stack.
