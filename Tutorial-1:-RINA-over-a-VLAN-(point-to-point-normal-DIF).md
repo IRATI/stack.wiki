@@ -236,4 +236,6 @@ You can obtain more information about a **NORMAL** IPC Process by using the `que
     Name: /difmanagement/watchdog; Class: watchdog timer; Instance: 14
     Value: -
 
+By examining this information we can look at the naming and addressing properties of the IPC Process, the configuration of the DIF policies, its neighbors, the registrations to N-1 DIFs, the N-1 Flows it currently relies on, the N-flows it provides to applications, etc. You can exit the IPC Manager console via the ´exit´ or ´quit´ commands.
+
 
