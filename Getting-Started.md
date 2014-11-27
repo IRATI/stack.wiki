@@ -68,15 +68,14 @@ Next, the IPC Manager (IPCM) has to be started in userspace, which is the local 
 ## Configuring the stack via the IPC Manager
 There are two ways of configuring the IPC Manager, either by using a configuration file, which is written in JSON, or by telnetting to a console after the IPCM has started. The configuration file has to be ready before instantiating the IPC Manager. To run the IPC Manager Daemon go to the `INSTALLATION_PATH/bin` folder and type:
 
-`ipcm -c ../etc/ipcmanagaer.conf`
+`ipcm -c ../etc/ipcmanager.conf`
 
 ### The JSON configuration file
 The configuration file is located in your `INSTALLATION_PATH/etc/ipcmanager.conf`. It contains instructions to optionally instantiate and configure a number of IPC Processes when the IPC Manager Daemon starts its execution.
 
 **Local configuration**.
 
-"localConfiguration": 
-    {
+    "localConfiguration": {
         "installationPath": "/usr/local/irati/share/rinad",
         "libraryPath": "/usr/local/irati/lib",
         "consolePort": 32766,
