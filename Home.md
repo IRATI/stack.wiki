@@ -1,4 +1,4 @@
-![dd](http://dana.i2cat.net/wp-content/uploads/2013/03/logo.png)
+![dd](https://github.com/IRATI/stack/wiki/images/irati-logo.png)
 
 IRATI is an open source implementation of the [RINA architecture](http://irati.eu/education) targeted to the Linux Operating System. The Recursive InterNetwork Architecture (RINA) is a new Internetwork architecture whose fundamental principle is that networking is only inter-process communication (IPC). RINA reconstructs the overall structure of the Internet, forming a model that comprises a single repeating layer, the DIF (Distributed IPC Facility), which is the minimal set of components required to allow distributed IPC between application processes. RINA supports inherently and without the need of extra mechanisms mobility, multi-homing and Quality of Service, provides a secure and configurable environment, motivates for a more competitive marketplace and allows for a seamless adoption.
 
