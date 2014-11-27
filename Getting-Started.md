@@ -73,7 +73,7 @@ There are two ways of configuring the IPC Manager, either by using a configurati
 ### The JSON configuration file
 The configuration file is located in your `INSTALLATION_PATH/etc/ipcmanager.conf`. It contains instructions to optionally instantiate and configure a number of IPC Processes when the IPC Manager Daemon starts its execution.
 
-**Local configuration**.
+**Local configuration**. The first part of the configuration file contains settings for the whole stack, such as the port the telnet console will be listening on.
 
     "localConfiguration": {
         "installationPath": "/usr/local/irati/share/rinad",
@@ -87,5 +87,26 @@ The configuration file is located in your `INSTALLATION_PATH/etc/ipcmanager.conf
         "neighborsEnrollerPeriodInMs": 10000,
         "lengthOfFlowQueues": 10
     },
+
+**Application to DIF mappings**. The next section specifies the preferences for which DIFs should be used to register and to allocate flows to/from specific applications. If no mapping is provided by a certain application, it will try to randomly select a _normal DIF_ first; if there is non available a _shim DIF_ and if there is none it will fail. 
+
+    "applicationToDIFMappings": [
+        {
+            "encodedAppName": "rina.apps.echotime.server-1--",
+            "difName": "test1.IRATI"
+        },
+        {
+            "encodedAppName": "rina.apps.echotime.client-1--",
+            "difName": "test2.IRATI"
+        },
+        {
+            "encodedAppName": "rina.apps.echotime-2--",
+            "difName": "fantastic.DIF"
+        },
+        {
+            "encodedAppName": "rina.apps.echotime.client-2--",
+            "difName": "fantastic.DIF"
+        }
+    ],
 
 For an example of different JSON configuration files, you can take a look in [tests/conf](https://github.com/IRATI/stack/tree/master/tests/conf).
