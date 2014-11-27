@@ -266,10 +266,7 @@ The usage of the ´enroll-to-dif´ command is the following: ´USAGE: enroll-to-
     IPCM >>> enroll-to-dif 2 normal.DIF 100 test2.IRATI 1
     DIF enrollment succesfully completed
 
-If we know query the RIB of the normal IPC Processes we will see three differences:
-* There is a new neighbor
-* There is a new supporting N-1 flow
-* There are two entries in the "Flow state database" used by the routing algorithm to compute the shortest path.
+If we know query the RIB of the normal IPC Processes we will see three differences: i) there is a new neighbor; ii) there is a new supporting N-1 flow; iii) there are two entries in the "Flow state database" used by the routing algorithm to compute the shortest path.
 
     Name: /daf/management/neighbors/test2.IRATI; Class: neighbor; Instance: 17
     Value: Name: test2.IRATI-1--; Address: 17; Enrolled: 1
