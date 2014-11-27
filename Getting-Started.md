@@ -109,4 +109,100 @@ The configuration file is located in your `INSTALLATION_PATH/etc/ipcmanager.conf
         }
     ],
 
+**IPC Processes to create**. The next section specifies which IPC processes should be created. It requires for each IPC process the type, which can be either a normal IPC process, or a certain shim IPC process. Here, the shim
+IPC process is always the shim IPC process for 802.1Q. The names of the IPC process and the DIF then have to be specified. The name of the DIF the IPC process should register with is also supplied. Enrollment however, will have to be done manually from the telnet console.
+
+    "ipcProcessesToCreate": [
+        {
+            "apName": "test-eth",
+            "apInstance": "1",
+            "difName": "300"
+        },
+        {
+            "apName": "test1.IRATI",
+            "apInstance": "1",
+            "difName": "normal.DIF",
+            "difsToRegisterAt": [
+                "300"
+            ]
+        }
+    ],
+
+**DIF Configurations**. This only specifies what DIFs to create, but it does not yet provide how the DIFs should be configured. Thats why there is a section called difConfigurations. The following examples shows the configuration of a shim DIF over Ethernet (where just the interface-name and the VLAN name are required) and the configuration of a Normal DIF (where the different tasks of the IPC Process are configured).
+
+"difConfigurations": [
+        {
+            "difName": "300",
+            "difType": "shim-eth-vlan",
+            "configParameters": {
+                "interface-name": "eth1"
+            }
+        },
+        {
+            "difName": "normal.DIF",
+            "difType": "normal-ipc",
+            "dataTransferConstants": {
+                "addressLength": 2,
+                "cepIdLength": 2,
+                "lengthLength": 2,
+                "portIdLength": 2,
+                "qosIdLength": 2,
+                "sequenceNumberLength": 4,
+                "maxPduSize": 10000,
+                "maxPduLifetime": 30
+            },
+            "qosCubes": [
+                {
+                    "name": "reliable",
+                    "id": 1,
+                    "partialDelivery": false,
+                    "orderedDelivery": true
+                },
+                {
+                    "name": "unreliable",
+                    "id": 2,
+                    "partialDelivery": true,
+                    "orderedDelivery": false
+                }
+            ],
+            "knownIPCProcessAddresses": [
+                {
+                    "apName": "test1.IRATI",
+                    "apInstance": "1",
+                    "address": 16
+                },
+                {
+                    "apName": "test2.IRATI",
+                    "apInstance": "1",
+                    "address": 17
+                }
+            ],
+            "addressPrefixes": [
+                {
+                    "addressPrefix": 0,
+                    "organization": "N.Bourbaki"
+                },
+                {
+                    "addressPrefix": 16,
+                    "organization": "IRATI"
+                }
+            ],
+            "pdufTableGeneratorConfiguration": {
+                "pduFtGeneratorPolicy": {
+                    "name": "LinkState",
+                    "version": "0"
+                },
+                "linkStateRoutingConfiguration": {
+                    "objectMaximumAge": 10000,
+                    "waitUntilReadCDAP": 5001,
+                    "waitUntilError": 5001,
+                    "waitUntilPDUFTComputation": 103,
+                    "waitUntilFSODBPropagation": 101,
+                    "waitUntilAgeIncrement": 997,
+                    "routingAlgorithm": "Dijkstra"
+                }
+            }
+        }
+    ]
+
 For an example of different JSON configuration files, you can take a look in [tests/conf](https://github.com/IRATI/stack/tree/master/tests/conf).
