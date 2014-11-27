@@ -40,7 +40,9 @@ The IPC Manager configuration file is located at `$INSTALLATION_PATH`/etc/ipcman
       "difsToRegisterAt" : ["100"]
      } ],
 
-
+Here we have instructed the configuration file to create two IPC Processes:
+* The first one of type _shim-eth-vlan_, to be assigned to the DIF _100_.
+* The second one of type _normal_ipc_, to be asssigned to the DIF _normal.DIF_ and to be registered at the DIF _100_.
 
 
 
