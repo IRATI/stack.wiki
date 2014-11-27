@@ -2,7 +2,7 @@
 
 This page provides an overview of the software architecture and components of the IRATI prototype. For a more detailed explanation we direct the reader to [FP7 IRATI's](http://irati.eu) [D3.1](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.1-v1.0.pdf), [D3.2](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.2-v1.0.pdf) and [D3.3](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.3-bundle.zip). The software architecture of the IRATI prototype is shown in Figure 1. 
 
-![Figure 1. Main software components of the RINA implementation by the FP7 IRATI project](http://irati.eu/wp-content/uploads/2013/10/Untitled.png)
+![Figure 1. Main software components of the RINA implementation by the FP7 IRATI project](https://github.com/IRATI/stack/wiki/images/irati-softarch.png)
 
 The main components of the RINA implementation have been divided into four packages:
 
