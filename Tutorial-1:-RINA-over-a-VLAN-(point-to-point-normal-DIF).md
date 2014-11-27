@@ -165,4 +165,75 @@ And once inside, type the `list-ipcps` command, the following output should be s
         1: test-eth-vlan:1::
         2: test1.IRATI:1::
 
+You can obtain more information about a **NORMAL** IPC Process by using the `query-rib` command (not supported by shim IPC Processes yet).
+
+    IPCM >>> query-rib 2
+    Name: /daf/management/enrollment; Class: enrollment information; Instance: 2
+    Value: -
+
+    Name: /daf/management/naming/address; Class: address; Instance: 4
+    Value: Address: 0
+
+    Name: /daf/management/naming/whatevercastnames; Class: whatname set; Instance: 8
+    Value: -
+
+    Name: /daf/management/neighbors; Class: neighbor set; Instance: 1
+    Value: -
+
+    Name: /daf/management/operationalStatus; Class: operationstatus; Instance: 3
+    Value: Assigned to DIF
+
+    Name: /dif/ipc/datatransfer/constants; Class: datatransfercons; Instance: 11
+    Value: Address length (bytes): 2; CEP-id length (bytes): 2; Length length (bytes): 2
+    Port-id length (bytes): 2; Qos-id length (bytes): 2; Seq number length(bytes): 4
+    Max PDU lifetime: 30; Max PDU size: 10000; Integrity?: 0; Initialized?: 1
+
+    Name: /dif/management/flowallocator/directoryforwardingtableentries; Class: directoryforwardingtableentry set;       Instance: 7
+    Value: -
+
+    Name: /dif/management/flowallocator/qoscubes; Class: qoscube set; Instance: 10
+    Value: -
+
+    Name: /dif/management/flowallocator/qoscubes/reliablewithflowcontrol; Class: qoscube; Instance: 13
+    Value: Name: /dif/management/flowallocator/qoscubes/reliablewithflowcontrol; Id: 2; Jitter: 0; Delay: 0
+    In oder delivery: 0; Partial delivery allowed: 0
+    Max allowed gap between SDUs: -1; Undetected bit error rate: 0
+    Average bandwidth (bytes/s): 0; Average SDU bandwidth (bytes/s): 0
+    Peak bandwidth duration (ms): 0; Peak SDU bandwidth duration (ms): 0
+    EFCP policies: Sder time inactivity policy (name/version): /; Rcvr time inactivity policy (name/version): /
+    DTCP present: 1; Initial A-timer: 300; Seq. num roll. threshold: 0; Initial seq. num policy (name/version): /
+    ; Partial delivery: 0; In order delivery: 0; Max allowed SDU gap: 0
+    DTCP Configuration: Flow control? 1; Retx control? 1; Lost control PDU policy (name/version): /
+    RTT estimator policy (name/version): /
+    Retx control config: Max time to retry the transmission of a PDU (R)0; Max number of retx attempts: 5; Initial     retx time: 700
+    ; Rtx timer expiry policy (name/version): /
+    Sender ACK policy (name/version): /; Receiving ACK list policy (name/version): /
+    Reciver ACK policy (name/version): /; Sending ACK list policy (name/version): /
+    Reciver Control ACK policy (name/version): /
+    Flow control config: Sent bytes threshold: 0; Sent bytes percent threshold: 0; Sent buffers threshold: 0
+    Received bytes threshold: 0; Received bytes percent threshold: 0; Received buffers threshold: 0
+    Closed window policy (name/version): /; Flow control overrun policy (name/version): /
+    Reconcile flow control policy (name/version): /; Window based? 1; Rate based? 0
+    Receiving flow control policy (name/version): /
+    Window based flow control config: Max closed window queue length: 200; Initial credit (PDUs): 50
+    Receiver flow control policy (name/version): /; Transmission control policy (name/version): /
+
+    Name: /dif/management/pduforwardingtable/linkstate/flowstateobjectgroup; Class: flowstateobject set; Instance: 12
+    Value: -
+
+    Name: /dif/resourceallocation/flowallocator/flows; Class: flow set; Instance: 9
+    Value: -
+
+    Name: /dif/resourceallocation/nminusoneflowmanager/difregistrations; Class: DIF registration set; Instance: 5
+    Value: -
+
+    Name: /dif/resourceallocation/nminusoneflowmanager/difregistrations/100; Class: DIF registration; Instance: 15
+    Value: N-1 DIF name: 100
+
+    Name: /dif/resourceallocation/nminusoneflowmanager/nminusoneflows; Class: nminusone flow set; Instance: 6
+    Value: -
+
+    Name: /difmanagement/watchdog; Class: watchdog timer; Instance: 14
+    Value: -
+
 
