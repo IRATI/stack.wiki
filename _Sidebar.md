@@ -2,4 +2,4 @@
 * [Software Architecture Overview](https://github.com/IRATI/stack/wiki/Software-architecture-overview)
 * [Getting started](https://github.com/IRATI/stack/wiki/Getting-Started)
 * [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials)
-   * [Tutorial-1:-RINA-over-a-VLAN-(point-to-point-normal-DIF)](https://github.com/IRATI/stack/wiki/Tutorial-1:-RINA-over-a-VLAN-(point-to-point-normal-DIF))
+   * [1:-RINA-over-a-VLAN-(point-to-point-normal-DIF)](https://github.com/IRATI/stack/wiki/Tutorial-1:-RINA-over-a-VLAN-(point-to-point-normal-DIF))
