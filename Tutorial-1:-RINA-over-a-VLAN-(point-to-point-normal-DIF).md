@@ -25,7 +25,7 @@ For this simple experiment we will use the _shim DIF over 802.1q_ and the _norma
     modprobe normal-ipcp
 
 ### Editing the configuration file
-The IPC Manager configuration file is located at `$INSTALLATION_PATH`/etc/ipcmanager.conf. Edit the file with your preferred editor and look for the section _ipcProcessesToCreate_.
+The IPC Manager configuration file is located at `$INSTALLATION_PATH/etc/ipcmanager.conf`. Edit the file with your preferred editor and look for the section _ipcProcessesToCreate_.
 
     "ipcProcessesToCreate" : [ {
       "type" : "shim-eth-vlan",
@@ -129,4 +129,27 @@ In the above example there are two QoS cubes, labelled _unreliableWithFlowContro
     	 "address" : 17
   	} ],  
 
-The IRATI stack only supports static address assignment, meaning that the IPC Process needs to be configured with the mapping of IPC Process Name to address for all the IPC Processes in the system (obviously this limits scalability of a DIF considerably and makes configuration cumbersome, we are working on more dynamic addressing policies within the [FP7 PRISTINE](http://ict-pristine.eu)).
+The IRATI stack only supports static address assignment, meaning that the IPC Process needs to be configured with the mapping of IPC Process Name to address for all the IPC Processes in the system (obviously this limits scalability of a DIF considerably and makes configuration cumbersome, we are working on more dynamic addressing policies within the [FP7 PRISTINE](http://ict-pristine.eu)). In the case of this tutorial only two entries are required: one for _test1.IRATI_ (assigned address 16) and another one for _test2.IRATI_ (assigned address 17). 
+
+Finally, let's look at the _pduForwardingTableConfiguration_ section of the configuration file. This section is used to configure the routing policy that the DIF uses as input to generate the PDU Forwarding Table. IRATI currently supports a link-state based routing policy, described in [Deliverable D2.4.](http://irati.eu/wp-content/uploads/2012/07/IRATI-D2.4-bundle.zip).
+
+    "pdufTableGeneratorConfiguration" : {
+        "pduFtGeneratorPolicy" : {
+          "name" : "LinkState",
+          "version" : "0"
+        },
+        "linkStateRoutingConfiguration" : {
+          "objectMaximumAge" : 10000,
+          "waitUntilReadCDAP" : 5001,
+          "waitUntilError" : 5001,
+          "waitUntilPDUFTComputation" : 103,
+          "waitUntilFSODBPropagation" : 101,
+          "waitUntilAgeIncrement" : 997, 
+          "routingAlgorithm" : "Dijkstra"
+        }
+     }
+
+### Instantiating the IPC Manager
+Once the configuration file has the adequate contents, we can start the IPC Manager Daemon, which will trigger the creation of the two IPC Processes and assignment to its respective DIF as specified in the configuration file. To do so, we have to enter the following command in the `$INSTALLATION_PATH/bin` folder.
+
+    ipcm -c ../etc/ipcmanager.conf
