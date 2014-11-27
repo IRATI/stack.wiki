@@ -67,3 +67,50 @@ The only configuration parameter required by this DIF is the _interface-name_ wh
     	"maxPduLifetime" : 30
     },
 
+This section is used to configure the constants of the Error and Flow Control Protocol used in the DIF, like the length of the fields in the PCI of DTP PDUs (address, cepId, length, qosId, sequence numbers) or some DIF constants like the maximum PDU Size or the Maximum PDU lifetime (currently not enforced by the IRATI implementation yet). Now let's go to the QoS cubes section:
+
+    "qosCubes" : [ {
+         "name" : "unreliablewithflowcontrol",
+         "id" : 1, 
+         "partialDelivery" : false,
+         "orderedDelivery" : false,
+         "efcpPolicies" : {
+           "dtcpPresent" : true,
+           "dtcpConfiguration" : {
+             "rtxControl" : false,
+             "flowControl" : true,
+             "flowControlConfig" : {
+               "rateBased" : false,
+               "windowBased" : true,
+               "windowBasedConfig" : {
+                 "maxClosedWindowQueueLength" : 200,
+                 "initialCredit" : 50
+               }
+             }
+           }
+         } 
+       }, { 
+     	 "name" : "reliablewithflowcontrol",
+         "id" : 2, 
+         "partialDelivery" : false,
+         "orderedDelivery" : false,
+         "efcpPolicies" : {
+           "dtcpPresent" : true,
+           "dtcpConfiguration" : {
+             "rtxControl" : true,
+             "rtxControlConfig" : {
+               "dataRxmsNmax" : 5,
+               "initialRtxTime" : 20
+             },
+             "flowControl" : true,
+             "flowControlConfig" : {
+               "rateBased" : false,
+               "windowBased" : true,
+               "windowBasedConfig" : {
+                 "maxClosedWindowQueueLength" : 200,
+                 "initialCredit" : 50
+               }
+             }
+           }
+         } 
+     } ],
