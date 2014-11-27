@@ -153,3 +153,16 @@ Finally, let's look at the _pduForwardingTableConfiguration_ section of the conf
 Once the configuration file has the adequate contents, we can start the IPC Manager Daemon, which will trigger the creation of the two IPC Processes and assignment to its respective DIF as specified in the configuration file. To do so, we have to enter the following command in the `$INSTALLATION_PATH/bin` folder.
 
     ipcm -c ../etc/ipcmanager.conf
+
+If everything went well you should be able to open a telnet session to the IPC Manager console like this:
+
+    telnet localhost 32766
+
+And once inside, type the `list-ipcps` command, the following output should be shown:
+
+    IPCM >>> list-ipcps
+    Current IPC processes:
+        1: test-eth-vlan:1::
+        2: test1.IRATI:1::
+
+
