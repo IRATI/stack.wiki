@@ -117,4 +117,21 @@ This section is used to configure the constants of the Error and Flow Control Pr
 
 Each DIF can provide one or more QoS cubes that define the different classes of service a DIF can provide. When an application requests the allocation of a flow it provides a high-level specification of the characteristics the flow must honour. When the DIF receives the allocation request, it matches the application requirements against the QoS cubes the DIF supports. If there is one or more that can fulfill the request, the DIF chooses one of them, and uses the EFCP policies associated to that particular QoS cube in order to instantiate and configure the EFCP connection supporting the flow. 
 
-In the above example there are two QoS cubes, labelled _unreliableWithFlowControl_ and _reliableWithFlowControl_ respectively. The first one doesn't ensure that data written to the flow will not be lost or arrive in order at the other end of the flow. It configures EFCP connections with _window-based flow control_. The second QoS cube supports reliable and in-order-delivery of data; to do so it needs to configure EFCP connections with _retransmission control_ (**NOTE: the retransmission control functionality is still being debugged and can produce errors**).
+In the above example there are two QoS cubes, labelled _unreliableWithFlowControl_ and _reliableWithFlowControl_ respectively. The first one doesn't ensure that data written to the flow will not be lost or arrive in order at the other end of the flow. It configures EFCP connections with _window-based flow control_. The second QoS cube supports reliable and in-order-delivery of data; to do so it needs to configure EFCP connections with _retransmission control_ (**NOTE: the retransmission control functionality is still being debugged and can produce errors**). We're ready to move to the section where the addressing of IPC Processes is configured: _knownIPCProcessAddresses_.
+
+    "knownIPCProcessAddresses" : [ {
+    	 "apName" : "test1.IRATI",
+    	 "apInstance" : "1",
+    	 "address" : 16
+  	  }, {
+    	 "apName" : "test2.IRATI",
+    	 "apInstance" : "1",
+    	 "address" : 17
+  	} ], 
+  	"addressPrefixes" : [ {
+    	 "addressPrefix" : 0,
+    	 "organization" : "N.Bourbaki"
+  	  }, {
+    	 "addressPrefix" : 16,
+    	 "organization" : "IRATI"
+      } ], 
