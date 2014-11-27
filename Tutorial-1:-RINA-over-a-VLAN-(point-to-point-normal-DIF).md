@@ -12,5 +12,12 @@ In order to configure the VLAN, we will first load the _8021q_ kernel module to 
 
     modprobe 8021q
 
-After that
+After that we will create _VLAN 100_ and assign it to the _eth1_ interface.
+
+    ifconfig eth1 up
+    vconfig add eth1 100
+    ifconfig eth1.100 up
+
+### Loading the RINA kernel modules
+
 
