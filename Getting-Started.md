@@ -130,7 +130,7 @@ IPC process is always the shim IPC process for 802.1Q. The names of the IPC proc
 
 **DIF Configurations**. This only specifies what DIFs to create, but it does not yet provide how the DIFs should be configured. Thats why there is a section called difConfigurations. The following examples shows the configuration of a shim DIF over Ethernet (where just the interface-name and the VLAN name are required) and the configuration of a Normal DIF (where the different tasks of the IPC Process are configured).
 
-"difConfigurations": [
+    "difConfigurations": [
         {
             "difName": "300",
             "difType": "shim-eth-vlan",
