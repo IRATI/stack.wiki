@@ -212,6 +212,18 @@ A different way is to use the telnet console, which allows the same flexibility 
 
     telnet localhost <port number specified in JSON config, deafult is 32766>
 
-Type `help` to get an overview of all available commands.
+Type `help` to get an overview of all available commands:
+
+* **help**: Show the list of available commands or the usage of a specific command.
+* **exit or quit**: Exit the console.
+* **create-ipcp**: Create a new IPC process.
+* **destroy-ipcp**: Destroy an existing IPC process.
+* **list-ipcps**: List the existing IPC processes with associated information.
+* **list-ipcp-types**: List the IPC process types currently available in the system.
+* **assign-to-dif**: Assign an IPC process to a DIF.
+* **register-at-dif**: Register an IPC process within a DIF. 
+* **unregister-from-dif**: Unregister an IPC process from a DIF.
+* **enroll-to-dif**: Enroll an IPC process to a DIF.
+* **query-rib**. Display the information of the objects present at RIB of an IPC Processs.
 
 Now applications can be run that use the IPC API. Look at the [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials) section for some step-by-step examples on how to use the _rina-echo-time_ test application to experiment with the IRATI stack.
