@@ -52,5 +52,18 @@ Now we have to define the configuration of these two DIFs, so that the IPC Proce
        "interface-name" : "eth1"
      }
 
+The only configuration parameter required by this DIF is the _interface-name_ where the VLAN _100_ has **already** been configured (_eth1_ in this case). Now let's take a look at the configuration of the _normal.DIF_, which is more complex. Since it is very long, we will look at it step by step, starting with the _dataTransferConstants_ section.
 
+    "difName" : "normal.DIF",
+    "difType" : "normal-ipc",
+    "dataTransferConstants" : {
+    	"addressLength" : 2,
+    	"cepIdLength" : 2,
+    	"lengthLength" : 2,
+    	"portIdLength" : 2,
+    	"qosIdLength" : 2,
+    	"sequenceNumberLength" : 4,
+    	"maxPduSize" : 10000,
+    	"maxPduLifetime" : 30
+    },
 
