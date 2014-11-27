@@ -302,7 +302,7 @@ Now the server application has registered to the normal DIF. You can see it has 
 
 Note that the IPC Process _test2.IRATI_ has disseminated the registration of this application through the DIF, therefore the RIB of _test1.IRATI_ will also contain this entry.
 
-### Running the rina-echo-time server
+### Running the rina-echo-time client
 In System 1, go to the `$INSTALLATION_PATH/bin` folder and type:
 
     ./rina-echo-time -c 100
