@@ -238,4 +238,55 @@ You can obtain more information about a **NORMAL** IPC Process by using the `que
 
 By examining this information we can look at the naming and addressing properties of the IPC Process, the configuration of the DIF policies, its neighbors, the registrations to N-1 DIFs, the N-1 Flows it currently relies on, the N-flows it provides to applications, etc. You can exit the IPC Manager console via the ´exit´ or ´quit´ commands.
 
+## Configuration of System 2
+The configuration of system 2 is dual to the system 1 configuration, with only a minimal change in the IPC Manager configuration file:
+
+    "ipcProcessesToCreate" : [ {
+      "type" : "shim-eth-vlan",
+      "apName" : "test-eth-vlan",
+      "apInstance" : "1",
+      "difName" : "100"
+     }, {
+      "type" : "normal-ipc",
+      "apName" : "test2.IRATI",
+      "apInstance" : "1",
+      "difName" : "normal.DIF",
+      "difsToRegisterAt" : ["100"]
+     } ],
+
+The name of the normal IPC Process to create is **test2.IRATI** instead of **test1.IRATI**.
+
+## Enrollment of IPC Processes in the normal DIF
+Now we have two IPC Processes in two systems that belong to the _normal DIF_ but they don't know about the existence of each other. In order to so, we have to trigger the _enrollment_ procedure, which will make both IPC Processes to discover each other and to become neighbours in the _normal DIF_. We will trigger the enrollment procedure via the IPC Manager console of System 1 (could also be done from System 2 with a dual procedure). 
+
+    telnet localhost 32766
+
+The usage of the ´enroll-to-dif´ command is the following: ´USAGE: enroll-to-dif <ipcp-id> <dif-name> <supporting-dif-name> <neighbor-process-name><neighbor-process-instance>´. For our case:
+
+    IPCM >>> enroll-to-dif 2 normal.DIF 100 test2.IRATI 1
+    DIF enrollment succesfully completed
+
+If we know query the RIB of the normal IPC Processes we will see three differences:
+* There is a new neighbor
+* There is a new supporting N-1 flow
+* There are two entries in the "Flow state database" used by the routing algorithm to compute the shortest path.
+
+    Name: /daf/management/neighbors/test2.IRATI; Class: neighbor; Instance: 17
+    Value: Name: test2.IRATI-1--; Address: 17; Enrolled: 1
+    ; Supporting DIF Name: 100; Underlying port-id: 1; Number of enroll. attempts: 0
+
+    Name: /dif/resourceallocation/nminusoneflowmanager/nminusoneflows/1; Class: nminusone flow; Instance: 16
+    Value: Local app name: test1.IRATI-1--Remote app name: test2.IRATI-1--
+    N-1 DIF name: 100; port-id: 1
+    Flow characteristics: Jitter: 0; Delay: 0
+    In oder delivery: 0; Partial delivery allowed: 1
+    Max allowed gap between SDUs: -1; Undetected bit error rate: 0
+    Average bandwidth (bytes/s): 0; Average SDU bandwidth (bytes/s): 0
+    Peak bandwidth duration (ms): 0; Peak SDU bandwidth duration (ms): 0
+
+    Name: /dif/management/pduforwardingtable/linkstate/flowstateobjectgroup/16-17; Class: flowstateobject; Instance: 18
+    Value: -
+
+    Name: /dif/management/pduforwardingtable/linkstate/flowstateobjectgroup/17-16; Class: flowstateobject; Instance: 19
+    Value: -
 
