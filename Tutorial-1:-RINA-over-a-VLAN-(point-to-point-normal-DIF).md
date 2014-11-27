@@ -127,11 +127,6 @@ In the above example there are two QoS cubes, labelled _unreliableWithFlowContro
     	 "apName" : "test2.IRATI",
     	 "apInstance" : "1",
     	 "address" : 17
-  	} ], 
-  	"addressPrefixes" : [ {
-    	 "addressPrefix" : 0,
-    	 "organization" : "N.Bourbaki"
-  	  }, {
-    	 "addressPrefix" : 16,
-    	 "organization" : "IRATI"
-      } ], 
+  	} ],  
+
+The IRATI stack only supports static address assignment, meaning that the IPC Process needs to be configured with the mapping of IPC Process Name to address for all the IPC Processes in the system (obviously this limits scalability of a DIF considerably and makes configuration cumbersome, we are working on more dynamic addressing policies within the [FP7 PRISTINE](http://ict-pristine.eu)).
