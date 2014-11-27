@@ -5,7 +5,7 @@ This tutorial explains how to configure the IRATI stack to instantiate a normal 
 ** TODO: add image **
 
 ## Configuration of System 1
-Assumptions: the IRATI prototype has been successfully installed in the system as explained in [How to install the IRATI stack.](https://github.com/IRATI/stack/wiki/Getting-Started#how-to-install-the-irati-stack)
+Assumptions: the IRATI prototype has been successfully installed in the system as explained in [How to install the IRATI stack.](https://github.com/IRATI/stack/wiki/Getting-Started#how-to-install-the-irati-stack) The software is assumed to have been installed in `$INSTALLATION_PATH`.
 
 ### Configuring the VLAN
 In order to configure the VLAN, we will first load the _8021q_ kernel module to add VLAN support to the machine.
@@ -19,5 +19,13 @@ After that we will create _VLAN 100_ and assign it to the _eth1_ interface.
     ifconfig eth1.100 up
 
 ### Loading the RINA kernel modules
+For this simple experiment we will use the _shim DIF over 802.1q_ and the _normal DIF_, therefore we need to load the modules that provide kernel support for these functionalities.
+
+    modprobe shim-eth-vlan
+    modprobe normal-ipcp
+
+### Editing the configuration file
+
+
 
 
