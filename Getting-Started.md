@@ -73,7 +73,8 @@ The configuration file is located in your `INSTALLATION_PATH/etc/ipcmanager.conf
 
 **Local configuration**.
 
-"localConfiguration": {
+"localConfiguration": 
+    {
         "installationPath": "/usr/local/irati/share/rinad",
         "libraryPath": "/usr/local/irati/lib",
         "consolePort": 32766,
