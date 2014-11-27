@@ -46,11 +46,11 @@ Here we have instructed the configuration file to create two IPC Processes:
 
 Now we have to define the configuration of these two DIFs, so that the IPC Processes can be properly assigned to them. To do so, you have to look for the section _difConfigurations_. Let's look first at the configuration of the DIF _100_.
 
-   "difName" : "100",
-   "difType" : "shim-eth-vlan",
-   "configParameters" : {
-      "interface-name" : "eth1"
-    }
+    "difName" : "100",
+    "difType" : "shim-eth-vlan",
+    "configParameters" : {
+       "interface-name" : "eth1"
+     }
 
 
 
