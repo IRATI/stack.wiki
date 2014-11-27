@@ -42,7 +42,15 @@ The IPC Manager configuration file is located at `$INSTALLATION_PATH`/etc/ipcman
 
 Here we have instructed the configuration file to create two IPC Processes:
 * The first one of type _shim-eth-vlan_, to be assigned to the DIF _100_.
-* The second one of type _normal_ipc_, to be asssigned to the DIF _normal.DIF_ and to be registered at the DIF _100_.
+* The second one of type _normal_ipc_, named "test1.IRATI", to be asssigned to the DIF _normal.DIF_ and to be registered at the DIF _100_.
+
+Now we have to define the configuration of these two DIFs, so that the IPC Processes can be properly assigned to them. To do so, you have to look for the section _difConfigurations_. Let's look first at the configuration of the DIF _100_.
+
+   "difName" : "100",
+   "difType" : "shim-eth-vlan",
+   "configParameters" : {
+      "interface-name" : "eth1"
+    }
 
 
 
