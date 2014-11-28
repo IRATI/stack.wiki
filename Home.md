@@ -1,12 +1,8 @@
 ![dd](https://github.com/IRATI/stack/wiki/images/irati-logo.png)
 
-IRATI is an open source implementation of the [RINA architecture](http://irati.eu/education) targeted to the Linux Operating System. The Recursive InterNetwork Architecture (RINA) is a new Internetwork architecture whose fundamental principle is that networking is only inter-process communication (IPC). RINA reconstructs the overall structure of the Internet, forming a model that comprises a single repeating layer, the DIF (Distributed IPC Facility), which is the minimal set of components required to allow distributed IPC between application processes. RINA supports inherently and without the need of extra mechanisms mobility, multi-homing and Quality of Service, provides a secure and configurable environment, motivates for a more competitive marketplace and allows for a seamless adoption.
+IRATI is an open source implementation of the [RINA architecture](http://irati.eu/education) targeted to the OS/Linux systems. The Recursive InterNetwork Architecture (RINA) is a new Internetwork architecture whose fundamental principle is that networking is only inter-process communication (IPC). RINA reconstructs the overall structure of the Internet, forming a model that comprises a single repeating layer, the DIF (Distributed IPC Facility), which is the minimal set of components required to allow distributed IPC between application processes. RINA supports inherently and without the need of extra mechanisms mobility, multi-homing and Quality of Service, provides a secure and configurable environment, motivates for a more competitive marketplace and allows for a seamless adoption.
 
-An overview of the goals and the high-level design of the IRATI RINA implementation can be found in this [paper](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=6786609). The following wiki pages provide information on using the IRATI stack and understanding its design:
-
-* [Software architecture overview](https://github.com/IRATI/stack/wiki/Software-architecture-overview): Explanation of the different components of the IRATI implementation.
-* [Getting started](https://github.com/IRATI/stack/wiki/Getting-Started): How to install and run the IRATI stack.
-* [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials): Step-by-step experimentation scenarios.
+An overview of the goals and the high-level design of the IRATI RINA implementation can be found in this [paper](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=6786609). The project's [wiki](https://github.com/IRATI/stack/wiki) provide information on using the IRATI stack and understanding its design.
 
 IRATI was initially developed by the [FP7 IRATI project](http://irati.eu) and is still under active development. The contributing members of the project are (alphabetical order):
 
