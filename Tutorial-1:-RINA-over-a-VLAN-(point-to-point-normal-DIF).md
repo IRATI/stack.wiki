@@ -1,11 +1,11 @@
 ## Introduction
 
-This tutorial explains how to configure the IRATI stack to instantiate a normal DIF spanning two machines (systems) interconnected by a VLAN, as illustrated in Figure 1.
+This tutorial explains how to configure IRATI to instantiate a normal DIF spanning two machines (systems) interconnected by a VLAN, as illustrated in Figure 1.
 
 ![Tutorial 1 scenario](https://github.com/IRATI/stack/wiki/images/irati-tutorial1-scenario.png)
 
 ## Configuration of System 1
-Assumptions: the IRATI prototype has been successfully installed in the system as explained in [How to install the IRATI stack.](https://github.com/IRATI/stack/wiki/Getting-Started#how-to-install-the-irati-stack) The software is assumed to have been installed in `$INSTALLATION_PATH`.
+Assumptions: IRATI has been successfully installed in the system as explained in [How to install the IRATI stack.](https://github.com/IRATI/stack/wiki/Getting-Started#how-to-install-the-irati-stack) The software is assumed to have been installed in `$INSTALLATION_PATH`.
 
 ### Configuring the VLAN
 In order to configure the VLAN, type the following command
@@ -123,7 +123,7 @@ In the above example there are two QoS cubes, labelled _unreliableWithFlowContro
     	 "address" : 17
   	} ],  
 
-The IRATI stack only supports static address assignment, meaning that the IPC Process needs to be configured with the mapping of IPC Process Name to address for all the IPC Processes in the system (obviously this limits scalability of a DIF considerably and makes configuration cumbersome, we are working on more dynamic addressing policies within the [FP7 PRISTINE](http://ict-pristine.eu)). In the case of this tutorial only two entries are required: one for _test1.IRATI_ (assigned address 16) and another one for _test2.IRATI_ (assigned address 17). 
+Currently IRATI only supports static address assignment, meaning that the IPC Process needs to be configured with the mapping of IPC Process Name to address for all the IPC Processes in the system (obviously this limits scalability of a DIF considerably and makes configuration cumbersome, we are working on more dynamic addressing policies within the [FP7 PRISTINE](http://ict-pristine.eu)). In the case of this tutorial only two entries are required: one for _test1.IRATI_ (assigned address 16) and another one for _test2.IRATI_ (assigned address 17). 
 
 Finally, let's look at the _pduForwardingTableConfiguration_ section of the configuration file. This section is used to configure the routing policy that the DIF uses as input to generate the PDU Forwarding Table. IRATI currently supports a link-state based routing policy, described in [Deliverable D2.4.](http://irati.eu/wp-content/uploads/2012/07/IRATI-D2.4-bundle.zip).
 
