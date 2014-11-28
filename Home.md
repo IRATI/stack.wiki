@@ -7,13 +7,13 @@ An overview of the goals and the high-level design of the IRATI RINA implementat
 IRATI was initially developed by the [FP7 IRATI project](http://irati.eu) and is still under active development. The contributing members of the project are (alphabetical order):
 
 * Addy Bombeke ([@PaddyWan](http://github.com/PaddyWan)) - Ghent University/iMinds, BE
-* Bernat Gaston ([@bernatgaston](http://github.com/bernatgaston)) - Fundacio i2cat, ES
+* Bernat Gaston ([@bernatgaston](http://github.com/bernatgaston)) - Fundacio i2CAT, ES
 * Dimitri Staessens ([@dstaesse](http://github.com/dstaesse)) - Ghent University/iMinds, BE
 * Douwe De Bock ([@douwedb26](http://github.com/douwedb26)) - Ghent University/iMinds, BE
-* Eduard Grasa ([@edugrasa](http://github.com/edugrasa)) - Fundacio i2cat, ES
+* Eduard Grasa ([@edugrasa](http://github.com/edugrasa)) - Fundacio i2CAT, ES
 * Francesco Salvestrini ([@salvestrini](http://github.com/salvestrini)) - Nextworks s.r.l., IT
-* Leonardo Bergesio ([@lbergesio](http://github.com/lbergesio)) - Fundacio i2cat, ES
-* Miquel Tarzan ([@miqueltarzan](http://github.com/miqueltarzan)) - Fundacio i2cat, ES
+* Leonardo Bergesio ([@lbergesio](http://github.com/lbergesio)) - Fundacio i2CAT, ES
+* Miquel Tarzan ([@miqueltarzan](http://github.com/miqueltarzan)) - Fundacio i2CAT, ES
 * Sander Vrijders ([@sandervrijders](http://github.com/sandervrijders)) - Ghent University/iMinds, BE
 * Vincenzo Maffione ([@vmaffione](http://github.com/vmaffione)) - Nextworks s.r.l., IT
 
