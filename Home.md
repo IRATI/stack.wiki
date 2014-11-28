@@ -8,7 +8,7 @@ An overview of the goals and the high-level design of the IRATI RINA implementat
 * [Getting started](https://github.com/IRATI/stack/wiki/Getting-Started): How to install and run the IRATI stack.
 * [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials): Step-by-step experimentation scenarios.
 
-IRATI was initially developed by the [FP7 IRATI project](http://irati.eu) and is currently under active development by this project, the [FP7 PRISTINE project](http://ict-pristine.eu) and the [GEANT3+ open call winner IRINA project](http://www.geant.net/opencall/Optical/Pages/IRINA.aspx). The contributing members of the project are (alphabetical order):
+IRATI was initially developed by the [FP7 IRATI project](http://irati.eu) and is still under active development. The contributing members of the project are (alphabetical order):
 
 * Addy Bombeke ([@PaddyWan](http://github.com/PaddyWan)) - Ghent University/iMinds, BE
 * Bernat Gaston ([@bernatgaston](http://github.com/bernatgaston)) - Fundacio i2cat, ES
