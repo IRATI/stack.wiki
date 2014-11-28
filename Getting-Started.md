@@ -1,7 +1,7 @@
-# How to install the IRATI stack
-The IRATI stack should run on all GNU/Linux OS platforms, if it does not, please file a [bug report](https://github.com/IRATI/stack/issues/new).
+# How to install IRATI
+IRATI should run on all GNU/Linux OS platforms, if it does not, please file a [bug report](https://github.com/IRATI/stack/issues/new).
 
-## How to install the stack in Debian/Linux 7.0 (wheezy)
+## How to install IRATI in Debian/Linux 7.0 (wheezy)
 For the kernel parts, the following packages are required:
 * kernel-package
 * libncurses5-dev
@@ -27,14 +27,14 @@ For the user-space parts, the following packages are required:
 
 To use the shim-eth-vlan module you also need to install the ‘vlan’ package.
 
-To install the stack, start by running `make menuconfig` in the [linux directory](https://github.com/IRATI/stack/tree/master/linux). The IRATI parts can be found at:
+To install IRATI, start by running `make menuconfig` in the [linux directory](https://github.com/IRATI/stack/tree/master/linux). The IRATI parts can be found at:
 
 * Networking support
    * RINA support 
 
-To get a functioning stack, at least the ‘Default Personality Support’ has to be built as a module, and one or more IPC processes as well. If you are using the shim Ethernet IPC process, it is also required to build the RFC-826 ARP compliant implementation and the RINA ARP implementation. In order to fully be able to use the IRATI stack, we advise to also build the normal IPC process.
+To get a functioning stack, at least the ‘Default Personality Support’ has to be built as a module, and one or more IPC processes as well. If you are using the shim Ethernet IPC process, it is also required to build the RFC-826 ARP compliant implementation and the RINA ARP implementation. In order to fully be able to use IRATI, we advise to also build the normal IPC process.
 
-To install both the kernel and userspace, you can use the `install-from-scratch` script. The script takes one parameter, the location where to install the user-space parts; if left empty, they will be installed in the root of the filesystem. Installation will take a while, since a Linux kernel has to be compiled and the user-space parts have to be installed as well. After the stack has been installed, reboot the machine. You can use `uname -a` to check if the new kernel was loaded, and you can browse to the folder where you installed the user-space parts to verify they are there.
+To install both the kernel and userspace, you can use the `install-from-scratch` script. The script takes one parameter, the location where to install the user-space parts; if left empty, they will be installed in the root of the filesystem. Installation will take a while, since a Linux kernel has to be compiled and the user-space parts have to be installed as well. After IRATI has been installed, reboot the machine. You can use `uname -a` to check if the new kernel was loaded, and you can browse to the folder where you installed the user-space parts to verify they are there.
 
 Alternatively, you can install the kernel manually. To compile and install the kernel (and its headers), do the following:
 
@@ -44,12 +44,12 @@ Alternatively, you can install the kernel manually. To compile and install the k
 
 Afterwards, run the `install-user-from-scratch` script to install the user-space parts.
 
-# Running the IRATI stack
+# Running IRATI
 First the appropriate kernel space components have to be modprobed. If you want to use a normal IPC process use:
 
 `modprobe normal-ipc`
 
-Currently, there are 4 shim IPC processes available in the IRATI stack:
+Currently, there are 4 shim IPC processes available in IRATI:
 
 * The shim IPC process for 802.1Q (VLANs), which requires a virtual interface to be created on a VLAN before being inserted as a Linux kernel module. The VLAN id is a synonym for the DIF name.
 * The shim IPC process for TCP/UDP.
@@ -65,7 +65,7 @@ Each one can be loaded with the correct command:
 
 Next, the IPC Manager (IPCM) has to be started in userspace, which is the local management agent. The IPCM needs some configuration information.
 
-## Configuring the stack via the IPC Manager
+## Configuring IRATI via the IPC Manager
 There are two ways of configuring the IPC Manager, either by using a configuration file, which is written in JSON, or by telnetting to a console after the IPCM has started. The configuration file has to be ready before instantiating the IPC Manager. To run the IPC Manager Daemon go to the `INSTALLATION_PATH/bin` folder and type:
 
 `ipcm -c ../etc/ipcmanager.conf`
@@ -73,7 +73,7 @@ There are two ways of configuring the IPC Manager, either by using a configurati
 ### The JSON configuration file
 The configuration file is located in your `INSTALLATION_PATH/etc/ipcmanager.conf`. It contains instructions to optionally instantiate and configure a number of IPC Processes when the IPC Manager Daemon starts its execution.
 
-**Local configuration**. The first part of the configuration file contains settings for the whole stack, such as the port the telnet console will be listening on.
+**Local configuration**. The first part of the configuration file contains the settings for IRATI, such as the port the telnet console will be listening on.
 
     "localConfiguration": {
         "installationPath": "/usr/local/irati/share/rinad",
@@ -226,4 +226,4 @@ Type `help` to get an overview of all available commands:
 * **enroll-to-dif**: Enroll an IPC process to a DIF.
 * **query-rib**. Display the information of the objects present at RIB of an IPC Processs.
 
-Now applications can be run that use the IPC API. Look at the [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials) section for some step-by-step examples on how to use the _rina-echo-time_ test application to experiment with the IRATI stack.
+Now applications can be run that use the IPC API. Look at the [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials) section for some step-by-step examples on how to use the _rina-echo-time_ test application to experiment with IRATI.
