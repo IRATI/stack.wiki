@@ -11,7 +11,7 @@ The current implementation is mature enough to allow small/mid scale experimenta
 ### License
 **librina**: See [librina/LICENSE](https://github.com/IRATI/stack/blob/master/librina/LICENSE) for the main license. See [librina/LICENSE-protobuf](https://github.com/IRATI/stack/blob/master/librina/LICENSE-protobuf) for the protocol buffers license.
 
-**linux**: See [linux/COPYNG](https://github.com/IRATI/stack/blob/master/linux/COPYING) for the Linux kernel license.
+**linux**: See [linux/COPYING](https://github.com/IRATI/stack/blob/master/linux/COPYING) for the Linux kernel license.
 
 **rina-tools**: See [rina-tools/LICENSE](https://github.com/IRATI/stack/blob/master/rina-tools/LICENSE) for the license.
 
