@@ -20,12 +20,12 @@ IRATI was initially developed by the [FP7 IRATI project](http://irati.eu) and is
 The current implementation is mature enough to allow small/mid scale experimentation (up to 30 systems, with each system having up to 4/5 IPC Processes instantiated), during relatively short periods of time (few hours). We are working on improving the stability and robustness of the IRATI implementation in future releases.
 
 ### License
-**librina**: See [librina/LICENSE](https://github.com/IRATI/stack/blob/master/librina/LICENSE) for the main license (LGPL). See [librina/LICENSE-protobuf](https://github.com/IRATI/stack/blob/master/librina/LICENSE-protobuf) for the protocol buffers license.
+**librina**: See [librina/LICENSE](https://github.com/IRATI/stack/blob/master/librina/LICENSE) for the main license. See [librina/LICENSE-protobuf](https://github.com/IRATI/stack/blob/master/librina/LICENSE-protobuf) for the protocol buffers license.
 
-**linux**: See [linux/COPYNG](https://github.com/IRATI/stack/blob/master/linux/COPYING) for the Linux kernel license (GPL).
+**linux**: See [linux/COPYNG](https://github.com/IRATI/stack/blob/master/linux/COPYING) for the Linux kernel license.
 
-**rina-tools**: See [rina-tools/LICENSE](https://github.com/IRATI/stack/blob/master/rina-tools/LICENSE) for the license (GPL).
+**rina-tools**: See [rina-tools/LICENSE](https://github.com/IRATI/stack/blob/master/rina-tools/LICENSE) for the license.
 
-**rinad**: See [rinad/LICENSE](https://github.com/IRATI/stack/blob/master/rinad/LICENSE) for the main license (GPL). See [rinad/LICENSE-protobuf](https://github.com/IRATI/stack/blob/master/rinad/LICENSE-protobuf) for the protocol buffers license. See [rinad/LICENSE-jsoncpp](https://github.com/IRATI/stack/blob/master/rinad/LICENSE-jsoncpp) for the jsoncpp license (MIT). See [rinad/LICENSE-tclap](https://github.com/IRATI/stack/blob/master/rinad/LICENSE-tclap) for the TCLAP license.
+**rinad**: See [rinad/LICENSE](https://github.com/IRATI/stack/blob/master/rinad/LICENSE) for the main license. See [rinad/LICENSE-protobuf](https://github.com/IRATI/stack/blob/master/rinad/LICENSE-protobuf) for the protocol buffers license. See [rinad/LICENSE-jsoncpp](https://github.com/IRATI/stack/blob/master/rinad/LICENSE-jsoncpp) for the jsoncpp license. See [rinad/LICENSE-tclap](https://github.com/IRATI/stack/blob/master/rinad/LICENSE-tclap) for the TCLAP license.
 
-**wireshark**: See [wireshark/COPYING](https://github.com/IRATI/stack/blob/master/wireshark/COPYING) for the license (GPL).
+**wireshark**: See [wireshark/COPYING](https://github.com/IRATI/stack/blob/master/wireshark/COPYING) for the license.
