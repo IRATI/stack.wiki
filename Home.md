@@ -6,7 +6,7 @@ IRATI is an open source implementation of the [RINA architecture](http://irati.e
 * [Getting Started](https://github.com/IRATI/stack/wiki/Getting-Started): How to install and run IRATI.
 * [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials): Step-by-step experimentation scenarios.
 
-The current implementation is mature enough to allow small/mid scale experimentation (up to 30 systems, with each system having up to 4/5 IPC Processes instantiated), during relatively short periods of time (few hours). We are working on improving the stability and robustness of the IRATI implementation in future releases.
+The current implementation is mature enough to allow small/mid scale experimentation (up to 30 systems, with each system having up to 4/5 IPC Processes instantiated), during relatively short periods of time (few hours). We are working on improving the stability and robustness of IRATI in future releases.
 
 ### License
 **librina**: See [librina/LICENSE](https://github.com/IRATI/stack/blob/master/librina/LICENSE) for the main license. See [librina/LICENSE-protobuf](https://github.com/IRATI/stack/blob/master/librina/LICENSE-protobuf) for the protocol buffers license.
