@@ -3,7 +3,7 @@
 IRATI is an open source implementation of the [RINA architecture](http://irati.eu/education) targeted to the OS/Linux system, initially developed by the [FP7 IRATI project](http://irati.eu). The following wiki pages provide information on using IRATI and understanding its design:
 
 * [Software Architecture Overview](https://github.com/IRATI/stack/wiki/Software-architecture-overview): Explanation of the different components of the IRATI implementation.
-* [Getting Started](https://github.com/IRATI/stack/wiki/Getting-Started): How to install and run the IRATI stack.
+* [Getting Started](https://github.com/IRATI/stack/wiki/Getting-Started): How to install and run IRATI.
 * [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials): Step-by-step experimentation scenarios.
 
 The current implementation is mature enough to allow small/mid scale experimentation (up to 30 systems, with each system having up to 4/5 IPC Processes instantiated), during relatively short periods of time (few hours). We are working on improving the stability and robustness of the IRATI implementation in future releases.
