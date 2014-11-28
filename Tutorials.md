@@ -1,6 +1,7 @@
 The following set of tutorials will allow the user of the RINA prototype to setup a number of experiments trying different configurations of the IRATI stack. 
 
 * [DIF-over-a-VLAN-(point-to-point-DIF)](https://github.com/IRATI/stack/wiki/Tutorial-1:-DIF-over-a-VLAN-(point-to-point-DIF))
+* [DIF over two VLANs](https://github.com/IRATI/stack/wiki/DIF-over-two-VLANS)
 
 
 More examples of experimentation scenarios that have been already setup by the FP7 IRATI project can be found in [deliberable D4.2](http://irati.eu/wp-content/uploads/2012/07/IRATI-D4.2.pdf).
