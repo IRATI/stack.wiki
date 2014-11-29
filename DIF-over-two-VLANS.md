@@ -35,4 +35,31 @@ The _ipcProcessesToCreate_ section has the following contents.
       "difsToRegisterAt" : ["100", "101"]
      } ],
 
-The  
+The following DIF configuration has to be added in the _difConfigurations_ section.
+
+    "difName" : "101",
+    "difType" : "shim-eth-vlan",
+    "configParameters" : {
+       "interface-name" : "eth2"
+     }
+
+The _knownIPCProcessAddresses_ section needs to be expanded with the address mapping for _test3.IRATI_.
+
+    "knownIPCProcessAddresses" : [ {
+    	 "apName" : "test1.IRATI",
+    	 "apInstance" : "1",
+    	 "address" : 16
+  	  }, {
+    	 "apName" : "test2.IRATI",
+    	 "apInstance" : "1",
+    	 "address" : 17
+  	  }, {
+    	 "apName" : "test3.IRATI",
+    	 "apInstance" : "1",
+    	 "address" : 18
+  	} ],  
+
+## Configuration of System 3
+Configuration of System 3 is the same as of System 1, except for the following changes.
+
+### 
