@@ -14,13 +14,13 @@ For the user-space parts, the following packages are required:
 * git
 * g++
 * protobuf-compiler, libprotobuf-dev (version >= 2.5.0 required)
-    `wget https://protobuf.googlecode.com/svn/rc/protobuf-2.6.0.tar.gz (for version 2.6.0)`
-    `tar xzvf protobuf-2.6.0.tar.gz`
-    `cd protobuf-2.6.0`
-    `./configure --prefix=/usr`
-    `make`
-    `make clean`
-    `make install`
+   * `wget https://protobuf.googlecode.com/svn/rc/protobuf-2.6.0.tar.gz (for version 2.6.0)`
+   * `tar xzvf protobuf-2.6.0.tar.gz`
+   * `cd protobuf-2.6.0`
+   * `./configure --prefix=/usr`
+   * `make`
+   * `make clean`
+   * `make install`
 * openjdk-6-jdk
 * maven
 * SWIG version 2.x, from http://swig.org 
