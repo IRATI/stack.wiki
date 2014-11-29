@@ -115,4 +115,35 @@ Log in the IPC Manager console of System 3 and enter the following commands:
     IPCM >>> enroll-to-dif 2 normal.DIF 101 test2.IRATI 1
     DIF enrollment succesfully completed
 
-Now test1.IRATI can reach test3.IRATI via IPC Process test2.IRATI.
+Now test1.IRATI can reach test3.IRATI via IPC Process test2.IRATI. If we check the RIB of IPC Process test2.IRATI we'll see that it has two neighbors and two N-1 flows over the different N-1 shim DIFS (100 and 110).
+
+   ...
+
+   Name: /daf/management/neighbors/test1.IRATI; Class: neighbor; Instance: 19
+   Value: Name: test1.IRATI-1-Management-; Address: 16; Enrolled: 1
+   ; Supporting DIF Name: 100; Underlying port-id: 1; Number of enroll. attempts: 0
+
+   Name: /daf/management/neighbors/test3.IRATI; Class: neighbor; Instance: 23
+   Value: Name: test3.IRATI-1-Management-; Address: 18; Enrolled: 1
+   ; Supporting DIF Name: 110; Underlying port-id: 2; Number of enroll. attempts: 0
+ 
+   ...
+
+   Name: /dif/resourceallocation/nminusoneflowmanager/nminusoneflows/1; Class: nminusone flow; Instance: 18
+   Value: Local app name: test2.IRATI-1--Remote app name: test1.IRATI-1--
+   N-1 DIF name: 100; port-id: 1
+   Flow characteristics: Jitter: 0; Delay: 0
+   In oder delivery: 0; Partial delivery allowed: 1
+   Max allowed gap between SDUs: -1; Undetected bit error rate: 0
+   Average bandwidth (bytes/s): 0; Average SDU bandwidth (bytes/s): 0
+   Peak bandwidth duration (ms): 0; Peak SDU bandwidth duration (ms): 0
+
+   Name: /dif/resourceallocation/nminusoneflowmanager/nminusoneflows/2; Class: nminusone flow; Instance: 22
+   Value: Local app name: test2.IRATI-1--Remote app name: test3.IRATI-1--
+   N-1 DIF name: 110; port-id: 2
+   Flow characteristics: Jitter: 0; Delay: 0
+   In oder delivery: 0; Partial delivery allowed: 1
+   Max allowed gap between SDUs: -1; Undetected bit error rate: 0
+   Average bandwidth (bytes/s): 0; Average SDU bandwidth (bytes/s): 0
+   Peak bandwidth duration (ms): 0; Peak SDU bandwidth duration (ms): 0
+
