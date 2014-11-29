@@ -100,4 +100,19 @@ The _knownIPCProcessAddresses_ section needs to have the following contents.
     	 "apName" : "test3.IRATI",
     	 "apInstance" : "1",
     	 "address" : 18
-  	} ],  
+  	} ], 
+
+## Enrollment of IPC Processes in the normal DIF
+Log in the IPC Manager console of System 1 and enter the following commands:
+
+    telnet localhost 32766
+    IPCM >>> enroll-to-dif 2 normal.DIF 100 test2.IRATI 1
+    DIF enrollment succesfully completed
+
+Log in the IPC Manager console of System 3 and enter the following commands:
+
+    telnet localhost 32766
+    IPCM >>> enroll-to-dif 2 normal.DIF 101 test2.IRATI 1
+    DIF enrollment succesfully completed
+
+Now test1.IRATI can reach test3.IRATI via IPC Process test2.IRATI.
