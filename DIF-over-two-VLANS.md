@@ -16,3 +16,23 @@ Configuration of System 2 is the same as of System 1, except for the following c
 
 ### IPC Manager configuration
 The _IPCProcessesToCreate_ section has the following contents.
+
+    "ipcProcessesToCreate" : [ {
+      "type" : "shim-eth-vlan",
+      "apName" : "test-eth-vlan",
+      "apInstance" : "1",
+      "difName" : "100"
+     }, {
+      "type" : "shim-eth-vlan",
+      "apName" : "test-eth-vlan2",
+      "apInstance" : "1",
+      "difName" : "101"
+     }, {
+      "type" : "normal-ipc",
+      "apName" : "test2.IRATI",
+      "apInstance" : "1",
+      "difName" : "normal.DIF",
+      "difsToRegisterAt" : ["100", "101"]
+     } ],
+
+The  
