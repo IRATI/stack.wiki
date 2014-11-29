@@ -15,7 +15,7 @@ Configuration of System 2 is the same as of System 1, except for the following c
     ip link add link eth2 name eth2.101 type vlan id 101
 
 ### IPC Manager configuration
-The _IPCProcessesToCreate_ section has the following contents.
+The _ipcProcessesToCreate_ section has the following contents.
 
     "ipcProcessesToCreate" : [ {
       "type" : "shim-eth-vlan",
