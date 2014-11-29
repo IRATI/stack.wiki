@@ -191,5 +191,5 @@ If you inspect the RIB of any of _test1.IRATI_ or _test3.IRATI_, you will be abl
     Destination port id: 
     * Connection ids of the connection supporting this flow: +
     Src CEP-id 0; Dest CEP-id 0; Qos-id 1
-* Index of the current active connection for this flow: 0
+    * Index of the current active connection for this flow: 0
 
