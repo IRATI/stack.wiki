@@ -3,4 +3,4 @@
 * [Getting started](https://github.com/IRATI/stack/wiki/Getting-Started)
 * [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials)
    * [DIF-over-a-VLAN-(point-to-point-DIF)](https://github.com/IRATI/stack/wiki/Tutorial-1:-DIF-over-a-VLAN-(point-to-point-DIF))
-   * [DIF over two VLANs](https://github.com/IRATI/stack/wiki/DIF-over-two-VLANS)
+   * [DIF over two VLANs](https://github.com/IRATI/stack/wiki/Tutorial-2:-DIF-over-two-VLANS)
