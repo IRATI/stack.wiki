@@ -62,4 +62,42 @@ The _knownIPCProcessAddresses_ section needs to be expanded with the address map
 ## Configuration of System 3
 Configuration of System 3 is the same as of System 1, except for the following changes.
 
-### 
+### VLAN configuration
+
+    ip link add link eth1 name eth1.101 type vlan id 101
+
+### IPC Manager configuration
+The _ipcProcessesToCreate_ section has the following contents.
+
+    "ipcProcessesToCreate" : [ {
+      "type" : "shim-eth-vlan",
+      "apName" : "test-eth-vlan",
+      "apInstance" : "1",
+      "difName" : "101"
+     }, {
+      "type" : "normal-ipc",
+      "apName" : "test3.IRATI",
+      "apInstance" : "1",
+      "difName" : "normal.DIF",
+      "difsToRegisterAt" : ["101"]
+     } ],
+
+The shim DIF configuration in the _difConfigurations_ section is the following.
+
+    "difName" : "101",
+    "difType" : "shim-eth-vlan",
+    "configParameters" : {
+       "interface-name" : "eth1"
+     }
+
+The _knownIPCProcessAddresses_ section needs to have the following contents.
+
+    "knownIPCProcessAddresses" : [ {
+    	 "apName" : "test2.IRATI",
+    	 "apInstance" : "1",
+    	 "address" : 17
+  	  }, {
+    	 "apName" : "test3.IRATI",
+    	 "apInstance" : "1",
+    	 "address" : 18
+  	} ],  
