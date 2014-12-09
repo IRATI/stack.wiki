@@ -69,6 +69,8 @@ Each one can be loaded with the correct command:
 * `modprobe shim-dummy`
 * `modprobe shim-hv`
 
+_**NOTE**: Please notice that before loading the `shim-eth-vlan` module, the VLAN interface must be created and up._
+
 Next, the IPC Manager (IPCM) has to be started in userspace, which is the local management agent. The IPCM needs some configuration information.
 
 ## Configuring IRATI via the IPC Manager
