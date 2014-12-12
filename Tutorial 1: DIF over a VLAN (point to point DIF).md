@@ -11,7 +11,7 @@ Assumptions: IRATI has been successfully installed in the system as explained in
 In order to configure the VLAN, type the following command
 
     ip link add link eth1 name eth1.100 type vlan id 100
-    ifconfig eth1.100 up
+    ip link set dev eth1.100 up
 
 ### Loading the RINA kernel modules
 For this simple experiment we will use the _shim DIF over 802.1q_ and the _normal DIF_, therefore we need to load the modules that provide kernel support for these functionalities.
