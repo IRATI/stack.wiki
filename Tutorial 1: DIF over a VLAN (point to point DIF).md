@@ -11,6 +11,7 @@ Assumptions: IRATI has been successfully installed in the system as explained in
 In order to configure the VLAN, type the following command
 
     ip link add link eth1 name eth1.100 type vlan id 100
+    ip link set dev eth1 up
     ip link set dev eth1.100 up
 
 ### Loading the RINA kernel modules
