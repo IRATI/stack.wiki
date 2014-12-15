@@ -12,8 +12,10 @@ Configuration of System 2 is the same as of System 1, except for the following c
 ### VLAN configuration
 
     ip link add link eth1 name eth1.100 type vlan id 100
+    ip link set dev eth1 up
     ip link set dev eth1.100 up
     ip link add link eth2 name eth2.101 type vlan id 101
+    ip link set dev eth2 up
     ip link set dev eth2.101 up
 
 ### IPC Manager configuration
