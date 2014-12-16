@@ -14,6 +14,8 @@ In order to configure the VLAN, type the following command
     ip link set dev eth1 up
     ip link set dev eth1.100 up
 
+_**NOTE**: If you are installing IRATI in a VirtualBox VM, please do not use the Intel PRO/1000 net card adaptor since it strips the VLAN tags._
+
 ### Loading the RINA kernel modules
 For this simple experiment we will use the _shim DIF over 802.1q_ and the _normal DIF_, therefore we need to load the modules that provide kernel support for these functionalities.
 
