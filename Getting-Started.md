@@ -58,6 +58,7 @@ First the appropriate kernel space components have to be modprobed. If you want 
 Currently, there are 4 shim IPC processes available in IRATI:
 
 * The shim IPC process for 802.1Q (VLANs), which requires a virtual interface to be created on a VLAN before being inserted as a Linux kernel module. The VLAN id is a synonym for the DIF name.
+_**NOTE**: If you are installing IRATI in a VirtualBox VM, please do not use the Intel PRO/1000 net card adaptor since it strips the VLAN tags._
 * The shim IPC process for TCP/UDP.
 * The shim dummy IPC process, which should be used only for debugging purposes. It acts as a local loopback DIF. The normal IPC process should also support this kind of behaviour, but it is currently not yet supported.
 * The shim IPC process for Hypervisors, which supports communication between a virtual machine and its host.
