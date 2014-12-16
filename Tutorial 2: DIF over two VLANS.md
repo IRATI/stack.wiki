@@ -18,6 +18,8 @@ Configuration of System 2 is the same as of System 1, except for the following c
     ip link set dev eth2 up
     ip link set dev eth2.101 up
 
+_**NOTE**: If you are installing IRATI in a VirtualBox VM, please do not use the Intel PRO/1000 net card adaptor since it strips the VLAN tags._
+
 ### IPC Manager configuration
 The _ipcProcessesToCreate_ section has the following contents.
 
