@@ -33,7 +33,11 @@ For the user-space parts, the following packages are required:
 
 To use the shim-eth-vlan module you also need to install the ‘vlan’ package.
 
-To install IRATI, start by cloning the repository `git clone https://github.com/IRATI/stack.git`.
+To install IRATI, start by cloning the repository 
+    `git clone https://github.com/IRATI/stack.git`
+
+Now make sure you have the latest tags of the repository by typing
+    `git pull --tags`
 
 Then run `make menuconfig` in the [linux directory](https://github.com/IRATI/stack/tree/master/linux). The IRATI parts can be found at:
 
