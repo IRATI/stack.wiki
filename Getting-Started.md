@@ -59,7 +59,7 @@ Afterwards, run the `install-user-from-scratch` script to install the user-space
 # Running IRATI
 First the appropriate kernel space components have to be modprobed. If you want to use a normal IPC process use:
 
-`modprobe normal-ipc`
+`modprobe normal-ipcp`
 
 Currently, there are 4 shim IPC processes available in IRATI:
 
