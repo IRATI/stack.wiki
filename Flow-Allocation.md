@@ -4,7 +4,7 @@ The experiment on this section illustrates the mechanics and the benefits gained
 
 The Figure above depicts the scenario of this experiment: a client application requesting a flow to a server application via a DIF with three IPC Processes called "normal.DIF", supported by two shim DIFs over two VLANs. The Figure below illustrates all the steps of the flow allocation procedure at System 1, showing summaries of logs of the IPC Process Daemon and the kernel components of the IPC Process.
 
-![Flow allocation procedure at the IPC Process test1.IRATI](https://github.com/IRATI/stack/wiki/images/flowalloc1.pdf)
+![Flow allocation procedure at the IPC Process test1.IRATI](https://github.com/IRATI/documentation/tree/master/images/wiki/flowalloc1.pdf)
 
 * **1**. The application "rina.apps.echotime.client:1::" requests a flow to the "rina.apps.echotime.server:1::" application, without any particular requirement (e.g. does not care if data has to arrive in order at the other side, or if some data can be lost). Unlike in the Internet today, the application doesn't have to specify addresses, port-ids or be aware of the protocols of the layer - even it does not need to be aware through which layer the destination application is available.
 
