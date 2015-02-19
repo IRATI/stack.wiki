@@ -4,6 +4,7 @@ IRATI is an open source implementation of the [RINA architecture](http://irati.e
 
 * [Software Architecture Overview](https://github.com/IRATI/stack/wiki/Software-architecture-overview): Explanation of the different components of IRATI.
 * [Getting Started](https://github.com/IRATI/stack/wiki/Getting-Started): How to install and run IRATI.
+* [IRATI in depth](https://github.com/IRATI/stack/wiki/IRATI-in-depth): Detailed explanation of how specific aspects of the IRATI implementation work.
 * [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials): Step-by-step experimentation scenarios.
 
 A public mailing list, is available here: http://www.freelists.org/list/irati. The list is to be used as a means for communication with the IRATI open source development community.
