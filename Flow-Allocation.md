@@ -32,28 +32,21 @@ The Figure above illustrates all the steps of the flow allocation procedure at S
 
 * **5**, **6**, **7** and **8**. The IPC Process Daemon inspects all the information available in the received "Flow" object, and uses it to create and configure the EFCP instance that will support the requested flow. To do so it sends a message to the EFCP implementation in the kernel, which instantiates a new EFCP protocol machine, configures it with the right policies (flow-control only, constant credit of 50) and header values (source address, destination address, qos-id, source CEP-id and destination CEP-id). The source CEP-id (which identifies the local EFCP instance) is communicated back to the IPC Process Daemon.
 
-    \item \textbf{9} and \textbf{10}. The IPC Process Daemon communicates the incoming flow request to the IPC Manager Daemon, who in turn notifies about the request to the application - including the port-id for the flow. The application has the chance of accepting or rejecting the incoming flow request, also instructing the IPC Manager Daemon if a response should be sent to the application that requested the flow or it just must be silently ignored (since replying already gives hints of the existance and location of the application).
+* **9** and **10**. The IPC Process Daemon communicates the incoming flow request to the IPC Manager Daemon, who in turn notifies about the request to the application - including the port-id for the flow. The application has the chance of accepting or rejecting the incoming flow request, also instructing the IPC Manager Daemon if a response should be sent to the application that requested the flow or it just must be silently ignored (since replying already gives hints of the existance and location of the application).
 
-    \item \textbf{11}, \textbf{12} and \textbf{13}. The application replies back to the IPC Manager Daemon accepting the flow. The IPC Manager Daemon forwards the response to the IPC Process Daemon, who replies to the CREATE "Flow" CDAP message.
-
-\end{itemize}
+* **11**, **12** and **13**. The application replies back to the IPC Manager Daemon accepting the flow. The IPC Manager Daemon forwards the response to the IPC Process Daemon, who replies to the CREATE "Flow" CDAP message.
 
 Now we repeat the experiment again with a little variation; the application requests two features for the flow: data must arrive in the same order it was sent and no data can be lost. The procedure is the same as in the former experiment, the only difference now is that the IPC Process Daemon will select a different QoS cube "reliable with flow control", so that the apropriate retransmission control policies are configured in the EFCP instances. The following snippet from the EFCP kernel component log shows that the EFCP instance now has some retransmission-control related parameters configure (such as TR - maximum time to retransmit - or the maximum number of retransmissions).
 
-\begin{code}
-\begin{verbatim}
-[ 1273.438656] rina-dtcp(DBG): DTCP SV initialized with dtcp_conf:
- [ 1273.442394] rina-dtcp(DBG):   data_retransmit_max: 5
-[ 1273.447639] rina-dtcp(DBG):   sndr_credit:         50
-[ 1273.450642] rina-dtcp(DBG):   snd_rt_wind_edge:    50
-[ 1273.453871] rina-dtcp(DBG):   rcvr_credit:         50
-[ 1273.457415] rina-dtcp(DBG):   rcvr_rt_wind_edge:   50
-[ 1273.471015] rina-efcp(DBG): DT SV initialized with:
-[ 1273.474512] rina-efcp(DBG):   MFPS: 10000, MFSS: 10000
-[ 1273.478197] rina-efcp(DBG):   A: 300, R: 5000, TR: 1000
-[ 1273.481823] rina-efcp(DBG): Connection created (Source address 16,
-  Destination address 18, Destination cep-id 0, Source cep-id 825)
-\end{verbatim}
-\end{code}
+    [ 1273.438656] rina-dtcp(DBG): DTCP SV initialized with dtcp_conf:
+    [ 1273.442394] rina-dtcp(DBG):   data_retransmit_max: 5
+    [ 1273.447639] rina-dtcp(DBG):   sndr_credit:         50
+    [ 1273.450642] rina-dtcp(DBG):   snd_rt_wind_edge:    50
+    [ 1273.453871] rina-dtcp(DBG):   rcvr_credit:         50
+    [ 1273.457415] rina-dtcp(DBG):   rcvr_rt_wind_edge:   50
+    [ 1273.471015] rina-efcp(DBG): DT SV initialized with:
+    [ 1273.474512] rina-efcp(DBG):   MFPS: 10000, MFSS: 10000
+    [ 1273.478197] rina-efcp(DBG):   A: 300, R: 5000, TR: 1000
+    [ 1273.481823] rina-efcp(DBG): Connection created (Source address 16, Destination address 18, Destination cep-id 0, Source cep-id 825)
 
 Summarizing, the flow allocation procedure allowed for: i) locating the destination application; ii) dynamically selecting the port-ids; iii) dynamically selecting the most convenient policies for the connection; iv) dynamically selecting the connection CEP-ids; v) making sure the source application is allowed to communicate to the destination application. In the Internet i) the application has to find out the address of the destination application; ii) port-id selection is static; iii) CEP-ids and port-ids are confused and the same thing; iv) has to be statically chosen by the application (when creating a socket) and v) has to be performed via external systems such as firewalls.
