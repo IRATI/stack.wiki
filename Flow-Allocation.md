@@ -1,10 +1,10 @@
 The experiment on this section illustrates the mechanics and the benefits gained by the explicit flow allocation procedure available in the RINA architecture. Flow allocation (the procedure that abstracts all the details to establish a communication instance between applications) is not a RINA concept, it also exists in the Internet, but many of its steps are performed implicitly and by ad-hoc means. In this experiment we will show how the application can trigger the instantiation of flows configured with different policies based on the application's requirements. It is important to stress out that the application is using the same API in both cases, it just specifies different requirements for in-order-delivery of SDUs and the maximum gap allowable between SDUs at the receiver.
 
-![FLow allocation experimental scenario](https://github.com/IRATI/stack/wiki/images/flowalloc-scen.pdf)
+![FLow allocation experimental scenario](https://github.com/IRATI/stack/wiki/images/flowalloc-scen.png)
 
 The Figure above depicts the scenario of this experiment: a client application requesting a flow to a server application via a DIF with three IPC Processes called "normal.DIF", supported by two shim DIFs over two VLANs. The Figure below illustrates all the steps of the flow allocation procedure at System 1, showing summaries of logs of the IPC Process Daemon and the kernel components of the IPC Process.
 
-![Flow allocation procedure at the IPC Process test1.IRATI](https://github.com/IRATI/documentation/tree/master/images/wiki/flowalloc1.pdf)
+![Flow allocation procedure at the IPC Process test1.IRATI](https://github.com/IRATI/stack/wiki/images/flowalloc1.png)
 
 * **1**. The application "rina.apps.echotime.client:1::" requests a flow to the "rina.apps.echotime.server:1::" application, without any particular requirement (e.g. does not care if data has to arrive in order at the other side, or if some data can be lost). Unlike in the Internet today, the application doesn't have to specify addresses, port-ids or be aware of the protocols of the layer - even it does not need to be aware through which layer the destination application is available.
 
@@ -24,7 +24,7 @@ The Figure above depicts the scenario of this experiment: a client application r
 
 * **15**, **16**. The IPC Process Process Daemon replies to the IPC Manager Daemon about the successful flow allocation, communicating back the port-id to be used for the flow. The IPC Manager Daemon does the equivalent procedure with the source application, who can now start using the flow.
 
-![Flow allocation procedure at the IPC Process test3.IRATI](https://github.com/IRATI/stack/wiki/images/flowalloc2.pdf)
+![Flow allocation procedure at the IPC Process test3.IRATI](https://github.com/IRATI/stack/wiki/images/flowalloc2.png)
 
 The Figure above illustrates all the steps of the flow allocation procedure at System 3, showing summaries of logs of the IPC Process Daemon and the kernel components of the IPC Process.
 
