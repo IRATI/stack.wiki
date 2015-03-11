@@ -1,6 +1,6 @@
 Page temporarely offline
 
-//////////////////////////////////////////
+<!---
 # Introduction
 
 This page provides an overview of the software architecture and components of IRATI. For a more detailed explanation we direct the reader to [FP7-IRATI's](http://irati.eu) [D3.1](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.1-v1.0.pdf), [D3.2](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.2-v1.0.pdf) and [D3.3](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.3-bundle.zip). The software architecture of IRATI is shown in Figure 1. 
@@ -143,4 +143,4 @@ The task of a shim DIF is to put as small as possible a veneer over a legacy pro
 
 * **Shim IPC Process over TCP / UDP**.  The shim IPC Process over TCP/UDP module makes use of the socket layer and the DNS resolver functionalities available in the kernel. This shim DIF provides two types of flows: reliable - mapped to TCP connections -, and unreliable - mapped to UDP. The mapping of registered IPC Process names to IP addresses and port numbers can be performed by two means: statically (configured at the shim DIF’s initialization time) or dynamically (via the use of DNS SRV records). 
 
-//////////////////////////////////////////
+-->
