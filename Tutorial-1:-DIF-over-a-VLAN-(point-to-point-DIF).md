@@ -20,6 +20,7 @@ _**NOTE**: If you are installing IRATI in a VirtualBox VM, please do not use the
 For this simple experiment we will use the _shim DIF over 802.1q_ and the _normal DIF_, therefore we need to load the modules that provide kernel support for these functionalities.
 
     modprobe shim-eth-vlan
+    modprobe rina-default-plugin
     modprobe normal-ipcp
 
 ### Editing the configuration file
