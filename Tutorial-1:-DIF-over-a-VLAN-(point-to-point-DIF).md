@@ -68,50 +68,53 @@ The only configuration parameter required by this DIF is the _interface-name_ wh
 This section is used to configure the constants of the Error and Flow Control Protocol used in the DIF, like the length of the fields in the PCI of DTP PDUs (address, cepId, length, qosId, sequence numbers) or some DIF constants like the maximum PDU Size or the Maximum PDU lifetime (currently not enforced by the IRATI implementation yet). Now let's go to the _qosCubes_ section:
 
     "qosCubes" : [ {
-         "name" : "unreliablewithflowcontrol",
-         "id" : 1, 
+		 "name" : "unreliablewithflowcontrol",
+         "id" : 1,
          "partialDelivery" : false,
-         "orderedDelivery" : false,
+         "orderedDelivery" : true,
          "efcpPolicies" : {
-           "dtcpPresent" : true,
-           "dtcpConfiguration" : {
-             "rtxControl" : false,
-             "flowControl" : true,
-             "flowControlConfig" : {
-               "rateBased" : false,
-               "windowBased" : true,
-               "windowBasedConfig" : {
-                 "maxClosedWindowQueueLength" : 200,
-                 "initialCredit" : 50
-               }
-             }
-           }
-         } 
+              "initialATimer" : 300,
+              "dtcpPresent" : true,
+              "dtcpConfiguration" : {
+                   "rtxControl" : false,
+                   "flowControl" : true,
+                   "flowControlConfig" : {
+                       "rateBased" : false,
+                       "windowBased" : true,
+                       "windowBasedConfig" : {
+                         "maxClosedWindowQueueLength" : 50,
+                         "initialCredit" : 50
+                        }
+                   }
+              }
+          } 
        }, { 
      	 "name" : "reliablewithflowcontrol",
-         "id" : 2, 
+         "id" : 2,
          "partialDelivery" : false,
-         "orderedDelivery" : false,
+         "orderedDelivery" : true,
+         "maxAllowableGap": 0,
          "efcpPolicies" : {
-           "dtcpPresent" : true,
-           "dtcpConfiguration" : {
-             "rtxControl" : true,
-             "rtxControlConfig" : {
-               "dataRxmsNmax" : 5,
-               "initialRtxTime" : 20
-             },
-             "flowControl" : true,
-             "flowControlConfig" : {
-               "rateBased" : false,
-               "windowBased" : true,
-               "windowBasedConfig" : {
-                 "maxClosedWindowQueueLength" : 200,
-                 "initialCredit" : 50
-               }
-             }
-           }
-         } 
-     } ],
+              "initialATimer" : 300,
+              "dtcpPresent" : true,
+              "dtcpConfiguration" : {
+                   "rtxControl" : true,
+                   "rtxControlConfig" : {
+                       "dataRxmsNmax" : 5,
+                       "initialRtxTime" : 1000
+                   },
+                   "flowControl" : true,
+                   "flowControlConfig" : {
+                       "rateBased" : false,
+                       "windowBased" : true,
+                       "windowBasedConfig" : {
+                         "maxClosedWindowQueueLength" : 50,
+                         "initialCredit" : 50
+               		    }
+             		}
+           	  }
+         }
+     } ], 
 
 Each DIF can provide one or more QoS cubes that define the different classes of service a DIF can provide. When an application requests the allocation of a flow it provides a high-level specification of the characteristics the flow must honour. When the DIF receives the allocation request, it matches the application requirements against the QoS cubes the DIF supports. If there is one or more that can fulfill the request, the DIF chooses one of them, and uses the EFCP policies associated to that particular QoS cube in order to instantiate and configure the EFCP connection supporting the flow. 
 
@@ -339,4 +342,3 @@ If you inspect the RIB of any of the two IPC Processes, you will be able to see 
     * Connection ids of the connection supporting this flow: +
     Src CEP-id 0; Dest CEP-id 0; Qos-id 1
     * Index of the current active connection for this flow: 0
-
