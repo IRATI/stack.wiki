@@ -42,7 +42,7 @@ Copy the following files into <installation_path>/etc. The configuration assumes
 ## System initialization
 
 ### Customer border router
-Configure the VLAN 300 on the eth1 interface.
+Configure the VLAN 300 on the eth1 interface
 
     modprobe 8021q
     ip link add link eth1 name eth1.300 type vlan id 300
@@ -54,3 +54,21 @@ Load the RINA kernel modules
     modprobe shim-eth-vlan
     modprobe rina-default-plugin
     modprobe normal-ipcp
+
+Startup the IPC Manager in the background
+
+    cd <installation_path>/bin
+    ./ipcm -c ../etc/ipcm.conf -l DEBUG &
+
+Log into the IPCM console
+
+    telnet localhost 32766
+
+If everything went ok, you should see the following output when typing the "list-ipcps" command
+
+    IPCM >>> list-ipcps
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | test-eth-vlan:1:: | shim-eth-vlan | ASSIGNED TO DIF 300 | test3.IRATI-1-- | -
+        2 | test3.IRATI:1:: | normal-ipc | ASSIGNED TO DIF normal.DIF | vpn2.IRATI-1-- | -
+        3 | vpn2.IRATI:1:: | normal-ipc | ASSIGNED TO DIF vpn.DIF | - | -
+
