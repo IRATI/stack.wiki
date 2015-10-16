@@ -42,14 +42,14 @@ Copy the following files into <installation_path>/etc. The configuration assumes
 ## System initialization
 
 ### Customer border router
-* Configure the VLAN 300 on the eth1 interface.
+Configure the VLAN 300 on the eth1 interface.
 
     modprobe 8021q
     ip link add link eth1 name eth1.300 type vlan id 300
     ip link set dev eth1 up
     ip link set dev eth1.300 up
 
-* Load the RINA kernel modules
+Load the RINA kernel modules
 
     modprobe shim-eth-vlan
     modprobe rina-default-plugin
