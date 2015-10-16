@@ -107,3 +107,47 @@ If everything went ok, you should see the following output when typing the "list
         3 | C.IRATI:1:: | normal-ipc | ASSIGNED TO DIF regional.DIF | F.IRATI-1-- | -
         4 | B.IRATI:1:: | normal-ipc | ASSIGNED TO DIF access.DIF | F.IRATI-1-- | -
         5 | F.IRATI:1:: | normal-ipc | ASSIGNED TO DIF multi-provider.DIF | - | -
+
+### Provider 2 border router
+Configure the VLAN 310 on the eth1 interface
+
+    modprobe 8021q
+    ip link add link eth1 name eth1.310 type vlan id 310
+    ip link set dev eth1 up
+    ip link set dev eth1.310 up
+
+Load the RINA kernel modules
+
+    modprobe shim-eth-vlan
+    modprobe rina-default-plugin
+    modprobe normal-ipcp
+
+Startup the IPC Manager in the background
+
+    cd <installation_path>/bin
+    ./ipcm -c ../etc/ipcm.conf -l DEBUG &
+
+Log into the IPCM console
+
+    telnet localhost 32766
+
+If everything went ok, you should see the following output when typing the "list-ipcps" command
+
+    IPCM >>> list-ipcps
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | test-eth-vlan:1:: | shim-eth-vlan | ASSIGNED TO DIF 310 | D.IRATI-1-- | -
+        2 | D.IRATI:1:: | normal-ipc | ASSIGNED TO DIF regional.DIF | G.IRATI-1-- | -
+        3 | G.IRATI:1:: | normal-ipc | ASSIGNED TO DIF multi-provider.DIF | - | -
+
+## Enrollment
+From the provider border router 2, open the IPCM console and type the following commands
+
+    telnet localhost 32766
+    IPCM >>> enroll-to-dif 2 regional.DIF 310 C.IRATI 1
+    DIF enrollment successfully completed in 12 ms
+
+    IPCM >>> enroll-to-dif 3 multi-provider.DIF regional.DIF F.IRATI 1
+    DIF enrollment successfully completed in 16 ms
+
+
+
