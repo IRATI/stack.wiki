@@ -149,5 +149,46 @@ From the provider border router 2, open the IPCM console and type the following 
     IPCM >>> enroll-to-dif 3 multi-provider.DIF regional.DIF F.IRATI 1
     DIF enrollment successfully completed in 16 ms
 
+If everything went ok, you should see the "DIF enrollment successfully ..." statements. Now from the provider border router 1, open the IPCM console and type the following commands
+
+    telnet localhost 32766
+    IPCM >>> enroll-to-dif 4 access.DIF 300 A.IRATI 1
+    DIF enrollment successfully completed in 117 ms
+    
+   IPCM >>> enroll-to-dif 5 multi-provider.DIF access.DIF E.IRATI 1
+   DIF enrollment successfully completed in 124 ms
+
+## Trying some applications
+
+### rina-echo-time
+Open a rina-echo-time server at the provider border router 2
+
+    cd <stack installation path>/bin
+    ./rina-echo-time -l
+    18924(1445007262)#librina.logs (DBG): New log level: INFO
+    18924(1445007262)#librina.nl-manager (INFO): Netlink socket connected to local port 18924 
+
+If everything went ok, you should see the log statements. Now, at the customer border router open a rina-echo-time client, which will be sending 10.000 SDUs of 1400 bytes and maximum speeds, and compute some statistics from the replies.
+
+    cd <stack installation path>/bin
+    ./rina-echo-time -w 0 -c 10000 -s 1400
+    4063(1445007376)#librina.logs (DBG): New log level: INFO
+    4063(1445007376)#librina.nl-manager (INFO): Netlink socket connected to local port 4063 
+    Flow allocation time = 8.332 ms
+    SDU size = 1400, seq = 0, RTT = 1.2622 ms
+    SDU size = 1400, seq = 1, RTT = 2.5178 ms
+    SDU size = 1400, seq = 2, RTT = 2.1021 ms
+    SDU size = 1400, seq = 3, RTT = 1.6331 ms
+    SDU size = 1400, seq = 4, RTT = 1.5633 ms
+    SDU size = 1400, seq = 5, RTT = 3.3219 ms
+                       ...
+    SDU size = 1400, seq = 9996, RTT = 0.53697 ms
+    SDU size = 1400, seq = 9997, RTT = 0.43168 ms 
+    SDU size = 1400, seq = 9998, RTT = 0.48405 ms
+    SDU size = 1400, seq = 9999, RTT = 0.52331 ms
+    SDUs sent: 10000; SDUs received: 10000; 0% SDU loss
+    Minimum RTT: 0.3724 ms; Maximum RTT: 4.3496 ms; Average RTT:0.55281 ms; Standard deviation: 0.27377 ms
+
+
 
 
