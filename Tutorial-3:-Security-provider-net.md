@@ -68,7 +68,42 @@ If everything went ok, you should see the following output when typing the "list
 
     IPCM >>> list-ipcps
     Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
-        1 | test-eth-vlan:1:: | shim-eth-vlan | ASSIGNED TO DIF 300 | test3.IRATI-1-- | -
-        2 | test3.IRATI:1:: | normal-ipc | ASSIGNED TO DIF normal.DIF | vpn2.IRATI-1-- | -
-        3 | vpn2.IRATI:1:: | normal-ipc | ASSIGNED TO DIF vpn.DIF | - | -
+        1 | test-eth-vlan:1:: | shim-eth-vlan | ASSIGNED TO DIF 300 | A.IRATI-1-- | -
+        2 | A.IRATI:1:: | normal-ipc | ASSIGNED TO DIF access.DIF | E.IRATI-1-- | -
+        3 | E.IRATI:1:: | normal-ipc | ASSIGNED TO DIF multi-provider.DIF | - | -
 
+### Provider 1 border router
+Configure the VLAN 300 on the eth1 interface and VLAN 310 on the eth2 interface
+
+    modprobe 8021q
+    ip link add link eth1 name eth1.300 type vlan id 300
+    ip link set dev eth1 up
+    ip link set dev eth1.300 up
+    ip link add link eth2 name eth2.310 type vlan id 310
+    ip link set dev eth2 up
+    ip link set dev eth2.310 up
+
+Load the RINA kernel modules
+
+    modprobe shim-eth-vlan
+    modprobe rina-default-plugin
+    modprobe normal-ipcp
+
+Startup the IPC Manager in the background
+
+    cd <installation_path>/bin
+    ./ipcm -c ../etc/ipcm.conf -l DEBUG &
+
+Log into the IPCM console
+
+    telnet localhost 32766
+
+If everything went ok, you should see the following output when typing the "list-ipcps" command
+
+    IPCM >>> list-ipcps
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | test-eth-vlan:1:: | shim-eth-vlan | ASSIGNED TO DIF 300 | B.IRATI-1-- | -
+        2 | test-eth-vlan2:1:: | shim-eth-vlan | ASSIGNED TO DIF 310 | C.IRATI-1-- | -
+        3 | C.IRATI:1:: | normal-ipc | ASSIGNED TO DIF regional.DIF | F.IRATI-1-- | -
+        4 | B.IRATI:1:: | normal-ipc | ASSIGNED TO DIF access.DIF | F.IRATI-1-- | -
+        5 | F.IRATI:1:: | normal-ipc | ASSIGNED TO DIF multi-provider.DIF | - | -
