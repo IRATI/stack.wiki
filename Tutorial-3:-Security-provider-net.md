@@ -34,7 +34,7 @@ Copy the following files into <installation_path>/etc. The configuration assumes
 Copy the following files into <installation_path>/etc. The configuration assumes that this system will communicate via the Ethernet interface "eth1", configured with VLAN "310".
 
 * [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/ipcm.conf)
-* [DIF (shim) 300 template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/shim-eth-vlan.dif)
+* [DIF (shim) 310 template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/shim-eth-vlan.dif)
 * [Default DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/default.dif)
 * [Regional DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/regional.dif)
 * [Multi-provider DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/multi-provider.dif)
