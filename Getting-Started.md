@@ -1,4 +1,4 @@
-# How to install IRATI
+# How to install and build IRATI
 IRATI should run on all GNU/Linux OS platforms, if it does not, please file a [bug report](https://github.com/IRATI/stack/issues/new).
 
 ## How to install IRATI in Debian/Linux 7.0 (wheezy)
@@ -52,7 +52,13 @@ Alternatively, you can install the kernel manually. To compile and install the k
 * `make bzImage modules`
 * `make modules_install install`
 
-Afterwards, run the `install-user-from-scratch` script to install the user-space parts.
+Afterwards, run the `install-user-from-scratch` script to install the user-space parts. 
+
+If you have already compiled and installed the user-space ones and you want to be able to just build/install librina, rinad or rina-tools separately, you can do the following:
+
+* From the main folder of your local repository, type 'cd build'
+* Then 'cd librina' or 'cd rinad' or 'cd rina-tools'
+* Then 'make install'
 
 # Running IRATI
 First the appropriate kernel space components have to be modprobed. If you want to use a normal IPC process use:
