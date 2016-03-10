@@ -15,6 +15,7 @@ For the user-space parts, the following packages from the default repository are
 * g++
 * openjdk-6-jdk
 * maven
+* libssl-dev
 
 Required packages from the testing repository:
 * Add the testing repository
@@ -82,44 +83,20 @@ There are two ways of configuring the IPC Manager, either by using a configurati
 
 `ipcm -c ../etc/ipcmanager.conf`
 
-### The JSON configuration file
-The configuration file is located in your `INSTALLATION_PATH/etc/ipcmanager.conf`. It contains instructions to optionally instantiate and configure a number of IPC Processes when the IPC Manager Daemon starts its execution.
+### The JSON configuration files
 
-**Local configuration**. The first part of the configuration file contains the settings for IRATI, such as the port the telnet console will be listening on.
+#### Main configuration file (ipcmanager.conf)
+The main configuration file is located in your `INSTALLATION_PATH/etc/ipcmanager.conf`. It contains instructions to optionally instantiate and configure a number of IPC Processes when the IPC Manager Daemon starts its execution.
 
-    "localConfiguration": {
-        "installationPath": "/usr/local/irati/share/rinad",
-        "libraryPath": "/usr/local/irati/lib",
-        "consolePort": 32766,
-        "cdapTimeoutInMs": 10000,
-        "enrollmentTimeoutInMs": 10000,
-        "flowAllocatorTimeoutInMs": 15000,
-        "watchdogPeriodInMs": 60000,
-        "declaredDeadIntervalInMs": 120000,
-        "neighborsEnrollerPeriodInMs": 10000,
-        "lengthOfFlowQueues": 10
+**Local configuration**. The first part of the configuration file contains the settings for IRATI, such as the port the telnet console will be listening on or the paths where to search for user-space or kernel plugins
+
+    "localConfiguration" : {
+        "installationPath" : "/usr/local/irati/bin",
+        "libraryPath" : "/usr/local/irati/lib",
+        "logPath" : "/usr/local/irati/var/log",
+        "consolePort" : 32766,
+        "pluginsPaths" : ["/usr/local/irati/lib/rinad/ipcp", "/lib/modules/4.1.16/extra/"]
     },
-
-**Application to DIF mappings**. The next section specifies the preferences for which DIFs should be used to register and to allocate flows to/from specific applications. If no mapping is provided by a certain application, it will try to randomly select a _normal DIF_ first; if there is non available a _shim DIF_ and if there is none it will fail. 
-
-    "applicationToDIFMappings": [
-        {
-            "encodedAppName": "rina.apps.echotime.server-1--",
-            "difName": "test1.IRATI"
-        },
-        {
-            "encodedAppName": "rina.apps.echotime.client-1--",
-            "difName": "test2.IRATI"
-        },
-        {
-            "encodedAppName": "rina.apps.echotime-2--",
-            "difName": "fantastic.DIF"
-        },
-        {
-            "encodedAppName": "rina.apps.echotime.client-2--",
-            "difName": "fantastic.DIF"
-        }
-    ],
 
 **IPC Processes to create**. The next section specifies which IPC processes should be created. It requires for each IPC process the type, which can be either a normal IPC process, or a certain shim IPC process. Here, the shim
 IPC process is always the shim IPC process for 802.1Q. The names of the IPC process and the DIF then have to be specified. The name of the DIF the IPC process should register with is also supplied. Enrollment however, will have to be done manually from the telnet console.
@@ -140,7 +117,39 @@ IPC process is always the shim IPC process for 802.1Q. The names of the IPC proc
         }
     ],
 
-**DIF Configurations**. This only specifies what DIFs to create, but it does not yet provide how the DIFs should be configured. Thats why there is a section called difConfigurations. The following examples shows the configuration of a shim DIF over Ethernet (where just the interface-name and the VLAN name are required) and the configuration of a Normal DIF (where the different tasks of the IPC Process are configured).
+**DIF Configurations**. This only specifies what DIFs to create, but it does not yet provide how the DIFs should be configured. Thats why there is a section called difConfigurations, which specifies what is the DIF template file for each of the DIF names in the main configuration file (the same template file can be used for multiple DIFs). DIF template files contain the actual configuration of the DIF, including its policies.
+
+    "difConfigurations" : [ {
+        "name" : "300",
+        "template" : "shim-eth-vlan.dif"
+    }, {
+        "name" : "normal.DIF",
+        "template" : "default.dif"
+    } ]
+
+#### Application to DIF mappings (da.map)
+The da.map file contains the preferences for which DIFs should be used to register and to allocate flows to/from specific applications. If no mapping is provided by a certain application, it will try to randomly select a _normal DIF_ first; if there is non available a _shim DIF_ and if there is none it will fail. The contents of the da.map file can be modified while the IPC Manager Daemon is running.
+
+    "applicationToDIFMappings": [
+        {
+            "encodedAppName": "rina.apps.echotime.server-1--",
+            "difName": "test1.IRATI"
+        },
+        {
+            "encodedAppName": "rina.apps.echotime.client-1--",
+            "difName": "test2.IRATI"
+        },
+        {
+            "encodedAppName": "rina.apps.echotime-2--",
+            "difName": "fantastic.DIF"
+        },
+        {
+            "encodedAppName": "rina.apps.echotime.client-2--",
+            "difName": "fantastic.DIF"
+        }
+    ],
+
+#### One or more DIF template configuration files (*.dif)
 
     "difConfigurations": [
         {
