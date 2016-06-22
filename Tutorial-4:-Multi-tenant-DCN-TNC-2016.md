@@ -404,3 +404,67 @@ Log into the IPC Manager console and enroll with system m1 in the NMS DIF
             7 | m8.nms:1:: | normal-ipc | ASSIGNED TO DIF NMS.DIF | - | -
     IPCM >>> exit
     root@m8:~#
+
+### 1.9 M9
+#### 1.9.1 M9 system configuration
+Copy the following files into <installation_path>/etc.
+
+* [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m9/ipcm-t4.conf)
+* [DIF (shim) 19 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m9/shim-eth-vlan.dif)
+* [DIF (shim) 29 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m9/shim-eth-vlan2.dif)
+* [DIF (shim) 39 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m9/shim-eth-vlan3.dif)
+* [DIF (shim) 49 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m9/shim-eth-vlan4.dif)
+* [DIF (shim) 910 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m9/shim-eth-vlan9.dif)
+* [DIF (shim) 911 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m9/shim-eth-vlan10.dif)
+* [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m9/nms.dif)
+
+#### 1.9.2 M9 system initialization
+Configure the required VLANs
+
+    modprobe 8021q
+    ip link add link eth1 name eth1.19 type vlan id 19
+    ip link set dev eth1 up
+    ip link set dev eth1.19 up
+    ip link add link eth2 name eth2.29 type vlan id 29
+    ip link set dev eth2 up
+    ip link set dev eth2.29 up
+    ip link add link eth3 name eth3.39 type vlan id 39
+    ip link set dev eth3 up
+    ip link set dev eth3.39 up
+    ip link add link eth4 name eth4.49 type vlan id 49
+    ip link set dev eth4 up
+    ip link set dev eth4.49 up
+    ip link add link eth9 name eth9.910 type vlan id 910
+    ip link set dev eth9 up
+    ip link set dev eth9.910 up
+    ip link add link eth10 name eth10.911 type vlan id 911
+    ip link set dev eth10 up
+    ip link set dev eth10.911 up
+
+Load the RINA kernel modules
+
+    modprobe shim-eth-vlan
+    modprobe rina-default-plugin
+    modprobe normal-ipcp
+
+Startup the IPC Manager in the background
+
+    cd <installation_path>/bin
+    ./ipcm -c ../etc/ipcm-t4.conf -l DEBUG -a "console, scripting, mad" &
+
+Log into the IPC Manager console and enroll with system m1 in the NMS DIF
+
+    root@m9:~# socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock 
+    IPCM >>> enroll-to-dif 3 NMS.DIF 19 m1.nms 1
+    IPCM >>> DIF enrollment successfully completed
+    IPCM >>> list-ipcps
+        Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+            1 | m9.19:1:: | shim-eth-vlan | ASSIGNED TO DIF 19 | m9.nms-1-- | 2
+            2 | m9.29:1:: | shim-eth-vlan | ASSIGNED TO DIF 29 | - | -
+            3 | m9.39:1:: | shim-eth-vlan | ASSIGNED TO DIF 39 | - | -
+            4 | m9.49:1:: | shim-eth-vlan | ASSIGNED TO DIF 49 | - | -
+            5 | m9.910:1:: | shim-eth-vlan | ASSIGNED TO DIF 910 | - | -
+            6 | m9.911:1:: | shim-eth-vlan | ASSIGNED TO DIF 911 | - | -
+            7 | m9.nms:1:: | normal-ipc | ASSIGNED TO DIF NMS.DIF | - | -
+    IPCM >>> exit
+    root@m9:~#
