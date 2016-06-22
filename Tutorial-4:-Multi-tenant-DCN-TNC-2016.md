@@ -155,7 +155,7 @@ Startup the IPC Manager in the background
 Log into the IPC Manager console and enroll with system m1 in the NMS DIF
 
     root@m2:~# socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock 
-    IPCM >>> enroll-to-dif 3 NMS.DIF 12 m1.nms 1
+    IPCM >>> enroll-to-dif 3 NMS.DIF 13 m1.nms 1
     IPCM >>> DIF enrollment successfully completed
     IPCM >>> list-ipcps
         Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
