@@ -717,3 +717,154 @@ Start the CDAP connector. Now the Manager will register to the NMS DIF and all t
     INFO:CDAP M_CONNECT. Sending to Manager.
     INFO: JSON={"TAX_VERSION":"1.0.0","TAX_LANGUAGE":"CDAP","TAX_DIALECT":"CDAP_RES","TAX_TIME":"1466590270290","TAX_TYPE":"ES_CDAP","TAX_SOURCE":"DMS_AGENT","TAX_ID":"ES_Event#3","TAX_ID_HASH":"-2017988135","TAX_TIME_STRING":"2016-06-22 12:11:10.290","reason":"CDAP_RES","name":"tDMS_AGENT","info":"CDAP response","absSyntax": 115,"opCode": "M_CONNECT","invokeID": 1,"objClass": "","objName": "","objInst": 0,"result": 0,"scope": 0,"authPolicy": {"name": "PSOC_authentication-none"},"destAEInst": "","destAEName": "","destApInst": "1","destApName": "rina.apps.manager","srcAEInst": "","srcAEName": "","srcApInst": "1","srcApName": "m10.mad","resultReason": "","version": 1}
     ...
+
+The CDAP connector log should reflect the flows allocated to the Manager as well as the setup of application connections between the Manager and the Management agents. If we now look at the DMS shell console at type the _listMas_ command, we will see all the systems that have registered.
+
+    listMas dialect:dif
+    dms @ ws-server on ws://localhost:8887: dms: Response from <DMS_MANAGER> 
+
+    List of connected MAs
+    ----
+    3	{m10.mad,1}	Connected
+    4	{m7.mad,1}	Connected
+    1	{m5.mad,1}	Connected
+    2	{m6.mad,1}	Connected
+    11	{m1.mad,1}	Connected
+    10	{m9.mad,1}	Connected
+    9	{m2.mad,1}	Connected
+    12	{m4.mad,1}	Connected
+    7	{m3.mad,1}	Connected
+    8	{m12.mad,1}	Connected
+    5	{m11.mad,1}	Connected
+    6	{m8.mad,1}	Connected
+
+### 3.2 Configuring the Fabric DIF
+We just need to tell the manager to execute the _fabric.ssc_ script. To do so, we go to the Manager shell and type:
+
+    scrun fabric
+
+    running file fabric.ssc
+    ....dms: Response from <DMS_MANAGER> 
+
+    DIFManager: createIPCP -- request dispatched
+
+    dms: Response from <DMS_MANAGER> 
+
+    DIFManager: createIPCP -- request dispatched
+
+    dms: Response from <DMS_MANAGER> 
+
+    DIFManager: createIPCP -- request dispatched
+
+    ..dms: Response from <DMS_MANAGER> 
+
+    DIFManager: createIPCP -- request dispatched
+
+    ..dms: Response from <DMS_MANAGER> 
+
+    DIFManager: createIPCP -- request dispatched
+
+    .dms @ ws-server on ws://localhost:8887: dms: Response from <DMS_MANAGER> 
+
+    DIFManager: createIPCP -- request dispatched
+
+The Manager will issue CDAP operations in form of messages to the Management Agents, which will create the IPC Processes required for the fabric DIF, register them to N-1 DIFs, configure them as members of the fabric DIF and discover its neighbors. If we look at the output of the _list-ipcps_ command in system _m12_ we will see the updated configuration after the fabric DIF has been created.
+
+    socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
+    IPCM >>> list-ipcps
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | m12.112:1:: | shim-eth-vlan | ASSIGNED TO DIF 112 | m12.nms-1-- | 2
+        2 | m12.1012:1:: | shim-eth-vlan | ASSIGNED TO DIF 1012 | m12.fabric-1-- | 8
+        3 | m12.1112:1:: | shim-eth-vlan | ASSIGNED TO DIF 1112 | m12.fabric-1-- | 9
+        4 | m12.300:1:: | shim-eth-vlan | INITIALIZED | - | -
+        5 | m12.nms:1:: | normal-ipc | ASSIGNED TO DIF NMS.DIF | - | 7
+        6 | m12.overlay:1:: | normal-ipc | ASSIGNED TO DIF overlay.DIF | - | -
+        7 | m12.fabric:1:: | normal-ipc | ASSIGNED TO DIF fabric.DIF | - | -
+
+    IPCM >>> exit
+
+### 3.3 Configuring the VPN1 DIF
+We just need to tell the manager to execute the _vpn1.ssc_ script. To do so, we go to the Manager shell and type:
+
+    scrun vpn1
+
+The Manager shell will display a similar output than before. If we go to system _m12_, we will see the updated configuration:
+
+    socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
+    IPCM >>> list-ipcps
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | m12.112:1:: | shim-eth-vlan | ASSIGNED TO DIF 112 | m12.nms-1-- | 2
+        2 | m12.1012:1:: | shim-eth-vlan | ASSIGNED TO DIF 1012 | m12.fabric-1-- | 8
+        3 | m12.1112:1:: | shim-eth-vlan | ASSIGNED TO DIF 1112 | m12.fabric-1-- | 9
+        4 | m12.300:1:: | shim-eth-vlan | INITIALIZED | - | -
+        5 | m12.nms:1:: | normal-ipc | ASSIGNED TO DIF NMS.DIF | - | 7
+        6 | m12.overlay:1:: | normal-ipc | ASSIGNED TO DIF overlay.DIF | m12.vpn1-1-- | -
+        7 | m12.fabric:1:: | normal-ipc | ASSIGNED TO DIF fabric.DIF | m12.vpn1-1-- | 10
+        8 | m12.vpn1:1:: | normal-ipc | ASSIGNED TO DIF vpn1.DIF | - | -
+
+### 3.3 Configuring the VPN2 DIF
+We just need to tell the manager to execute the _vpn2.ssc_ script. To do so, we go to the Manager shell and type:
+
+    scrun vpn2
+
+The Manager shell will display a similar output than before. If we go to system _m12_, we will see the updated configuration:
+
+    socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
+    IPCM >>> list-ipcps
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | m12.112:1:: | shim-eth-vlan | ASSIGNED TO DIF 112 | m12.nms-1-- | 2
+        2 | m12.1012:1:: | shim-eth-vlan | ASSIGNED TO DIF 1012 | m12.fabric-1-- | 8
+        3 | m12.1112:1:: | shim-eth-vlan | ASSIGNED TO DIF 1112 | m12.fabric-1-- | 9
+        4 | m12.300:1:: | shim-eth-vlan | INITIALIZED | - | -
+        5 | m12.nms:1:: | normal-ipc | ASSIGNED TO DIF NMS.DIF | - | 7
+        6 | m12.overlay:1:: | normal-ipc | ASSIGNED TO DIF overlay.DIF | m12.vpn1-1--, m12.vpn2-1-- | -
+        7 | m12.fabric:1:: | normal-ipc | ASSIGNED TO DIF fabric.DIF | m12.vpn1-1--, m12.vpn2-1-- | 10, 11
+        8 | m12.vpn1:1:: | normal-ipc | ASSIGNED TO DIF vpn1.DIF | - | -
+        9 | m12.vpn2:1:: | normal-ipc | ASSIGNED TO DIF vpn2.DIF | - | -
+
+### 3.4 Configuring the VPN3 DIF
+We just need to tell the manager to execute the _vpn3.ssc_ script. To do so, we go to the Manager shell and type:
+
+    scrun vpn3
+
+The Manager shell will display a similar output than before. Now we will check that the configuration applied to the different systems work. To do so, we will start a _rina-tgen_ server and client in VPN3. We start the server in system _m2_:
+
+    root@m2:/usr/local/irati/bin# ./rina-tgen -l
+    61623(1466591055)#librina.logs (DBG): New log level: INFO
+    61623(1466591055)#librina.nl-manager (INFO): Netlink socket connected to local port 61623 
+
+Now we start the client in system _m7_ and run a test of 20 seconds.
+
+    root@m7:/usr/local/irati/bin# ./rina-tgen --duration 20 -s 1400
+    61117(1466591124)#librina.logs (DBG): New log level: INFO
+    61117(1466591124)#librina.nl-manager (INFO): Netlink socket connected to local port 61117 
+    61117(1466591124)#traffic-generator (INFO): starting test
+    61117(1466591144)#traffic-generator (INFO): sent statistics:    498985 SDUs,    698579000 bytes in  19999842 us, 279.4338 Mb/s
+
+This is the log of the server at _m2_:
+
+    61623(1466591124)#traffic-generator (INFO): New flow allocated [port-id = 6]
+    61623(1466591124)#traffic-generator (INFO): Starting test from client traffic.generator.client-1 on port-id 6
+    61623(1466591124)#traffic-generator (INFO): Duration: 20 s, count: 0 sdus, sdu size: 1400 bytes, reporting interval: 1000 ms
+    61623(1466591125)#traffic-generator (INFO): Port    6:     26906 SDUs (    37668400 bytes) in      1000282 us => 26898.4146 p/s,  301.2622 Mb/s
+    61623(1466591126)#traffic-generator (INFO): Port    6:     25961 SDUs (    36345400 bytes) in      1001604 us => 25919.4252 p/s,  290.2976 Mb/s
+    61623(1466591127)#traffic-generator (INFO): Port    6:     26163 SDUs (    36628200 bytes) in      1000527 us => 26149.2194 p/s,  292.8713 Mb/s
+    61623(1466591128)#traffic-generator (INFO): Port    6:     26215 SDUs (    36701000 bytes) in      1000447 us => 26203.2871 p/s,  293.4768 Mb/s
+    61623(1466591129)#traffic-generator (INFO): Port    6:     25749 SDUs (    36048600 bytes) in      1000058 us => 25747.5066 p/s,  288.3721 Mb/s
+    61623(1466591130)#traffic-generator (INFO): Port    6:     26491 SDUs (    37087400 bytes) in      1000213 us => 26485.3586 p/s,  296.6360 Mb/s
+    61623(1466591131)#traffic-generator (INFO): Port    6:     27437 SDUs (    38411800 bytes) in      1000341 us => 27427.6472 p/s,  307.1896 Mb/s
+    61623(1466591132)#traffic-generator (INFO): Port    6:     26222 SDUs (    36710800 bytes) in      1002108 us => 26166.8403 p/s,  293.0686 Mb/s
+    61623(1466591133)#traffic-generator (INFO): Port    6:     26884 SDUs (    37637600 bytes) in      1000023 us => 26883.3817 p/s,  301.0939 Mb/s
+    61623(1466591134)#traffic-generator (INFO): Port    6:     27128 SDUs (    37979200 bytes) in      1000399 us => 27117.1802 p/s,  303.7124 Mb/s
+    61623(1466591135)#traffic-generator (INFO): Port    6:     26201 SDUs (    36681400 bytes) in      1000750 us => 26181.3640 p/s,  293.2313 Mb/s
+    61623(1466591136)#traffic-generator (INFO): Port    6:     27711 SDUs (    38795400 bytes) in      1001607 us => 27666.5399 p/s,  309.8652 Mb/s 
+    61623(1466591137)#traffic-generator (INFO): Port    6:     27160 SDUs (    38024000 bytes) in      1000265 us => 27152.8045 p/s,  304.1114 Mb/s
+    61623(1466591138)#traffic-generator (INFO): Port    6:     25253 SDUs (    35354200 bytes) in      1000130 us => 25249.7175 p/s,  282.7968 Mb/s
+    61623(1466591139)#traffic-generator (INFO): Port    6:     26224 SDUs (    36713600 bytes) in      1000931 us => 26199.6082 p/s,  293.4356 Mb/s
+    61623(1466591141)#traffic-generator (INFO): Port    6:     10542 SDUs (    14758800 bytes) in      1506909 us => 6995.7774 p/s,   78.3527 Mb/s
+    61623(1466591141)#traffic-generator (INFO): Port    6:     12268 SDUs (    17175200 bytes) in      1000808 us => 12258.0955 p/s,  137.2907 Mb/s
+    61623(1466591142)#traffic-generator (INFO): Port    6:     25849 SDUs (    36188600 bytes) in      1000302 us => 25841.1960 p/s,  289.4214 Mb/s
+    61623(1466591143)#traffic-generator (INFO): Port    6:     27138 SDUs (    37993200 bytes) in      1000306 us => 27129.6983 p/s,  303.8526 Mb/s
+    61623(1466591144)#traffic-generator (INFO): Port    6:     25393 SDUs (    35550200 bytes) in      1002403 us => 25332.1269 p/s,  283.7198 Mb/s
+    61623(1466591144)#traffic-generator (INFO): Port    6:    498895 SDUs,    698453000 bytes in     20002 ms, 279.3533 Mb/s
+    61623(1466591144)#traffic-generator (INFO): Flow torn down remotely [port-id = 6]
