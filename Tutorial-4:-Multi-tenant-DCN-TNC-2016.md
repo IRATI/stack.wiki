@@ -630,3 +630,44 @@ Log into the IPC Manager console and enroll with system m1 in the NMS DIF
             5 | m12.nms:1:: | normal-ipc | ASSIGNED TO DIF NMS.DIF | - | -
     IPCM >>> exit
     root@m12:~#
+
+## 2. Installing and configuring the Manager
+The Manager binaries will be soon available from the [ICT PRISTINE project website](http://ict-pristine.eu).
+
+### 2.1 Manager installation
+Unzip the manager binaries to your preferred location in system m1, e.g. _/home/manager_. Once this is done initialize the manager binary scripts:
+
+    root@m1/home/manager/bin/init.sh
+        -----------------------------------------------------------------
+        - generating for target sh
+        gen-run-scripts: using configuration: 
+          - run script name: run
+          - run class      : eu.ict_pristine.wp5.dms.manager.service.DmsExec
+          - java cp        : lib/java/* scripts data
+          - auto-gen reg   : true
+          - java property  : java.property.encoding = file.encoding:UTF-8
+          - java property  : java.property.logback = logback.configurationFile:{APPLICATION_HOME}/etc/logback.xml
+
+        gen-run-scripts: generating scripts for target: sh
+
+        gen-run-scripts: no classmap file name given
+         --> generating main run script - /root/manager/bin/sh/run.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/dms-manager-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/dms-manager-zk-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/dms-shell-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/dms-shell-zk-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/dms-trigger-sim-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/dms-trigger-sim-zk-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/event-to-file-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/event-to-file-zk-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/events-from-log-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/events-from-log-zk-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/gen-configure.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/gen-run-scripts.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/simple-console-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/simple-console-zk-ws.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/ws-server.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/zk-init.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/zk-reset.sh
+         --> generating script from auto-gen-reg - /root/manager/bin/sh/zk-ws-server.sh
+        -----------------------------------------------------------------
