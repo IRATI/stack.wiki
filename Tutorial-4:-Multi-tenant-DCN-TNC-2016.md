@@ -675,13 +675,18 @@ Unzip the manager binaries to your preferred location in system m1, e.g. _/home/
 ### 2.2 Copying DIF templates
 Copy the following DIF template files to the _/home/manager/scripts/_ folder.
 
-* [Fabric DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/ipcm-t4.conf)
-* [Overlay DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlan.dif)
-* [VPN1 DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlan10.dif)
-* [VPN2 DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlan11.dif)
-* [VPN3 DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/nms.dif)
+* [Fabric DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/dif/fabric.dif)
+* [Overlay DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/dif/overlay.dif)
+* [VPN1 DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/dif/vpn1.dif)
+* [VPN2 DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/dif/vpn2.dif)
+* [VPN3 DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/dif/vpn3.dif)
 
 ### 2.3 Copying configuration scripts
 Copy the following DIF template files to the _/home/manager/scripts/_ folder.
+
+* [Fabric DIF script](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/scripts/fabric.ssc)
+* [VPN1 DIF script](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/scripts/vpn1.ssc)
+* [VPN2 DIF script](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/scripts/vpn2.ssc)
+* [VPN3 DIF script](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/scripts/vpn3.ssc)
 
 ## 3. Running the Manager and configuring the DCN
