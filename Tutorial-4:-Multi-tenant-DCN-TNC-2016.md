@@ -214,11 +214,11 @@ Log into the IPC Manager console and enroll with system m1 in the NMS DIF
 Copy the following files into <installation_path>/etc.
 
 * [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m5/ipcm-t4.conf)
-* [DIF (shim) 14 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m5/shim-eth-vlan.dif)
-* [DIF (shim) 49 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m5/shim-eth-vlan7.dif)
+* [DIF (shim) 15 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m5/shim-eth-vlan.dif)
+* [DIF (shim) 58 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m5/shim-eth-vlan7.dif)
 * [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m5/nms.dif)
 
-#### 1.4.2 M5 system initialization
+#### 1.5.2 M5 system initialization
 Configure the required VLANs
 
     modprobe 8021q
