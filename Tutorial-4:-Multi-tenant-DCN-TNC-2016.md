@@ -127,5 +127,5 @@ Copy the following files into <installation_path>/etc.
 
 * [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/ipcm-t4.conf)
 * [DIF (shim) 13 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/shim-eth-vlan.dif)
-* [DIF (shim) 29 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/shim-eth-vlan8.dif)
+* [DIF (shim) 39 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/shim-eth-vlan8.dif)
 * [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/nms.dif)
