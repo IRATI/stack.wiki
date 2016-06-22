@@ -637,7 +637,7 @@ The Manager binaries will be soon available from the [ICT PRISTINE project websi
 ### 2.1 Manager installation
 Unzip the manager binaries to your preferred location in system m1, e.g. _/home/manager_. Once this is done initialize the manager binary scripts:
 
-    root@m1/home/manager/bin/init.sh
+    root@m1:~/home/manager/bin# ./init.sh
         -----------------------------------------------------------------
         - generating for target sh
         gen-run-scripts: using configuration: 
@@ -690,3 +690,30 @@ Copy the following DIF template files to the _/home/manager/scripts/_ folder.
 * [VPN3 DIF script](https://github.com/IRATI/stack/wiki/configurations/tutorial4/manager/scripts/vpn3.ssc)
 
 ## 3. Running the Manager and configuring the DCN
+
+### 3.1 Starting the Manager processes
+Start the websockets server:
+
+    root@m1:~/home/manager/bin/sh# ./ws-server.sh
+
+Start the Manager process:
+
+    root@m1:~/home/manager/bin/sh# ./dms-manager-ws.sh
+
+Start the Manager shell and initialize the Manager with the RINA strategies:
+
+    root@m1:~/home/manager/bin/sh# ./dms-shell-ws.sh
+    ...
+    scrun pr/setup
+
+Start the CDAP connector. Now the Manager will register to the NMS DIF and all the MAs will connect to it.
+
+    root@m1:~/home/manager/bin/sh# LD_LIBRARY_PATH=/usr/local/irati/lib/ ./cc-ws.sh 
+    ...
+    INFO:CDAP M_CONNECT. Sending to Manager.
+    INFO: JSON=  {"TAX_VERSION":"1.0.0","TAX_LANGUAGE":"CDAP","TAX_DIALECT":"CDAP_RES","TAX_TIME":"1466590270157","TAX_TYPE":"ES_CDAP","TAX_SOURCE":"DMS_AGENT","TAX_ID":"ES_Event#1","TAX_ID_HASH":"-2017988137","TAX_TIME_STRING":"2016-06-22 12:11:10.157","reason":"CDAP_RES","name":"tDMS_AGENT","info":"CDAP response","absSyntax": 115,"opCode": "M_CONNECT","invokeID": 1,"objClass": "","objName": "","objInst": 0,"result": 0,"scope": 0,"authPolicy": {"name": "PSOC_authentication-none"},"destAEInst": "","destAEName": "","destApInst": "1","destApName": "rina.apps.manager","srcAEInst": "","srcAEName": "","srcApInst": "1","srcApName": "m5.mad","resultReason": "","version": 1}
+    INFO:CDAP M_CONNECT. Sending to Manager.
+    INFO: JSON={"TAX_VERSION":"1.0.0","TAX_LANGUAGE":"CDAP","TAX_DIALECT":"CDAP_RES","TAX_TIME":"1466590270206","TAX_TYPE":"ES_CDAP","TAX_SOURCE":"DMS_AGENT","TAX_ID":"ES_Event#2","TAX_ID_HASH":"-2017988136","TAX_TIME_STRING":"2016-06-22 12:11:10.206","reason":"CDAP_RES","name":"tDMS_AGENT","info":"CDAP response","absSyntax": 115,"opCode": "M_CONNECT","invokeID": 1,"objClass": "","objName": "","objInst": 0,"result": 0,"scope": 0,"authPolicy": {"name": "PSOC_authentication-none"},"destAEInst": "","destAEName": "","destApInst": "1","destApName": "rina.apps.manager","srcAEInst": "","srcAEName": "","srcApInst": "1","srcApName": "m6.mad","resultReason": "","version": 1}
+    INFO:CDAP M_CONNECT. Sending to Manager.
+    INFO: JSON={"TAX_VERSION":"1.0.0","TAX_LANGUAGE":"CDAP","TAX_DIALECT":"CDAP_RES","TAX_TIME":"1466590270290","TAX_TYPE":"ES_CDAP","TAX_SOURCE":"DMS_AGENT","TAX_ID":"ES_Event#3","TAX_ID_HASH":"-2017988135","TAX_TIME_STRING":"2016-06-22 12:11:10.290","reason":"CDAP_RES","name":"tDMS_AGENT","info":"CDAP response","absSyntax": 115,"opCode": "M_CONNECT","invokeID": 1,"objClass": "","objName": "","objInst": 0,"result": 0,"scope": 0,"authPolicy": {"name": "PSOC_authentication-none"},"destAEInst": "","destAEName": "","destApInst": "1","destApName": "rina.apps.manager","srcAEInst": "","srcAEName": "","srcApInst": "1","srcApName": "m10.mad","resultReason": "","version": 1}
+    ...
