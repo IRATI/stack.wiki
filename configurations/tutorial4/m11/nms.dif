@@ -1,0 +1,59 @@
+{
+    "difType" : "normal-ipc",
+     "knownIPCProcessAddresses" : [ {
+    	 "apName" : "m1.nms",
+    	 "apInstance" : "1",
+    	 "address" : 1
+        }, {
+    	 "apName" : "m2.nms",
+    	 "apInstance" : "1",
+    	 "address" : 2
+        }, {
+         "apName" : "m3.nms",
+         "apInstance" : "1",
+         "address" : 3
+        }, {
+         "apName" : "m4.nms",
+         "apInstance" : "1",
+         "address" : 4
+        }, {
+         "apName" : "m5.nms",
+         "apInstance" : "1",
+         "address" : 5
+        }, {
+         "apName" : "m6.nms",
+         "apInstance" : "1",
+         "address" : 6
+        }, {
+         "apName" : "m7.nms",
+         "apInstance" : "1",
+         "address" : 7
+        }, {
+         "apName" : "m8.nms",
+         "apInstance" : "1",
+         "address" : 8
+        }, {
+         "apName" : "m9.nms",
+         "apInstance" : "1",
+         "address" : 9
+        }, {
+         "apName" : "m10.nms",
+         "apInstance" : "1",
+         "address" : 10
+        }, {
+         "apName" : "m11.nms",
+         "apInstance" : "1",
+         "address" : 11
+        }, {
+         "apName" : "m12.nms",
+         "apInstance" : "1",
+         "address" : 12
+  	} ],
+  	"addressPrefixes" : [ {
+    	 "addressPrefix" : 0,
+    	 "organization" : "N.Bourbaki"
+  	  }, {
+    	 "addressPrefix" : 16,
+    	 "organization" : "IRATI"
+      } ]
+}
