@@ -7,7 +7,12 @@ The image above shows the top view of the DCN scenario, except for the Managemen
 
 ![Tutorial 4 scenario: side view](https://github.com/IRATI/stack/wiki/images/tutorial4-scenario3.png)
 
-## Bootstrap configuration
+## 1. Bootstrap configuration
 Configuration files must be copied to the stack's installation path "etc" folder (e.g. if you installed it in /usr/local/irati, config files must be in /usr/local/irati/etc). The configuration files only create the shim IPCPs in each system as well the IPCP in the _NMS DIF_, all the other DIFs will be created via the Manager.
 
-### M1 system configuration
+### 1.1 M1 system configuration
+Copy the following files into <installation_path>/etc.
+
+* [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb1/ipcm.conf)
+* [DIF (shim) 300 template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb1/shim-eth-vlan.dif)
+* [DIF (shim) 310 template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb1/shim-eth-vlan2.dif)
