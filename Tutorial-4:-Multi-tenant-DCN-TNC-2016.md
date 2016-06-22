@@ -534,7 +534,7 @@ Copy the following files into <installation_path>/etc.
 * [DIF (shim) 1112 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m11/shim-eth-vlan11.dif)
 * [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m11/nms.dif)
 
-#### 1.10.2 M10 system initialization
+#### 1.11.2 M11 system initialization
 Configure the required VLANs
 
     modprobe 8021q
@@ -577,3 +577,56 @@ Log into the IPC Manager console and enroll with system m1 in the NMS DIF
     IPCM >>> exit
     root@m11:~#
 
+### 1.12 M12
+#### 1.12.1 M12 system configuration
+Copy the following files into <installation_path>/etc.
+
+* [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/ipcm-t4.conf)
+* [DIF (shim) 112 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlan.dif)
+* [DIF (shim) 1012 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlan10.dif)
+* [DIF (shim) 1112 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlan11.dif)
+* [DIF (shim) 300 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlantap.dif)
+* [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/nms.dif)
+
+#### 1.12.2 M12 system initialization
+Configure the required VLANs
+
+    modprobe 8021q
+    ip link add link eth1 name eth1.112 type vlan id 112
+    ip link set dev eth1 up
+    ip link set dev eth1.112 up
+    ip link add link eth10 name eth10.1012 type vlan id 1012
+    ip link set dev eth10 up
+    ip link set dev eth10.1012 up
+    ip link add link eth11 name eth11.1112 type vlan id 1112
+    ip link set dev eth11 up
+    ip link set dev eth11.1112 up
+    ip link add link tap0 name tap0.300 type vlan id 300
+    ip link set dev tap0 up
+    ip link set dev tap0.300 up
+
+Load the RINA kernel modules
+
+    modprobe shim-eth-vlan
+    modprobe rina-default-plugin
+    modprobe normal-ipcp
+
+Startup the IPC Manager in the background
+
+    cd <installation_path>/bin
+    ./ipcm -c ../etc/ipcm-t4.conf -l DEBUG -a "console, scripting, mad" &
+
+Log into the IPC Manager console and enroll with system m1 in the NMS DIF
+
+    root@m12:~# socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock 
+    IPCM >>> enroll-to-dif 5 NMS.DIF 112 m1.nms 1
+    IPCM >>> DIF enrollment successfully completed
+    IPCM >>> list-ipcps
+        Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+            1 | m12.112:1:: | shim-eth-vlan | ASSIGNED TO DIF 112 | m12.nms-1-- | 2
+            2 | m12.1012:1:: | shim-eth-vlan | ASSIGNED TO DIF 1012 | - | -
+            3 | m12.1112:1:: | shim-eth-vlan | ASSIGNED TO DIF 1112 | - | -
+            4 | m12.300:1:: | shim-eth-vlan | INITIALIZED | - | -
+            5 | m12.nms:1:: | normal-ipc | ASSIGNED TO DIF NMS.DIF | - | -
+    IPCM >>> exit
+    root@m12:~#
