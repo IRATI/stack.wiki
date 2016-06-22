@@ -1,0 +1,8 @@
+createIPCP dialect:dif, appName:m2.vpn3, appInst:1, difName:vpn3.DIF, difTemplateName:vpn3, maName:m2.mad, ipcpAddr:2, difN1NameList:29
+createIPCP dialect:dif, appName:m4.vpn3, appInst:1, difName:vpn3.DIF, difTemplateName:vpn3, maName:m4.mad, ipcpAddr:4, difN1NameList:49
+createIPCP dialect:dif, appName:m5.vpn3, appInst:1, difName:vpn3.DIF, difTemplateName:vpn3, maName:m5.mad, ipcpAddr:5, difN1NameList:58
+createIPCP dialect:dif, appName:m7.vpn3, appInst:1, difName:vpn3.DIF, difTemplateName:vpn3, maName:m7.mad, ipcpAddr:7, difN1NameList:78
+wait 1000
+createIPCP dialect:dif, appName:m8.vpn3, appInst:1, difName:vpn3.DIF, difTemplateName:vpn3, maName:m8.mad, ipcpAddr:8, difN1NameList:58;78;fabric.DIF, neighbors:m5.vpn3/58/vpn3.DIF;m7.vpn3/78/vpn3.DIF
+wait 2000
+createIPCP dialect:dif, appName:m9.vpn3, appInst:1, difName:vpn3.DIF, difTemplateName:vpn3, maName:m9.mad, ipcpAddr:9, difN1NameList:29;49;fabric.DIF, neighbors:m2.vpn3/29/vpn3.DIF;m4.vpn3/49/vpn3.DIF;m8.vpn3/fabric.DIF/vpn3.DIF

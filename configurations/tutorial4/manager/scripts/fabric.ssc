@@ -1,0 +1,9 @@
+createIPCP dialect:dif, appName:m12.overlay, appInst:1, difName:overlay.DIF, difTemplateName:overlay, maName:m12.mad, ipcpAddr:12, difN1NameList:300
+createIPCP dialect:dif, appName:m10.fabric, appInst:1, difName:fabric.DIF, difTemplateName:fabric, maName:m10.mad, ipcpAddr:10, difN1NameList:810;910;1012
+createIPCP dialect:dif, appName:m11.fabric, appInst:1, difName:fabric.DIF, difTemplateName:fabric, maName:m11.mad, ipcpAddr:11, difN1NameList:811;911;1112
+wait 2000
+createIPCP dialect:dif, appName:m8.fabric, appInst:1, difName:fabric.DIF, difTemplateName:fabric, maName:m8.mad, ipcpAddr:8, difN1NameList:810;811, neighbors:m10.fabric/810/fabric.DIF;m11.fabric/811/fabric.DIF
+wait 2000
+createIPCP dialect:dif, appName:m9.fabric, appInst:1, difName:fabric.DIF, difTemplateName:fabric, maName:m9.mad, ipcpAddr:9, difN1NameList:910;911, neighbors:m10.fabric/910/fabric.DIF;m11.fabric/911/fabric.DIF
+wait 2000
+createIPCP dialect:dif, appName:m12.fabric, appInst:1, difName:fabric.DIF, difTemplateName:fabric, maName:m12.mad, ipcpAddr:12, difN1NameList:1012;1112, neighbors:m10.fabric/1012/fabric.DIF;m11.fabric/1112/fabric.DIF

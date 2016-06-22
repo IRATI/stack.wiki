@@ -1,0 +1,5 @@
+createIPCP dialect:dif, appName:m6.vpn1, appInst:1, difName:vpn1.DIF, difTemplateName:vpn1, maName:m6.mad, ipcpAddr:6, difN1NameList:68
+wait 1000
+createIPCP dialect:dif, appName:m8.vpn1, appInst:1, difName:vpn1.DIF, difTemplateName:vpn1, maName:m8.mad, ipcpAddr:8, difN1NameList:68;fabric.DIF, neighbors:m6.vpn1/68/vpn1.DIF
+wait 2000
+createIPCP dialect:dif, appName:m12.vpn1, appInst:1, difName:vpn1.DIF, difTemplateName:vpn1, maName:m12.mad, ipcpAddr:12, difN1NameList:fabric.DIF;overlay.DIF, neighbors:m8.vpn1/fabric.DIF/vpn1.DIF
