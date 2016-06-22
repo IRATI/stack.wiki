@@ -262,7 +262,7 @@ Copy the following files into <installation_path>/etc.
 * [DIF (shim) 68 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m6/shim-eth-vlan7.dif)
 * [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m6/nms.dif)
 
-#### 1.5.2 M5 system initialization
+#### 1.6.2 M6 system initialization
 Configure the required VLANs
 
     modprobe 8021q
