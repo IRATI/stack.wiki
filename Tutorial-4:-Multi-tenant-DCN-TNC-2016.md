@@ -10,8 +10,8 @@ The image above shows the top view of the DCN scenario, except for the Managemen
 ## 1. Bootstrapping the systems
 Configuration files must be copied to the stack's installation path "etc" folder (e.g. if you installed it in /usr/local/irati, config files must be in /usr/local/irati/etc). The configuration files only create the shim IPCPs in each system as well the IPCP in the _NMS DIF_, all the other DIFs will be created via the Manager.
 
-### M1
-#### 1.1 M1 system configuration
+### 1.1 M1
+#### 1.1.1 M1 system configuration
 Copy the following files into <installation_path>/etc.
 
 * [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m1/ipcm-t4.conf)
@@ -27,3 +27,58 @@ Copy the following files into <installation_path>/etc.
 * [DIF (shim) 111 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m1/shim-eth-vlan10.dif)
 * [DIF (shim) 112 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m1/shim-eth-vlan11.dif)
 * [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m1/nms.dif)
+
+#### 1.1.2 M1 system initialization
+Configure the required VLANs
+
+    modprobe 8021q
+    ip link add link eth1 name eth1.12 type vlan id 12
+    ip link set dev eth1 up
+    ip link set dev eth1.12 up
+    ip link add link eth2 name eth2.13 type vlan id 13
+    ip link set dev eth2 up
+    ip link set dev eth2.13 up
+    ip link add link eth3 name eth3.14 type vlan id 14
+    ip link set dev eth3 up
+    ip link set dev eth3.14 up
+    ip link add link eth4 name eth4.15 type vlan id 15
+    ip link set dev eth4 up
+    ip link set dev eth4.15 up
+    ip link add link eth5 name eth5.16 type vlan id 16
+    ip link set dev eth5 up
+    ip link set dev eth5.16 up
+    ip link add link eth6 name eth6.17 type vlan id 17
+    ip link set dev eth6 up
+    ip link set dev eth6.17 up
+    ip link add link eth7 name eth7.18 type vlan id 18
+    ip link set dev eth7 up
+    ip link set dev eth7.18 up
+    ip link add link eth8 name eth8.19 type vlan id 19
+    ip link set dev eth8 up
+    ip link set dev eth8.19 up
+    ip link add link eth9 name eth9.110 type vlan id 110
+    ip link set dev eth9 up
+    ip link set dev eth9.110 up
+    ip link add link eth10 name eth10.111 type vlan id 111
+    ip link set dev eth10 up
+    ip link set dev eth10.111 up
+    ip link add link eth11 name eth11.112 type vlan id 112
+    ip link set dev eth11 up
+    ip link set dev eth11.112 up
+
+Load the RINA kernel modules
+
+    modprobe shim-eth-vlan
+    modprobe rina-default-plugin
+    modprobe normal-ipcp
+
+Startup the IPC Manager in the background
+
+    cd <installation_path>/bin
+    ./ipcm -c ../etc/ipcm-t4.conf -l DEBUG &
+
+### 1.2 M2
+#### 1.2.1 M2 system configuration
+Copy the following files into <installation_path>/etc.
+
+* [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m2/ipcm-t4.conf)
