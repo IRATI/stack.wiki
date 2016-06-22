@@ -671,3 +671,17 @@ Unzip the manager binaries to your preferred location in system m1, e.g. _/home/
          --> generating script from auto-gen-reg - /root/manager/bin/sh/zk-reset.sh
          --> generating script from auto-gen-reg - /root/manager/bin/sh/zk-ws-server.sh
         -----------------------------------------------------------------
+
+### 2.2 Copying DIF templates
+Copy the following DIF template files to the _/home/manager/scripts/_ folder.
+
+* [Fabric DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/ipcm-t4.conf)
+* [Overlay DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlan.dif)
+* [VPN1 DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlan10.dif)
+* [VPN2 DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/shim-eth-vlan11.dif)
+* [VPN3 DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m12/nms.dif)
+
+### 2.3 Copying configuration scripts
+Copy the following DIF template files to the _/home/manager/scripts/_ folder.
+
+## 3. Running the Manager and configuring the DCN
