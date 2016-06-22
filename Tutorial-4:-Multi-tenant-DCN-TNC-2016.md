@@ -86,7 +86,7 @@ Copy the following files into <installation_path>/etc.
 * [DIF (shim) 29 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m2/shim-eth-vlan8.dif)
 * [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m2/nms.dif)
 
-#### 1.1.2 M2 system initialization
+#### 1.2.2 M2 system initialization
 Configure the required VLANs
 
     modprobe 8021q
@@ -129,3 +129,38 @@ Copy the following files into <installation_path>/etc.
 * [DIF (shim) 13 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/shim-eth-vlan.dif)
 * [DIF (shim) 39 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/shim-eth-vlan8.dif)
 * [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/nms.dif)
+
+#### 1.3.2 M2 system initialization
+Configure the required VLANs
+
+    modprobe 8021q
+    ip link add link eth1 name eth1.13 type vlan id 13
+    ip link set dev eth1 up
+    ip link set dev eth1.13 up
+    ip link add link eth8 name eth8.39 type vlan id 39
+    ip link set dev eth8 up
+    ip link set dev eth8.39 up
+
+Load the RINA kernel modules
+
+    modprobe shim-eth-vlan
+    modprobe rina-default-plugin
+    modprobe normal-ipcp
+
+Startup the IPC Manager in the background
+
+    cd <installation_path>/bin
+    ./ipcm -c ../etc/ipcm-t4.conf -l DEBUG -a "console, scripting, mad" &
+
+Log into the IPC Manager console and enroll with system m1 in the NMS DIF
+
+    root@m2:~# socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock 
+    IPCM >>> enroll-to-dif 3 NMS.DIF 12 m1.nms 1
+    IPCM >>> DIF enrollment successfully completed
+    IPCM >>> list-ipcps
+        Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+            1 | m3.13:1:: | shim-eth-vlan | ASSIGNED TO DIF 13 | m3.nms-1-- | 2
+            2 | m3.39:1:: | shim-eth-vlan | ASSIGNED TO DIF 39 | - | -
+            3 | m3.nms:1:: | normal-ipc | ASSIGNED TO DIF NMS.DIF | - | -
+    IPCM >>> exit
+    root@m2:~#
