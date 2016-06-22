@@ -3,7 +3,11 @@ The goal of this tutorial is to experiment with the configuration of a small RIN
 
 ![Tutorial 4 scenario: top view](https://github.com/IRATI/stack/wiki/images/tutorial4-scenario.png)
 
-![Tutorial 4 scenario: side view](https://github.com/IRATI/stack/wiki/images/tutorial4-scenario2.png)
+The image above shows the top view of the DCN scenario, except for the Management DIF (not shown to not overcomplicate the picture). In the demo configuration the NMS-DAF was running over a dedicated DIF - to better enforce separation of user and management traffic - but this is just a possible configuration: the NMS-DAF can use any underlying DIF. The image below shows a side view of the different levels of DIFs in the DC.
 
-## Configuration
-Configuration files must be copied to the stack's installation path "etc" folder (e.g. if you installed it in /usr/local/irati, config files must be in /usr/local/irati/etc).
+![Tutorial 4 scenario: side view](https://github.com/IRATI/stack/wiki/images/tutorial4-scenario3.png)
+
+## Bootstrap configuration
+Configuration files must be copied to the stack's installation path "etc" folder (e.g. if you installed it in /usr/local/irati, config files must be in /usr/local/irati/etc). The configuration files only create the shim IPCPs in each system as well the IPCP in the _NMS DIF_, all the other DIFs will be created via the Manager.
+
+### M1 system configuration
