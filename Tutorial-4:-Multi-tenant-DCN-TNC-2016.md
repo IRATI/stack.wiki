@@ -130,7 +130,7 @@ Copy the following files into <installation_path>/etc.
 * [DIF (shim) 39 template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/shim-eth-vlan8.dif)
 * [NMS DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial4/m3/nms.dif)
 
-#### 1.3.2 M2 system initialization
+#### 1.3.2 M3 system initialization
 Configure the required VLANs
 
     modprobe 8021q
