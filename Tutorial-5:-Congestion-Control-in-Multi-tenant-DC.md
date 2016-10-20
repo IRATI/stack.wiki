@@ -25,7 +25,7 @@ To prepare the scripts which have to be copied on the remote nodes you must open
 
 To prepare these scripts you need to:
 * Edit the access.txt text file and modify the user name and IP addresses of the various machines which are part of the experiment. The syntax of such file is: `<machine_name> <machine_ip> <user_name>`. **Note** that no password is present there because I assume you are authenticated with such machine with a mechanism like `ssh-copy-id`, which avoid the insertion of the password every time you issue a command.
-* As for the remote scripts, you will need to adjust the variables which points to mine configuration with the values which are specific to your setup. The values requested usually are: *KVER*, the version of the kernel which is running the IRATI stack; *RDIR*, the directory on the remote equipment where the user space part of IRATI is installed (again, if you sandboxed it); *TDIR*, local directory where you saved scripts and configuration generated.
+* As for the remote scripts, you will need to adjust the variables which points to mine configuration with the values which are specific to your setup. The values requested usually are: *KVER*, the version of the kernel which is running the IRATI stack; *RDIR*, the directory on the remote equipment where the user space part of IRATI is installed (again, if you sandboxed it); *TDIR*, local directory where your saved the local scripts and where configuration files will be generated.
 
 **No scripts?**
 
