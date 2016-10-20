@@ -117,6 +117,7 @@ The last restriction is that, to use ECMP forwarding policy, you also have to se
 	}]
 
 **Resume**
+
 If you correctly followed the instruction until here, you should have a bunch of dif files which will be used by your shim-IPC processes that abstract over Ethernet, and one dc.dif file which set the behavior of the DC DIF. What is left is to copy all these information on the remote nodes using the './conf-to-node.sh' script. Since the scripts copy the folder containing such files on the remote nodes, remember to put there also your dc.dif file.
 
 # Bootstrapping the testbed
@@ -128,7 +129,7 @@ Bootstrapping the system is quite quick now:
 When there three operation finish successfully, you will have your experiment enrolled and ready to go. Test it using one of the utilities offered by IRATI to be sure that the communication has been established. If error occurs, you will have to investigate in the IPCM log or in `kern.log` file to trace the error messages.
 
 # Starting to experiment with DC
-You can use the tools provided with the IRATI stack if you desire to perform some operation on such network, but only if you require a Reliable flow; this is because of the specialized policies bound to unreliable QoS we setup earlier. The Flow Allocation Rate Enforcement FA policy in fact translates the `average bandwidth` field of the QoS in the `Minimum Granted Bandwidth`, and since for the normal tools it's zero, your flow will not allow any byte to pass through.
+You can use the tools provided with the IRATI stack if you desire to perform some operation on such network, but only if you require a Reliable flow; this is because of the specialized policies bound to unreliable QoS we setup earlier. The Flow Allocation Rate Enforcement FA policy in fact translates the `avgBandwidth` field of the QoS in the `Minimum Granted Bandwidth`, and since for the normal tools it's zero, your flow will not allow any byte to pass through.
 
 To overcome this behavior you have two chooses:
 * Modify the tools like `rina-tgen` (the traffic generator) to accept an additional parameter which will be put in the QoS average bandwidth field.
