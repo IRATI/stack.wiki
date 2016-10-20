@@ -133,3 +133,21 @@ You can use the tools provided with the IRATI stack if you desire to perform som
 To overcome this behavior you have two chooses:
 * Modify the tools like `rina-tgen` (the traffic generator) to accept an additional parameter which will be put in the QoS average bandwidth field.
 * Use [rping](https://github.com/IRATI/stack/wiki/rping.zip) software provided by Create-Net, which has been specifically crafted for this setup. Invoke this utility without any arguments to trigger the help and see the options which are available.
+
+**Trivial tenant**
+
+To simulate a flow coming from a Tenant you have to run a server and client instance of the desired software.  
+
+To run a server instance of the `rping` software, for example, you should run:
+
+`./rping t1_srv 1 dc --listen`
+
+This will create a application named `t1_srv` on such node which will register on the DC dif and will wait for incoming connection to occurs. What is left now is running the client instance which will connect with such server. 
+
+To run the client instance, which will also require a certain MGB, you need to run:
+
+`./rping t1_clt 1 dc t1_srv 1 1 30 125000`
+
+which will run a *Flood test* (continue transmission of data) for 30 seconds while requiring a MGB of 125.000 bytes for every time frame of the policy (if you see the DC.dif the default is 10ms).
+
+What will happens now is that such clients will start to achieve the full speed, because is not in competing with any other tenant. If you run again a similar client instance (with a different MGB) with a different application name but terminating at the same server, you will notice that the rate begins to split the resources, while never going under the requested MGB. This because both will attempt to go at full rate at the begin, and will be pushed back due congestion happening along one of the switches used to reach the server. This will generate ECN marked PDU, which are received by the flow on the destination node, which will eventually start to lower the rate while maintaining the Minimum Granted Bandwidth.
