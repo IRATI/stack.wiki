@@ -24,3 +24,91 @@ To prepare the scripts which have to be copied on the remote nodes you must open
 To prepare these scripts you need to:
 * Edit the access.txt text file and modify the user name and IP addresses of the various machines which are part of the experiment. The syntax of such file is: `<machine_name> <machine_ip> <user_name>`. **Note** that no password is present there because I assume you are authenticated with such machine with a mechanism like `ssh-copy-id`, which avoid the insertion of the password every time you issue a command.
 * As for the remote scripts, you will need to adjust the variables which points to mine configuration with the values which are specific to your setup. The values requested usually are: *KVER*, the version of the kernel which is running the IRATI stack; *RDIR*, the directory on the remote equipment where the user space part of IRATI is installed (again, if you sandboxed it); *TDIR*, local directory where you saved scripts and configuration generated.
+
+# Configuration
+The setup will be configure to use RINA over Ethernet. Once you have access to the testbed and the scripts have been adjusted to your setup, just invoke from your machine the command: `./net-resolution.sh <machine_name>`. This will investigate the experiment network and save the necessary data to setup the configuration files later.
+
+**NOTE:** This script heavily depends on vWall, but generate an intermediate text file which will be used later by the scripts. An example of such file is `network.txt` text file. If you generate a file with such a syntax, while maintaining the same name, you can use the automatic configuration generator even if you are not using vWall.
+
+Once the network resolution has been successfully performed, invoke `./conf-generation.sh` to automatically generate configuration files which organize a Shim over Ethernet layer and a DC DIF on its top for every node. Remember to copy also the `dc.dif` file which is present in the script folder with the other configuration files: this will be the DC DIF profile. 
+
+**Datacenter DIF configuration**
+
+This DIF file is already setup to use the policies for Congestion Control, along with ECMP routing strategies. Two QoS are actually present there, which are reliable and unreliable communication: the Unreliable one is configured to use the Congestion Control policies, while traffic with Reliable behavior is maintained as default. This means that, in order to use the CC policies, you must require an unreliable communication between two hosts. You can always decide to change this behavior at any time by editing the QoS settings.
+
+	{
+		"name" : "unreliablewithflowcontrol",
+		"id" : 1,
+		"partialDelivery" : false,
+		"orderedDelivery" : false,
+		"efcpPolicies" : 
+		{
+			"dtpPolicySet" : 
+			{
+				"name" : "default",
+				"version" : "0"
+			},
+			"initialATimer" : 0,
+			"dtcpPresent" : true,
+			"dtcpConfiguration" : 
+			{
+				"dtcpPolicySet" : 
+				{
+					"name" : "cdrr",
+					"version" : "1"
+				},
+				"rtxControl" : false,
+				"flowControl" : true,
+				"flowControlConfig" : 
+				{
+					"rateBased" : true,
+					"rateBasedConfig" : 
+					{
+						"sendingRate" : 95000,
+						"timePeriod" : 10
+					},
+					"windowBased" : false	
+				}
+			}
+		} 
+	},
+
+To use the ECN marking policy needed by the CDRR flow control one, you need to setup your RMT as follows (notice that I also selected the use of a custom ECMP forwarding policy):
+
+	"rmtConfiguration" : 
+	{
+		"pffConfiguration" : 
+		{     
+			"policySet" : 
+			{
+				"name" : "pffb",
+				"version" : "1"
+			}
+		},
+		"policySet" : 
+		{
+			"name" : "ecn",
+			"version" : "1"
+		}
+	},
+
+Next modification of the DIF profile will be to adopt a custom flow allocation policy which allows application to specify the MGB required for their communication.
+
+	"flowAllocatorConfiguration" : 
+	{ 
+		"policySet" : 
+		{ 
+			"name" : "fare",
+			"version" : "1" 
+		}
+	},
+
+The last restriction is that, to use ECMP forwarding policy, you also have to set the routing one. Instead of the classical Dijkstra, you should select the ECMPDijkstra embedded in the default ones.
+
+	{
+		"name"  : "routingAlgorithm",
+		"value" : "ECMPDijkstra"
+	}]
+
+**Resume**
+If you correctly followed the instruction until here, you should have a bunch of dif files which will be used by your shim-IPC processes that abstract over Ethernet, and one dc.dif file which set the behavior of the DC DIF. What is left is to copy all these information on the remote nodes using the './conf-to-node.sh' script. Since the scripts copy the folder containing such files on the remote nodes, remember to put there also your dc.dif file.
