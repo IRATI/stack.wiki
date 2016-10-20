@@ -122,7 +122,7 @@ If you correctly followed the instruction until here, you should have a bunch of
 
 # Bootstrapping the testbed
 Bootstrapping the system is quite quick now:
-* Run `./prepare-interfaces.sh` if you need to do some operation on the network interfaces before running the IPCP process on it. This is useful if you want to change some properties like MTU, or limit the speed with eth_tools.
+* Run `./prepare-interfaces.sh` if you need to do some operation on the network interfaces before running the IPCP process on it. This is necessary to prepare the Ethernet interfaces to work with the shim IPC Process.
 * Run `./prepare-nodes.sh` will run the IPCM with the given configuration file. For shims this file is already named as `<vlan>.<machine_name>.dif`, while for DC DIF the file is fixed to `dc.dif`.
 * Run `./enroll-nodes.sh` to perform the necessary enrollment operations. Note that enrollments orders are listed in `enroll.txt` file in the local scripts. The syntax for such file is `<machine_name> <ipcp id> <dif_name> <supporting_dif_name> <target_ipcp_name> <target_ipcp_instance>`.
 
