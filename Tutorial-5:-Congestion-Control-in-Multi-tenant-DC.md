@@ -25,7 +25,7 @@ To prepare the scripts which have to be copied on the remote nodes you must open
 
 To prepare these scripts you need to:
 * Edit the access.txt text file and modify the user name and IP addresses of the various machines which are part of the experiment. The syntax of such file is: `<machine_name> <machine_ip> <user_name>`. **Note** that no password is present there because I assume you are authenticated with such machine with a mechanism like `ssh-copy-id`, which avoid the insertion of the password every time you issue a command.
-* As for the remote scripts, you will need to adjust the variables which points to mine configuration with the values which are specific to your setup. The values requested usually are: *KVER*, the version of the kernel which is running the IRATI stack; *RDIR*, the directory on the remote equipment where the user space part of IRATI is installed (again, if you sandboxed it); *TDIR*, local directory where your saved the local scripts and where configuration files will be generated.
+* As for the remote scripts, you will need to adjust the variables which points to mine configuration with the values which are specific to your setup. The values requested usually are: **KVER**, the version of the kernel which is running the IRATI stack; **RDIR**, the directory on the remote equipment where the user space part of IRATI is installed (again, if you sandboxed it); **TDIR**, local directory where your saved the local scripts and where configuration files will be generated.
 
 **No scripts?**
 
@@ -118,13 +118,13 @@ The last restriction is that, to use ECMP forwarding policy, you also have to se
 
 **Resume**
 
-If you correctly followed the instruction until here, you should have a bunch of dif files which will be used by your shim-IPC processes that abstract over Ethernet, and one dc.dif file which set the behavior of the DC DIF. What is left is to copy all these information on the remote nodes using the './conf-to-node.sh' script. Since the scripts copy the folder containing such files on the remote nodes, remember to put there also your dc.dif file.
+If you correctly followed the instruction until here, you should have a bunch of dif files which will be used by your shim-IPC processes that abstract over Ethernet, and one dc.dif file which set the behavior of the DC DIF. What is left is to copy all these information on the remote nodes using the `./conf-to-node.sh` script. Since the scripts copy the folder containing such files on the remote nodes, remember to put there also your dc.dif file.
 
 # Bootstrapping the testbed
 Bootstrapping the system is quite quick now:
-* Run './prepare-interfaces.sh' if you need to do some operation on the network interfaces before running the IPCP process on it. This is useful if you want to change some properties like MTU, or limit the speed with eth_tools.
-* Run './prepare-nodes.sh' will run the IPCM with the given configuration file. For shims this file is already named as `<vlan>.<machine_name>.dif`, while for DC DIF the file is fixed to `dc.dif`.
-* Run './enroll-nodes.sh' to perform the necessary enrollment operations. Note that enrollments orders are listed in `enroll.txt` file in the local scripts. The syntax for such file is `<machine_name> <ipcp id> <dif_name> <supporting_dif_name> <target_ipcp_name> <target_ipcp_instance>`.
+* Run `./prepare-interfaces.sh` if you need to do some operation on the network interfaces before running the IPCP process on it. This is useful if you want to change some properties like MTU, or limit the speed with eth_tools.
+* Run `./prepare-nodes.sh` will run the IPCM with the given configuration file. For shims this file is already named as `<vlan>.<machine_name>.dif`, while for DC DIF the file is fixed to `dc.dif`.
+* Run `./enroll-nodes.sh` to perform the necessary enrollment operations. Note that enrollments orders are listed in `enroll.txt` file in the local scripts. The syntax for such file is `<machine_name> <ipcp id> <dif_name> <supporting_dif_name> <target_ipcp_name> <target_ipcp_instance>`.
 
 When there three operation finish successfully, you will have your experiment enrolled and ready to go. Test it using one of the utilities offered by IRATI to be sure that the communication has been established. If error occurs, you will have to investigate in the IPCM log or in `kern.log` file to trace the error messages.
 
