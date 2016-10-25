@@ -119,7 +119,7 @@ And example of IPCM conf file generated is:
 
 IPCP naming during the configuration generation follow a well predictable behavior, which is: `<node_name>.<dif_name>`. Reference on such naming is preserved along all the configuration files, and you need to change this you will have to change the configuration generation scripts and the dc.dif file.
 
-**Finishing the configuration**
+**Resume**
 
 After all these steps, you shall have remote access to your nodes, and the configuration for you experiment ready to be copied to the remote nodes. What is missing is the DC dif file, which you have to configure as you need in order to enable the right policy and configure the supported QoS. For the experiment you can use the dc.dif present in the local scripts folder by copying it in the same directory where all the other configurations files are.
 
