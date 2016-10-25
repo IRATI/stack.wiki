@@ -115,9 +115,15 @@ And example of IPCM conf file generated is:
 		}]
 	}
 
+**I don't want to use the scripts**
+
+Then you will have to do all the changes by hand. :-)
+
+There are lot of useful tutorials that explain how to write a configuration file for a DIF or for the IPC Manager. Follow them in order to match your setup, and arm yourself with lot of patience.
+
 **About naming**
 
-IPCP naming during the configuration generation follow a well predictable behavior, which is: `<node_name>.<dif_name>`. Reference on such naming is preserved along all the configuration files, and you need to change this you will have to change the configuration generation scripts and the dc.dif file.
+IPCP naming during the configuration generation follow a well predictable behavior, which is: `<node_name>.<dif_name>`. Reference on such naming is preserved along all the configuration files, and if you need to change this you will have to change the configuration generation scripts and the dc.dif file.
 
 **Resume**
 
