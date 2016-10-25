@@ -13,39 +13,117 @@ In addition of this, vWall allow you to create OS images of the whole machine, s
 The use of such testbed is not mandatory, so you can use your own machines on your desk and still try such configuration. What is ultimately necessary is the possibility to login to such machine with SSH terminals.
 
 # Scripting to accelerate the configuration
+
 During the description of the experiment I will make use of scripts that have been built in order to simplify all the operations. Some of this scripts are vWall specific, since they interrogate such system to obtain the necessary information that are later use to craft the .dif files necessary to run the experiment. If you use a system which is different from Virtual Wall you will need to adjust such files by hand, and it will take some time to do. Some of this scripts are testbed-independent and can be used on whatever machine (if it has SSH access).
 
 The scripts are organized in two group; one must be shipped on every node in order to provide a local support, while the other must reside on the controller machine, where you issue commands to all the nodes in the network under your control.
 
-**Remote scripts**
+**Using the scripts**
 
-To prepare the scripts which have to be copied on the remote nodes you must open and modify the various variable that you encounter at the begin of each file. Such variables allow to abstract over the folder where the scripts reside, where the user space components of the IRATI stack are (if you sandboxed the installation) and which kernel version you are currently use.
+The step necessary to do for using the scripts are:
 
-If you take the script `launch-ipcm-generic.sh`, for example, you can see at the file beginning the following variables set:
+1. Copy the local scripts on a folder on your machine.
+2. Copy the remote scripts on a folder on any of the nodes of your testbed.
+3. Edit the `access.txt` file on your machine to match the ip address of the remote nodes; syntax is `<node_name> <ip_address> <user_name>`. This will allow the scripts to reach your machines.
+4. If the machine are not already configured for this, use `ssh-copy-id` utility to allows access to your machines without having to type the password every time. After you did this run the script `./run.sh "uname -r"` to check if the configuration is ok; you should be able to see the `uname` command being invoked on every node under your control.
 
-    SANDBOX=/pristine/userspace
-    SCRIPTS=/pristine/scripts
+If you correctly executes such steps you will be able to command your machines remotely with the `./run.sh [machine_name] "command"` scripts, which optionally accepts a node name (as saved in access.txt) to execute the command only on one machine. If you succeeded then you are ready for the next steps.
 
-Such variables point to the area where IRATI user space components are saved and the folder where you saved the remote scripts. Adjust them according to your necessities.
+**Configuration on the vWall**
 
-**Local scripts**
+If you go with vWall configuration you can use the `net-resolution.sh <node_name>` scripts, which interrogates a node and receive the configuration of your network. Such results are then saved in the intermediate file `network.txt` which will be used by the next steps.
 
-To prepare these scripts you need to:
-* Edit the access.txt text file and modify the user name and IP addresses of the various machines which are part of the experiment. The syntax of such file is: `<machine_name> <machine_ip> <user_name>`. **Note** that no password is present there because I assume you are authenticated with such machine with a mechanism like `ssh-copy-id`, which avoid the insertion of the password every time you issue a command.
-* As for the remote scripts, you will need to adjust the variables which points to mine configuration with the values which are specific to your setup. The values requested usually are: **KVER**, the version of the kernel which is running the IRATI stack; **RDIR**, the directory on the remote equipment where the user space part of IRATI is installed (again, if you sandboxed it); **TDIR**, local directory where your saved the local scripts and where configuration files will be generated.
+**NOT using the vWall**
 
-**No scripts?**
+If you don't want to use the virtual Wall testbed, you will need to adjust the `network.txt` text file with the information about the network you are going to use. This is mainly a list of the interfaces and their configuration, which will be used later by the configuration generation scripts to create the necessary files for the IPC Manager to run.
 
-You can also proceed with configuration and bootstrap without the given scripts, but prepare to dedicate lot of time on configuration setup and check. Especially for not-trivial setup, this can take some time.
+The syntax of the `network.txt` file is:
 
-# Configuration
-The setup will be configure to use RINA over Ethernet. Once you have access to the testbed and the scripts have been adjusted to your setup, just invoke from your machine the command: `./net-resolution.sh <machine_name>`. This will investigate the experiment network and save the necessary data to setup the configuration files later.
+`<node_name> <interface_name> <vlan_id> <ip_address>`
 
-**NOTE:** This script heavily depends on vWall, but generate an intermediate text file which will be used later by the scripts. An example of such file is `network.txt` text file. If you generate a file with such a syntax, while maintaining the same name, you can use the automatic configuration generator even if you are not using vWall.
+**Generating the IPCM configuration**
 
-Once the network resolution has been successfully performed, invoke `./conf-generation.sh` to automatically generate configuration files which organize a Shim over Ethernet layer and a DC DIF on its top for every node. Remember to copy also the `dc.dif` file which is present in the script folder with the other configuration files: this will be the DC DIF profile. 
+This is done by the script `conf-generation.sh` script, which will look for `network.txt` information, and will use them to create all the .conf and .dif files necessary for the setup. This generator only work for a layers configuration of multiple Shims over Ethernet and a big DIF which connects all of them, which is the configuration cover for the experiment. At the end of the computation you will find the directory you reserved to host such configuration (see CDIR variable at the begin of the script), which is a bunch of .dif files for the shims and .conf files for the nodes IPCM.
 
-**Datacenter DIF configuration**
+An example of the shim-over-ethernet files generated is:
+
+	{
+		"difType" : "shim-eth-vlan",
+		"configParameters" : 
+		{
+			"interface-name" : "eth61"
+		}
+	}
+
+And example of IPCM conf file generated is:
+
+	{
+		"configFileVersion" : "1.4.1",
+		"localConfiguration" : 
+		{
+			"installationPath" : "/pristine/userspace/bin",
+			"libraryPath" : "/pristine/userspace/lib",
+			"logPath" : "/pristine/userspace/log",
+			"consoleSocket" : "/pristine/userspace/var/ipcm-console.sock", 
+			"pluginsPaths": [
+				"/pristine/userspace/lib/rinad/ipcp",
+				"/lib/modules/4.1.24/extra"
+		]
+		},
+		"ipcProcessesToCreate" :
+		[
+			{
+				"type" : "shim-eth-vlan",
+				"apName" : "s1.102",
+				"apInstance" : "1",
+				"difName" : "102"
+			}
+			,
+			{
+				"type" : "shim-eth-vlan",
+				"apName" : "s1.101",
+				"apInstance" : "1",
+				"difName" : "101"
+			}
+			,
+			{
+				"type" : "normal-ipc",
+				"apName" : "s1.dc",
+				"apInstance" : "1",
+				"difName" : "dc",
+				"difsToRegisterAt" : [
+				"102"
+				,
+				"101"
+			]
+			}
+		],
+		"difConfigurations" : [
+		{
+			"name" : "102",
+			"template" : "102.s1.dif"
+		}
+		,
+		{
+			"name" : "101",
+			"template" : "101.s1.dif"
+		}
+		,
+		{
+			"name" : "dc",
+			"template" : "dc.1.dif"
+		}]
+	}
+
+**About naming**
+
+IPCP naming during the configuration generation follow a well predictable behavior, which is: `<node_name>.<dif_name>`. Reference on such naming is preserved along all the configuration files, and you need to change this you will have to change the configuration generation scripts and the dc.dif file.
+
+**Finishing the configuration**
+
+After all these steps, you shall have remote access to your nodes, and the configuration for you experiment ready to be copied to the remote nodes. What is missing is the DC dif file, which you have to configure as you need in order to enable the right policy and configure the supported QoS. For the experiment you can use the dc.dif present in the local scripts folder by copying it in the same directory where all the other configurations files are.
+
+# Datacenter DIF configuration
 
 This DIF file is already setup to use the policies for Congestion Control, along with ECMP routing strategies. Two QoS are actually present there, which are reliable and unreliable communication: the Unreliable one is configured to use the Congestion Control policies, while traffic with Reliable behavior is maintained as default. This means that, in order to use the CC policies, you must require an unreliable communication between two hosts. You can always decide to change this behavior at any time by editing the QoS settings.
 
