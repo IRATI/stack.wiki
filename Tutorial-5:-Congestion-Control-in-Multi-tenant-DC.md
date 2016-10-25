@@ -212,14 +212,16 @@ The last restriction is that, to use ECMP forwarding policy, you also have to se
 If you correctly followed the instruction until here, you should have a bunch of dif files which will be used by your shim-IPC processes that abstract over Ethernet, and one dc.dif file which set the behavior of the DC DIF. What is left is to copy all these information on the remote nodes using the `./conf-to-node.sh` script. Since the scripts copy the folder containing such files on the remote nodes, remember to put there also your dc.dif file.
 
 # Bootstrapping the testbed
+
 Bootstrapping the system is quite quick now:
 * Run `./prepare-interfaces.sh` if you need to do some operation on the network interfaces before running the IPCP process on it. This is necessary to prepare the Ethernet interfaces to work with the shim IPC Process.
 * Run `./prepare-nodes.sh` will run the IPCM with the given configuration file. For shims this file is already named as `<vlan>.<machine_name>.dif`, while for DC DIF the file is fixed to `dc.dif`.
-* Run `./enroll-nodes.sh` to perform the necessary enrollment operations. Note that enrollments orders are listed in `enroll.txt` file in the local scripts. The syntax for such file is `<machine_name> <ipcp id> <dif_name> <supporting_dif_name> <target_ipcp_name> <target_ipcp_instance>`.
+* Run `./enroll-nodes.sh` to perform the necessary enrollment operations. Note that enrollments orders are listed in `enroll.txt` file in the local scripts. The syntax for such file is `<machine_name> <ipcp id> <dif_name> <supporting_dif_name> <target_ipcp_name> <target_ipcp_instance>`. If you maintained the IPCP names as they originally were, you can use the file as it is, otherwise you will have to update the enrollment operations.
 
-When there three operation finish successfully, you will have your experiment enrolled and ready to go. Test it using one of the utilities offered by IRATI to be sure that the communication has been established. If error occurs, you will have to investigate in the IPCM log or in `kern.log` file to trace the error messages.
+When there three operation finish successfully, you will have your experiment enrolled and ready to go. Test it using one of the utilities offered by IRATI to be sure that the communication has been established. If error occurs, you will have to investigate in the IPCM log (saved by the scripts under the same folder were the IPCM binary is located) or in `kern.log` file to trace the error messages.
 
 # Starting to experiment with DC
+
 You can use the tools provided with the IRATI stack if you desire to perform some operation on such network, but only if you require a Reliable flow; this is because of the specialized policies bound to unreliable QoS we setup earlier. The Flow Allocation Rate Enforcement FA policy in fact translates the `avgBandwidth` field of the QoS in the `Minimum Granted Bandwidth`, and since for the normal tools it's zero, your flow will not allow any byte to pass through.
 
 To overcome this behavior you have two chooses:
@@ -240,6 +242,6 @@ To run the client instance, which will also require a certain MGB, you need to r
 
 `./rping t1_clt 1 dc t1_srv 1 1 30 125000`
 
-which will run a *Flood test* (continue transmission of data) for 30 seconds while requiring a MGB of 125.000 bytes for every time frame of the policy (if you see the DC.dif the default is 10ms).
+which will run a *Flood test* (continue transmission of data) for 30 seconds while requiring a MGB of 125.000 bytes for every time frame of the policy (if you see the DC.dif the default is 10ms, which is time_frame field in the QoS rate based flow control part of the QoS).
 
 What will happens now is that such clients will start to achieve the full speed, because is not in competing with any other tenant. If you run again a similar client instance (with a different MGB) with a different application name but terminating at the same server, you will notice that the rate begins to split the resources, while never going under the requested MGB. This because both will attempt to go at full rate at the begin, and will be pushed back due congestion happening along one of the switches used to reach the server. This will generate ECN marked PDU, which are received by the flow on the destination node, which will eventually start to lower the rate while maintaining the Minimum Granted Bandwidth.
