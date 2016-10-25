@@ -21,6 +21,13 @@ The scripts are organized in two group; one must be shipped on every node in ord
 
 To prepare the scripts which have to be copied on the remote nodes you must open and modify the various variable that you encounter at the begin of each file. Such variables allow to abstract over the folder where the scripts reside, where the user space components of the IRATI stack are (if you sandboxed the installation) and which kernel version you are currently use.
 
+If you take the script `launch-ipcm-generic.sh`, for example, you can see at the file beginning the following variables set:
+
+    SANDBOX=/pristine/userspace
+    SCRIPTS=/pristine/scripts
+
+Such variables point to the area where IRATI user space components are saved and the folder where you saved the remote scripts. Adjust them according to your necessities.
+
 **Local scripts**
 
 To prepare these scripts you need to:
