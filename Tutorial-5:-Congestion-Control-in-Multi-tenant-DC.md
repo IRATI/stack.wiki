@@ -111,7 +111,7 @@ And example of IPCM conf file generated is:
 		,
 		{
 			"name" : "dc",
-			"template" : "dc.1.dif"
+			"template" : "dc.dif"
 		}]
 	}
 
