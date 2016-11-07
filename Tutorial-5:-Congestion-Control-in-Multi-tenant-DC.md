@@ -3,7 +3,11 @@ This tutorial will lead you in the usage and evaluation of performance isolation
 
 ![DC network](https://github.com/IRATI/stack/wiki/images/irati-tutorial5-dc-network.png)
 
+**Picture 1.** Configuration of the experiment network, organized as two layer of switches (nodes 'a') interconnected with core routers (nodes 'c') which provides full bisection bandwidth to servers (nodes 's').
+
 ![DC organization with multi tenancy](https://github.com/IRATI/stack/wiki/images/irati-tutorial5-dc-org.jpg)
+
+**Picture 2.** Configuration of the RINA layers within the DC. Multiple abstraction DIFs provides connection at the DC layer, which offer then it's services to the Tenants.
 
 # Pre-requisites
 We assume that the machines swapped-in to be used in this scenario have a working pristine-1.5 IRATI stack already installed and tested as working. See the 'Getting started' tutorial for additional information on how to clone, setup, compile and install the stack on a Linux machine.
