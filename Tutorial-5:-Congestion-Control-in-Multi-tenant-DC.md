@@ -1,7 +1,7 @@
 # Introduction
 This tutorial will lead you in the usage and evaluation of performance isolation policies for multiple Tenants in Datacenters. This experiment make use of [iMinds testbed no.1](https://www.wall1.ilabt.iminds.be/), which allows users to deploy experiments in an isolated network on a real environment (not simulations). Once swapped-in, the experiment must be set up in order to run the IPCM and the bootstrapping configuration, which will ultimately create a DC-wide DIF. Policies will be introduced at this level, leaving the Tenant organization free to arrange their own network as desired.
 
-![DC network](https://github.com/IRATI/stack/wiki/images/irati-tutorial5-dc-network.jpg)
+![DC network](https://github.com/IRATI/stack/wiki/images/irati-tutorial5-dc-network.png)
 
 ![DC organization with multi tenancy](https://github.com/IRATI/stack/wiki/images/irati-tutorial5-dc-org.jpg)
 
