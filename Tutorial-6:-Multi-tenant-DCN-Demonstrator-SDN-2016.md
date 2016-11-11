@@ -17,4 +17,7 @@ To install the demonstrator you need a **physical Linux machine with support for
 
     git clone https://github.com/IRATI/demonstrator.git
 
-After that cd into the demonstrator directory.
+After that cd into the _demonstrator_ directory.
+
+## 2. Creating the DC scenario demonstrator configuration file
+Enter the _examples_ directory and create a file called _dcvpns.conf_, with the following contents.
