@@ -181,3 +181,32 @@ This will generate a number of configuration files and two scripts: _up.sh_ and 
     I am going to enroll s26 to DIF vpn3 against neighbor tor2, through lower DIF 26
     I am going to enroll s28 to DIF vpn3 against neighbor tor2, through lower DIF 28 
 
+If you type _ls_ to list the contents of the _demonstrator_ folder, you should see a significant number of configuration files:
+
+    README.md	     normal.s24.vpn1.dif	 normal.tor2.vpn1.dif	   s32.ipcm.conf       shimeth.s24.24.dif         shimeth.spine2.320.dif  shimeth.tor3.34.dif
+    TODO		     normal.s25.vpn3.dif	 normal.tor2.vpn3.dif	   s33.ipcm.conf       shimeth.s25.25.dif      shimeth.spine2.420.dif  shimeth.tor3.35.dif
+    access.sh	     normal.s26.vpn3.dif	 normal.tor3.dcfabric.dif  s34.ipcm.conf       shimeth.s26.26.dif      shimeth.tor1.11.dif     shimeth.tor3.36.dif
+    buildroot	     normal.s27.vpn3.dif	 normal.tor3.vpn2.dif	   s35.ipcm.conf       shimeth.s27.27.dif      shimeth.tor1.110.dif    shimeth.tor3.37.dif
+    clean.sh	     normal.s28.vpn3.dif	 normal.tor3.vpn4.dif	   s36.ipcm.conf       shimeth.s28.28.dif      shimeth.tor1.12.dif     shimeth.tor3.38.dif
+    da.map		     normal.s31.vpn2.dif	 normal.tor4.dcfabric.dif  s37.ipcm.conf       shimeth.s31.31.dif      shimeth.tor1.120.dif    shimeth.tor4.41.dif
+    down.sh		     normal.s32.vpn2.dif	 normal.tor4.vpn2.dif	   s38.ipcm.conf       shimeth.s32.32.dif      shimeth.tor1.13.dif     shimeth.tor4.410.dif
+    enroll.py	     normal.s33.vpn2.dif	 normal.tor4.vpn4.dif	   s41.ipcm.conf       shimeth.s33.33.dif      shimeth.tor1.14.dif     shimeth.tor4.42.dif
+    examples	     normal.s34.vpn2.dif	 overlay		   s42.ipcm.conf       shimeth.s34.34.dif      shimeth.tor1.15.dif     shimeth.tor4.420.dif
+    gen.conf	     normal.s35.vpn4.dif	 overlays		   s43.ipcm.conf       shimeth.s35.35.dif      shimeth.tor1.16.dif     shimeth.tor4.43.dif
+    gen.env		     normal.s36.vpn4.dif	 s11.ipcm.conf		   s44.ipcm.conf       shimeth.s36.36.dif      shimeth.tor1.17.dif     shimeth.tor4.44.dif
+    gen.map		     normal.s37.vpn4.dif	 s12.ipcm.conf		   s45.ipcm.conf       shimeth.s37.37.dif      shimeth.tor1.18.dif     shimeth.tor4.45.dif
+    gen.py		     normal.s38.vpn4.dif	 s13.ipcm.conf		   s46.ipcm.conf       shimeth.s38.38.dif      shimeth.tor2.21.dif     shimeth.tor4.46.dif
+    gen_templates.py     normal.s41.vpn2.dif	 s14.ipcm.conf		   s47.ipcm.conf       shimeth.s41.41.dif      shimeth.tor2.210.dif    shimeth.tor4.47.dif
+    gen_templates.pyc    normal.s42.vpn2.dif	 s15.ipcm.conf		   s48.ipcm.conf       shimeth.s42.42.dif      shimeth.tor2.22.dif     shimeth.tor4.48.dif
+    mac2ifname.c	     normal.s43.vpn2.dif	 s16.ipcm.conf		   scripts	       shimeth.s43.43.dif      shimeth.tor2.220.dif    spine1.ipcm.conf
+    normal.s11.vpn1.dif  normal.s44.vpn2.dif	 s17.ipcm.conf		   shimeth.s11.11.dif  shimeth.s44.44.dif      shimeth.tor2.23.dif     spine2.ipcm.conf
+    normal.s12.vpn1.dif  normal.s45.vpn4.dif	 s18.ipcm.conf		   shimeth.s12.12.dif  shimeth.s45.45.dif      shimeth.tor2.24.dif     test.data
+    normal.s13.vpn1.dif  normal.s46.vpn4.dif	 s21.ipcm.conf		   shimeth.s13.13.dif  shimeth.s46.46.dif      shimeth.tor2.25.dif     tor1.ipcm.conf
+    normal.s14.vpn1.dif  normal.s47.vpn4.dif	 s22.ipcm.conf		   shimeth.s14.14.dif  shimeth.s47.47.dif      shimeth.tor2.26.dif     tor2.ipcm.conf
+    normal.s15.vpn3.dif  normal.s48.vpn4.dif	 s23.ipcm.conf		   shimeth.s15.15.dif  shimeth.s48.48.dif      shimeth.tor2.27.dif     tor3.ipcm.conf
+    normal.s16.vpn3.dif  normal.spine1.dcfabric.dif  s24.ipcm.conf		   shimeth.s16.16.dif  shimeth.spine1.110.dif  shimeth.tor2.28.dif     tor4.ipcm.conf
+    normal.s17.vpn3.dif  normal.spine2.dcfabric.dif  s25.ipcm.conf		   shimeth.s17.17.dif  shimeth.spine1.210.dif  shimeth.tor3.31.dif     up.sh
+    normal.s18.vpn3.dif  normal.tor1.dcfabric.dif	 s26.ipcm.conf		   shimeth.s18.18.dif  shimeth.spine1.310.dif  shimeth.tor3.310.dif    update_vm.sh
+    normal.s21.vpn1.dif  normal.tor1.vpn1.dif	 s27.ipcm.conf		   shimeth.s21.21.dif  shimeth.spine1.410.dif  shimeth.tor3.32.dif
+    normal.s22.vpn1.dif  normal.tor1.vpn3.dif	 s28.ipcm.conf		   shimeth.s22.22.dif  shimeth.spine2.120.dif  shimeth.tor3.320.dif
+    normal.s23.vpn1.dif  normal.tor2.dcfabric.dif	 s31.ipcm.conf		   shimeth.s23.23.dif  shimeth.spine2.220.dif  shimeth.tor3.33.dif
