@@ -4,4 +4,4 @@ The following set of tutorials will allow the user of the RINA prototype to setu
 * [2. DIF over two VLANs](https://github.com/IRATI/stack/wiki/Tutorial-2:-DIF-over-two-VLANS)
 * [3. Small provider network with security policies](https://github.com/IRATI/stack/wiki/Tutorial-3:-Security-provider-net)
 * [4. TNC 2016 demo: configuration of a multi-tenant Data centre network](https://github.com/IRATI/stack/wiki/Tutorial-4:-Multi-tenant-DCN-TNC-2016)
-* [5. Multi-tenant Data Centre network with Demonstrator](https://github.com/IRATI/stack/wiki/Tutorial-5:-Multi-tenant-DCN-Demonstrator-SDN-2016)
+* [6. Multi-tenant Data Centre network with Demonstrator](https://github.com/IRATI/stack/wiki/Tutorial-6:-Multi-tenant-DCN-Demonstrator-SDN-2016)
