@@ -345,3 +345,32 @@ Now we access the server named _s13_ and run the rina-echo-time application in c
     Minimum RTT: 2.2743 ms; Maximum RTT: 40.977 ms; Average RTT:2.3671 ms; Standard deviation: 0.55132 ms
     # 
 
+Now we will run rina-tgen in two servers belonging to _VPN4_. We run the rina-tgen server in server _s47_.
+
+    root(130)espriu3[/home/i2cat/edu/demonstrator-dc] ./access.sh s47
+    ./access.sh: 3: ./access.sh: source: not found
+    ./access.sh: 6: [: s47: unexpected operator
+    ./access.sh: 12: [: 2253: unexpected operator
+    Accessing buildroot VM s47
+    Warning: Permanently added '[localhost]:2253' (ECDSA) to the list of known hosts.
+    #rina-tgen -l
+    9465(1478869804)#librina.logs (DBG): New log level: INFO
+    9465(1478869804)#librina.nl-manager (INFO): Netlink socket connected to local port 9465 
+
+And now the rina-tgen client in server _s36_ (remember server links are rate-limited to 25 Mbps, that's about the goodput reported by rina-tgen).
+
+    root(0)espriu3[/home/i2cat/edu/demonstrator-dc] ./access.sh s36
+    ./access.sh: 3: ./access.sh: source: not found
+    ./access.sh: 6: [: s36: unexpected operator
+    ./access.sh: 12: [: 2244: unexpected operator
+    Accessing buildroot VM s36
+    Warning: Permanently added '[localhost]:2244' (ECDSA) to the list of known hosts.
+    # rina-tgen --duration 30 -s 1450
+    9878(1478869876)#librina.logs (DBG): New log level: INFO
+    9878(1478869876)#librina.nl-manager (INFO): Netlink socket connected to local port 9878 
+    9878(1478869876)#traffic-generator (INFO): starting test
+    9878(1478869906)#traffic-generator (INFO): sent statistics:     63254 SDUs,     91718300 bytes in  29999465 us, 24.4586 Mb/s
+    # 
+
+## 7. Tearing down the scenario
+To stop the VMs and destroy any virtual interfaces and software bridges create by _up.sh_, we just need to execute the _down.sh_ script from the main _demonstrator_ folder. If we also want to clean up all the config files generated for the scenario (to be able to generate files for other ones, for example), we just need to call the _clean.sh_ script.
