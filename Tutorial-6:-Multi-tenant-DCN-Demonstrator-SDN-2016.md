@@ -239,9 +239,29 @@ Just execute the _up.sh_ script. This will create all required software bridges 
 
 *Creation of VMS ...*
 
+    ...
+    + qemu-system-x86_64 -kernel ../buildroot/output/images/bzImage -append console=ttyS0 -initrd ../buildroot/output/images/rootfs.cpio -nographic -display none --enable-kvm -smp 2 -m 1024M -device virtio-net-pci,mac=00:0a:0a:0a:01:63,netdev=mgmt -netdev user,id=mgmt,hostfwd=tcp::2223-:22 -vga std -pidfile rina-1.pid -device virtio-net-pci,mac=00:0a:0a:0a:01:01,netdev=data1 -netdev tap,ifname=s11.01,id=data1,script=no,downscript=no,vhost=on
+    + sleep 12
+    + qemu-system-x86_64 -kernel ../buildroot/output/images/bzImage -append console=ttyS0 -initrd ../buildroot/output/images/rootfs.cpio -nographic -display none --enable-kvm -smp 2 -m 1024M -device virtio-net-pci,mac=00:0a:0a:0a:02:63,netdev=mgmt -netdev user,id=mgmt,hostfwd=tcp::2224-:22 -vga std -pidfile rina-2.pid -device virtio-net-pci,mac=00:0a:0a:0a:02:01,netdev=data1 -netdev tap,ifname=s12.01,id=data1,script=no,downscript=no,vhost=on
+    + qemu-system-x86_64 -kernel ../buildroot/output/images/bzImage -append console=ttyS0 -initrd ../buildroot/output/images/rootfs.cpio -nographic -display none --enable-kvm -smp 2 -m 1024M -device virtio-net-pci,mac=00:0a:0a:0a:03:63,netdev=mgmt -netdev user,id=mgmt,hostfwd=tcp::2225-:22 -vga std -pidfile rina-3.pid -device virtio-net-pci,mac=00:0a:0a:0a:03:01,netdev=data1 -netdev tap,ifname=s13.01,id=data1,script=no,downscript=no,vhost=on
+    + sleep 12
+    ...
 
 *Copying files ot VMs ...*
 
+    ...
+    + scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=buildroot/irati_rsa -r -P 2223  normal.s11.vpn1.dif shimeth.s11.11.dif da.map s11.ipcm.conf enroll.py root@localhost:
+    Warning: Permanently added '[localhost]:2223' (ECDSA) to the list of known hosts.
+    normal.s11.vpn1.dif                                                                                                         100% 6917     6.8KB/s   00:00    
+    shimeth.s11.11.dif                                                                                                                  100%  101     0.1KB/s   00:00    
+    da.map                                                                                                                              100%  514     0.5KB/s   00:00    
+    s11.ipcm.conf                                                                                                                       100%  935     0.9KB/s   00:00    
+    enroll.py                                                                                                                           100% 3149     3.1KB/s   00:00    
+    + DONE=0
+    + '[' 0 '!=' 0 ']'
+    + '[' 0 '!=' 0 ']'
+    + ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=buildroot/irati_rsa -p 2223 root@localhost
+    ...
 
 *Starting RINA ...*
 
