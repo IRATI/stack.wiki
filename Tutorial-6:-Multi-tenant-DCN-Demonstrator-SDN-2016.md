@@ -12,3 +12,9 @@ The lower part of the image shows the connectivity graph of the IPC Processes in
 
 ## 1. Getting the demonstrator
 The [Demonstrator](https://github.com/IRATI/demonstrator) is command-line tool (gen.py) which allows the user to easily try and test the IRATI stack in a multi-node scenario. Each node is implemented using a light Virtual Machine (VM), run under the control of the QEMU hypervisor. All the VMs are run locally without any risk for your PC, so you don't need a dedicated machine or multiple physical machines.
+
+To install the demonstrator you need a **physical Linux machine with support for QEMU and KVM**. To obtain the demonstrator, just clone its repository:
+
+    git clone https://github.com/IRATI/demonstrator.git
+
+After that cd into the demonstrator directory.
