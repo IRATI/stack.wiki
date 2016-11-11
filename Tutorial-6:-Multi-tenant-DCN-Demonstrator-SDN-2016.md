@@ -310,3 +310,38 @@ The demonstrator has a convenient script for ssh'ing into each one of the machin
 
 To quit the machine we just need to type the _exit_ command from the machine's command prompt.
  
+## 6. Running rina-echo-time and rina-tgen
+The image run by the demonstrator VMs is shipped with the _rina-echo-time_ and _rina-tgen_ test applications. We will start by running rina-echo-time in a couple of servers belonging to _VPN1_. First we start a rina-echo-time server at the server named _s24_.
+
+    root(0)espriu3[/home/i2cat/edu/demonstrator-dc] ./access.sh s24
+    ./access.sh: 3: ./access.sh: source: not found
+    ./access.sh: 6: [: s24: unexpected operator
+    ./access.sh: 12: [: 2234: unexpected operator
+    Accessing buildroot VM s24
+    Warning: Permanently added '[localhost]:2234' (ECDSA) to the list of known hosts.
+    # rina-echo-time -l
+    7557(1478869401)#librina.logs (DBG): New log level: INFO
+    7557(1478869401)#librina.nl-manager (INFO): Netlink socket connected to local port 7557 
+    7557(1478869401)#rina-echo-time (INFO): Application registered in DIF 
+
+Now we access the server named _s13_ and run the rina-echo-time application in client mode.
+
+    ./access.sh: 3: ./access.sh: source: not found
+    ./access.sh: 6: [: s13: unexpected operator
+    ./access.sh: 12: [: 2225: unexpected operator
+    Accessing buildroot VM s13
+    Warning: Permanently added '[localhost]:2225' (ECDSA) to the list of known hosts.
+    # rina-echo-time -w 0 -s 1200 -c 10000
+    8529(1478869584)#librina.logs (DBG): New log level: INFO
+    8529(1478869584)#librina.nl-manager (INFO): Netlink socket connected to local port 8529 
+    Flow allocation time = 19.564 ms
+    SDU size = 1200, seq = 0, RTT = 3.0179 ms
+    SDU size = 1200, seq = 1, RTT = 2.7679 ms
+    SDU size = 1200, seq = 2, RTT = 2.6824 ms
+    ...
+    SDU size = 1200, seq = 9998, RTT = 2.3279 ms
+    SDU size = 1200, seq = 9999, RTT = 2.326 ms
+    SDUs sent: 10000; SDUs received: 10000; 0% SDU loss
+    Minimum RTT: 2.2743 ms; Maximum RTT: 40.977 ms; Average RTT:2.3671 ms; Standard deviation: 0.55132 ms
+    # 
+
