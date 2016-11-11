@@ -252,18 +252,25 @@ Just execute the _up.sh_ script. This will create all required software bridges 
     ...
     + scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=buildroot/irati_rsa -r -P 2223  normal.s11.vpn1.dif shimeth.s11.11.dif da.map s11.ipcm.conf enroll.py root@localhost:
     Warning: Permanently added '[localhost]:2223' (ECDSA) to the list of known hosts.
-    normal.s11.vpn1.dif                                                                                                         100% 6917     6.8KB/s   00:00    
-    shimeth.s11.11.dif                                                                                                                  100%  101     0.1KB/s   00:00    
-    da.map                                                                                                                              100%  514     0.5KB/s   00:00    
-    s11.ipcm.conf                                                                                                                       100%  935     0.9KB/s   00:00    
-    enroll.py                                                                                                                           100% 3149     3.1KB/s   00:00    
+    normal.s11.vpn1.dif       100% 6917     6.8KB/s   00:00    
+    shimeth.s11.11.dif        100%  101     0.1KB/s   00:00    
+    da.map                    100%  514     0.5KB/s   00:00    
+    s11.ipcm.conf             100%  935     0.9KB/s   00:00    
+    enroll.py                 100% 3149     3.1KB/s   00:00    
     + DONE=0
     + '[' 0 '!=' 0 ']'
     + '[' 0 '!=' 0 ']'
     + ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=buildroot/irati_rsa -p 2223 root@localhost
     ...
 
-*Starting RINA ...*
-
-
 *Triggering enrollments ...*
+
+    ...
+    + SUDO=
+    + enroll.py --lower-dif 210 --dif dcfabric.DIF --ipcm-conf /etc/spine1.ipcm.conf --enrollee-name dcfabric.33.IPCP --enroller-name dcfabric.36.IPCP
+    Looking up identifier for IPCP dcfabric.33.IPCP
+    ["b'Management Agent not started", '', 'Current IPC processes (id | name | type | state | Registered applications |  Port-ids of flows provided)', '    1 | eth.1.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 110 | dcfabric.33.IPCP-1-- | -', '     2 | eth.2.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 210 | dcfabric.33.IPCP-1-- | -', '    3 | eth.3.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 310 | dcfabric.33.IPCP-1-- | -', '    4 | eth.4.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 410 | dcfabric.33.IPCP-1-- | -', '    5 | dcfabric.33.IPCP:1:: | normal-ipc | ASSIGNED TO DIF dcfabric.DIF | - | -', '']
+    enroll-to-dif 5 dcfabric.DIF 210 dcfabric.36.IPCP 1
+
+    ["b'DIF enrollment succesfully completed in 5 ms", '']
+    ...
