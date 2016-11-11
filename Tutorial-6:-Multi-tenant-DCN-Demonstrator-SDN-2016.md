@@ -126,3 +126,58 @@ Enter the _examples_ directory and create a file called _dcvpns.conf_, with the 
     policy dcfabric rmt cas-ps q_max=1000
     policy dcfabric efcp.*.dtcp cas-ps
 
+The first part of the file specifies the ethernet links between the different VMs in the scenario, along with its VLAN and bandwidth restriction if any (in this setup we rate-limit links between servers and ToRs to 25Mbps and between ToRs and spines to 100 Mbps). The second part specifies how DIFs are stacked in each machine. The third part specifies non-default policies for each DIF (otherwise the demonstrator uses a default DIF configuration). 
+
+## 3. Generating the configuration files for each machine and demonstrator scripts
+Go back to the main _demonstrator_ folder, and type the following command:
+
+    ./gen.py -m 1024 -e full-mesh --vhost -f virtio-net-pci -c examples/dcvpns.conf
+
+This will generate a number of configuration files and two scripts: _up.sh_ and _down.sh_. In this case we are using VMs with 1024 MBs of RAM, you can run smaller machines (512 or even 256 if you don't plan to run rina-tgen should be ok). We are also telling the script to enroll all IPCPs to each other (full-mesh option) as long as they have connectivity via an N-1 DIF. The text output after running this script should be the following one:
+
+    You want to run a lot of nodes, so it's better if I give each node some time to boot (since the boot is CPU-intensive)
+    I am going to enroll spine1 to DIF dcfabric against neighbor tor2, through lower DIF 210
+    I am going to enroll spine1 to DIF dcfabric against neighbor tor3, through lower DIF 310
+    I am going to enroll spine1 to DIF dcfabric against neighbor tor4, through lower DIF 410
+    I am going to enroll spine1 to DIF dcfabric against neighbor tor1, through lower DIF 110
+    I am going to enroll spine2 to DIF dcfabric against neighbor tor1, through lower DIF 120
+    I am going to enroll spine2 to DIF dcfabric against neighbor tor3, through lower DIF 320
+    I am going to enroll spine2 to DIF dcfabric against neighbor tor4, through lower DIF 420
+    I am going to enroll spine2 to DIF dcfabric against neighbor tor2, through lower DIF 220
+    I am going to enroll s38 to DIF vpn4 against neighbor tor3, through lower DIF 38
+    I am going to enroll s45 to DIF vpn4 against neighbor tor4, through lower DIF 45
+    I am going to enroll s35 to DIF vpn4 against neighbor tor3, through lower DIF 35
+    I am going to enroll s37 to DIF vpn4 against neighbor tor3, through lower DIF 37
+    I am going to enroll s36 to DIF vpn4 against neighbor tor3, through lower DIF 36
+    I am going to enroll s46 to DIF vpn4 against neighbor tor4, through lower DIF 46
+    I am going to enroll s47 to DIF vpn4 against neighbor tor4, through lower DIF 47
+    I am going to enroll tor3 to DIF vpn4 against neighbor tor4, through lower DIF dcfabric
+    I am going to enroll s48 to DIF vpn4 against neighbor tor4, through lower DIF 48
+    I am going to enroll s13 to DIF vpn1 against neighbor tor1, through lower DIF 13
+    I am going to enroll s12 to DIF vpn1 against neighbor tor1, through lower DIF 12
+    I am going to enroll s11 to DIF vpn1 against neighbor tor1, through lower DIF 11
+    I am going to enroll s14 to DIF vpn1 against neighbor tor1, through lower DIF 14
+    I am going to enroll s22 to DIF vpn1 against neighbor tor2, through lower DIF 22
+    I am going to enroll s23 to DIF vpn1 against neighbor tor2, through lower DIF 23
+    I am going to enroll s21 to DIF vpn1 against neighbor tor2, through lower DIF 21
+    I am going to enroll tor1 to DIF vpn1 against neighbor tor2, through lower DIF dcfabric
+    I am going to enroll s24 to DIF vpn1 against neighbor tor2, through lower DIF 24
+    I am going to enroll tor3 to DIF vpn2 against neighbor tor4, through lower DIF dcfabric
+    I am going to enroll s34 to DIF vpn2 against neighbor tor3, through lower DIF 34
+    I am going to enroll s31 to DIF vpn2 against neighbor tor3, through lower DIF 31
+    I am going to enroll s33 to DIF vpn2 against neighbor tor3, through lower DIF 33
+    I am going to enroll s32 to DIF vpn2 against neighbor tor3, through lower DIF 32
+    I am going to enroll s44 to DIF vpn2 against neighbor tor4, through lower DIF 44
+    I am going to enroll s41 to DIF vpn2 against neighbor tor4, through lower DIF 41
+    I am going to enroll s42 to DIF vpn2 against neighbor tor4, through lower DIF 42
+    I am going to enroll s43 to DIF vpn2 against neighbor tor4, through lower DIF 43
+    I am going to enroll s18 to DIF vpn3 against neighbor tor1, through lower DIF 18
+    I am going to enroll s25 to DIF vpn3 against neighbor tor2, through lower DIF 25
+    I am going to enroll s17 to DIF vpn3 against neighbor tor1, through lower DIF 17
+    I am going to enroll s16 to DIF vpn3 against neighbor tor1, through lower DIF 16
+    I am going to enroll s15 to DIF vpn3 against neighbor tor1, through lower DIF 15
+    I am going to enroll tor1 to DIF vpn3 against neighbor tor2, through lower DIF dcfabric
+    I am going to enroll s27 to DIF vpn3 against neighbor tor2, through lower DIF 27
+    I am going to enroll s26 to DIF vpn3 against neighbor tor2, through lower DIF 26
+    I am going to enroll s28 to DIF vpn3 against neighbor tor2, through lower DIF 28 
+
