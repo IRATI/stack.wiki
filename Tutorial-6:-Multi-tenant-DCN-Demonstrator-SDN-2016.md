@@ -1,0 +1,4 @@
+## Introduction
+The goal of this tutorial is to setup a small RINA-based data centre network capable of supporting isolated computing/storage "slices" for different tenants. The design exploits RINA's recursion capabilities to build a scalable DC architecture using the same building block (the DIF) in two very different scopes: the DC fabric and the tenant layers. . This scenario was demonstrated at the [SDN World Congress 2016](https://tnc16.geant.org/core/event/53). This scenario has been setup with the demonstrator, using an IRATI image with a pristine-1.5 branch snapshot.
+
+![Tutorial 6 scenario: top view](https://github.com/IRATI/stack/wiki/images/tutorial6-scenario.png)
