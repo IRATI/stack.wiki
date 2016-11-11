@@ -210,3 +210,40 @@ If you type _ls_ to list the contents of the _demonstrator_ folder, you should s
     normal.s21.vpn1.dif  normal.tor1.vpn1.dif	 s27.ipcm.conf		   shimeth.s21.21.dif  shimeth.spine1.410.dif  shimeth.tor3.32.dif
     normal.s22.vpn1.dif  normal.tor1.vpn3.dif	 s28.ipcm.conf		   shimeth.s22.22.dif  shimeth.spine2.120.dif  shimeth.tor3.320.dif
     normal.s23.vpn1.dif  normal.tor2.dcfabric.dif	 s31.ipcm.conf		   shimeth.s23.23.dif  shimeth.spine2.220.dif  shimeth.tor3.33.dif
+
+## 4. Running the scenario
+Just execute the _up.sh_ script. This will create all required software bridges and virtual Ethernet interfaces in the hosts, create the VMs, copy the configuration files to each machine, run RINA and trigger enrollments. Since this scenario is quite large it may take something in the 5-10 minutes region for the _up.sh_ script to finalize. Some exercpts of the feedback provided by this script while it is executing:
+
+* Creation of software bridges and virtual Ethernet interfaces ...
+
+    ...
+    + sudo brctl addbr rbr46
+    + sudo ip link set rbr46 up
+    + sudo brctl addbr rbr47
+    + sudo ip link set rbr47 up
+    + sudo brctl addbr rbr48
+    + sudo ip link set rbr48 up
+    + sudo ip tuntap add mode tap name s11.01
+    + sudo ip link set s11.01 up
+    + sudo brctl addif rbr11 s11.01
+    + sudo tc qdisc add dev s11.01 root netem rate 25mbit
+    + sudo ip tuntap add mode tap name tor1.01
+    + sudo ip link set tor1.01 up
+    + sudo brctl addif rbr11 tor1.01
+    + sudo tc qdisc add dev tor1.01 root netem rate 25mbit
+    + sudo ip tuntap add mode tap name spine1.01
+    + sudo ip link set spine1.01 up
+    + sudo brctl addif rbr110 spine1.01
+    + sudo tc qdisc add dev spine1.01 root netem rate 100mbit
+    ...
+
+* Creation of VMS ...
+
+
+* Copying files ot VMs ...
+
+
+* Starting RINA ...
+
+
+* Triggering enrollments ...
