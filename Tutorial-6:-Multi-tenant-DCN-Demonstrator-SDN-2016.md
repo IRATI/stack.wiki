@@ -274,3 +274,39 @@ Just execute the _up.sh_ script. This will create all required software bridges 
 
     ["b'DIF enrollment succesfully completed in 5 ms", '']
     ...
+
+## 5. Accessing the machines
+The demonstrator has a convenient script for ssh'ing into each one of the machines, called _access.sh_ and located at the main _demonstrator_ folder. To access any given machine, you just need to call the script passing the name of the machine as argument (name of the machine as specified in the demonstrator configuration file). For example, let's access _tor1_ and query the status of the IPC Processes via the IPC Manager console:
+
+    root(0)espriu3[/home/i2cat/edu/demonstrator-dc] ./access.sh tor1
+    ./access.sh: 3: ./access.sh: source: not found
+    ./access.sh: 6: [: tor1: unexpected operator
+    ./access.sh: 12: [: 2257: unexpected operator
+    Accessing buildroot VM tor1
+    Warning: Permanently added '[localhost]:2257' (ECDSA) to the list of known hosts.
+    # socat - UNIX:/var/run/ipcm-console.sock
+    IPCM >>> list-ipcps
+    Management Agent not started
+
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | eth.1.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 11 | vpn1.35.IPCP-1-- | 5
+        2 | eth.2.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 110 | dcfabric.35.IPCP-1-- | 1
+        3 | eth.3.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 12 | vpn1.35.IPCP-1-- | 4
+        4 | eth.4.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 120 | dcfabric.35.IPCP-1-- | 2
+        5 | eth.5.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 13 | vpn1.35.IPCP-1-- | 3
+        6 | eth.6.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 14 | vpn1.35.IPCP-1-- | 6
+        7 | eth.7.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 15 | vpn3.35.IPCP-1-- | 11
+        8 | eth.8.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 16 | vpn3.35.IPCP-1-- | 10
+        9 | eth.9.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 17 | vpn3.35.IPCP-1-- | 9
+        10 | eth.10.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 18 | vpn3.35.IPCP-1-- | 8
+        11 | dcfabric.35.IPCP:1:: | normal-ipc | ASSIGNED TO DIF dcfabric.DIF | vpn1.35.IPCP-1--, vpn3.35.IPCP-1-- | 7, 12
+        12 | vpn1.35.IPCP:1:: | normal-ipc | ASSIGNED TO DIF vpn1.DIF | - | -
+        13 | vpn3.35.IPCP:1:: | normal-ipc | ASSIGNED TO DIF vpn3.DIF | - | -
+
+    IPCM >>> exit
+    # exit
+    Connection to localhost closed.
+    root(0)espriu3[/home/i2cat/edu/demonstrator-dc] 
+
+To quit the machine we just need to type the _exit_ command from the machine's command prompt.
+ 
