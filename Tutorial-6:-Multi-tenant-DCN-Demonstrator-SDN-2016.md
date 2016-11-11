@@ -214,7 +214,7 @@ If you type _ls_ to list the contents of the _demonstrator_ folder, you should s
 ## 4. Running the scenario
 Just execute the _up.sh_ script. This will create all required software bridges and virtual Ethernet interfaces in the hosts, create the VMs, copy the configuration files to each machine, run RINA and trigger enrollments. Since this scenario is quite large it may take something in the 5-10 minutes region for the _up.sh_ script to finalize. Some exercpts of the feedback provided by this script while it is executing:
 
-* Creation of software bridges and virtual Ethernet interfaces ...
+*Creation of software bridges and virtual Ethernet interfaces ...*
 
     ...
     + sudo brctl addbr rbr46
@@ -237,13 +237,13 @@ Just execute the _up.sh_ script. This will create all required software bridges 
     + sudo tc qdisc add dev spine1.01 root netem rate 100mbit
     ...
 
-* Creation of VMS ...
+*Creation of VMS ...*
 
 
-* Copying files ot VMs ...
+*Copying files ot VMs ...*
 
 
-* Starting RINA ...
+*Starting RINA ...*
 
 
-* Triggering enrollments ...
+*Triggering enrollments ...*
