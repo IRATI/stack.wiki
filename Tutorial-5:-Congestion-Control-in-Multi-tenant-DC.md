@@ -224,6 +224,8 @@ Bootstrapping the system is quite quick now:
 
 When there three operation finish successfully, you will have your experiment enrolled and ready to go. Test it using one of the utilities offered by IRATI to be sure that the communication has been established. If error occurs, you will have to investigate in the IPCM log (saved by the scripts under the same folder were the IPCM binary is located) or in `kern.log` file to trace the error messages.
 
+Again, if you decided to **skip** the usage of the provided scripts, then open such files and read the operation they do, because you need to do it yourself by hand. Since such files just invokes a set of default operations on the system, if you perform them yourself you should be able to run the scenario without any problem... it will just take lot of time. 
+
 # Starting to experiment with DC
 
 You can use the tools provided with the IRATI stack if you desire to perform some operation on such network, but only if you require a Reliable flow; this is because of the specialized policies bound to unreliable QoS we setup earlier. The Flow Allocation Rate Enforcement FA policy in fact translates the `avgBandwidth` field of the QoS in the `Minimum Granted Bandwidth`, and since for the normal tools it's zero, your flow will not allow any byte to pass through.
