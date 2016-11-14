@@ -232,7 +232,7 @@ You can use the tools provided with the IRATI stack if you desire to perform som
 
 To overcome this behavior you have two chooses:
 * Modify the tools like `rina-tgen` (the traffic generator) to accept an additional parameter which will be put in the QoS average bandwidth field.
-* Use [rping](https://github.com/IRATI/stack/wiki/rping.zip) software provided by Create-Net, which has been specifically crafted for this setup. Invoke this utility without any arguments to trigger the help and see the options which are available.
+* Use [rping](https://github.com/IRATI/stack/wiki/tutorial5/rping.zip) software provided by Create-Net, which has been specifically crafted for this setup. Invoke this utility without any arguments to trigger the help and see the options which are available.
 
 **Trivial tenant**
 
