@@ -26,7 +26,7 @@ The scripts are organized in two group; one must be shipped on every node in ord
 
 The step necessary to do for using the scripts are:
 
-1. Copy the local scripts on a folder on your machine.
+1. Copy the local scripts on a folder on your machine. Local scripts must be aware of the location where you saved the remote ones, so adjust properly their internal variables.
 2. Copy the remote scripts on a folder on any of the nodes of your testbed.
 3. Edit the `access.txt` file on your machine to match the ip address of the remote nodes; syntax is `<node_name> <ip_address> <user_name>`. This will allow the scripts to reach your machines.
 4. If the machine are not already configured for this, use `ssh-copy-id` utility to allows access to your machines without having to type the password every time. After you did this run the script `./run.sh "uname -r"` to check if the configuration is ok; you should be able to see the `uname` command being invoked on every node under your control.
