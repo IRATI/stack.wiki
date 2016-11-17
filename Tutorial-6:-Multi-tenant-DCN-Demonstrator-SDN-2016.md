@@ -126,6 +126,16 @@ Enter the _examples_ directory and create a file called _dcvpns.conf_, with the 
     policy dcfabric rmt cas-ps q_max=1000
     policy dcfabric efcp.*.dtcp cas-ps
 
+    #Application to DIF mappings
+    appmap vpn1 traffic.generator.server 1
+    appmap vpn1 rina.apps.echotime.server 1
+    appmap vpn2 traffic.generator.server 1
+    appmap vpn2 rina.apps.echotime.server 1
+    appmap vpn3 traffic.generator.server 1
+    appmap vpn3 rina.apps.echotime.server 1
+    appmap vpn4 traffic.generator.server 1
+    appmap vpn4 rina.apps.echotime.server 1
+
 The first part of the file specifies the ethernet links between the different VMs in the scenario, along with its VLAN and bandwidth restriction if any (in this setup we rate-limit links between servers and ToRs to 25Mbps and between ToRs and spines to 100 Mbps). The second part specifies how DIFs are stacked in each machine. The third part specifies non-default policies for each DIF (otherwise the demonstrator uses a default DIF configuration). 
 
 ## 3. Generating the configuration files for each machine and demonstrator scripts
