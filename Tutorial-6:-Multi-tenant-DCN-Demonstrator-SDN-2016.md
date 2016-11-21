@@ -121,10 +121,10 @@ Enter the _examples_ directory and create a file called _dcvpns.conf_, with the 
 
     #Policies
     #Multipath FABRIC
-    policy dcfabric rmt.pff multipath
-    policy dcfabric routing link-state routingAlgorithm=ECMPDijkstra
-    policy dcfabric rmt cas-ps q_max=1000
-    policy dcfabric efcp.*.dtcp cas-ps
+    policy dcfabric spine1,spine2 rmt.pff multipath
+    policy dcfabric spine1,spine2 routing link-state routingAlgorithm=ECMPDijkstra
+    policy dcfabric * rmt cas-ps q_max=1000
+    policy dcfabric * efcp.*.dtcp cas-ps
 
     #Application to DIF mappings
     appmap vpn1 traffic.generator.server 1
