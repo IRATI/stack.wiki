@@ -208,3 +208,77 @@ Before running the scenario, we will take a look at the ISP security demo config
     overlay isp3 overlays/ispsec/isp3
     overlay isp4 overlays/ispsec/isp4
     overlay isp5 overlays/ispsec/isp5
+
+In addition to creating the machines and the DIFs, we specify the security policies for the _emall1_ and _emall2_ DIFs (authentication and encryption between all the provider-customer and provider-other provider IPCPs) and also instruct the demonstrator to copy the files holding the credentials to the different VMs.
+
+## 3. Generating the configuration files for each machine and demonstrator scripts
+Go back to the main _demonstrator_ folder, and type the following command:
+
+    ./gen.py -m 1024 -e manual --vhost -f virtio-net-pci -c examples/isp-sec.conf
+
+This will generate a number of configuration files and two scripts: _up.sh_ and _down.sh_. In this case we are using VMs with 1024 MBs of RAM, you can run smaller machines (512 or even 256 if you don't plan to run rina-tgen should be ok). We are also telling the script to enroll all IPCPs to each other (full-mesh option) as long as they have connectivity via an N-1 DIF. The text output after running this script should be the following one:
+
+    ./gen.py --vhost -m 1024 -e manual -f virtio-net-pci -c examples/isp-sec.conf 
+    You want to run a lot of nodes, so it's better if I give each node some time to boot (since the boot is CPU-intensive)
+    I am going to enroll ar1 to DIF access against neighbor manpe1, through lower DIF 100
+    I am going to enroll ar2 to DIF access against neighbor manpe1, through lower DIF 200
+    I am going to enroll ar3 to DIF access against neighbor manpe2, through lower DIF 300
+    I am going to enroll ser1 to DIF access against neighbor manpe3, through lower DIF 510
+    I am going to enroll ser2 to DIF access against neighbor manpe4, through lower DIF 520
+    I am going to enroll manpe1 to DIF access against neighbor manpe2, through lower DIF 410
+    I am going to enroll manpe1 to DIF access against neighbor manpe3, through lower DIF 411
+    I am going to enroll manpe1 to DIF access against neighbor manpe4, through lower DIF 412
+    I am going to enroll manpe2 to DIF access against neighbor manpe3, through lower DIF 420
+    I am going to enroll manpe2 to DIF access against neighbor manpe4, through lower DIF 421
+    I am going to enroll manpe3 to DIF access against neighbor manpe4, through lower DIF 430
+    I am going to enroll core1 to DIF core against neighbor core2, through lower DIF 700
+    I am going to enroll core1 to DIF core against neighbor core3, through lower DIF 710
+    I am going to enroll core2 to DIF core against neighbor core4, through lower DIF 720
+    I am going to enroll core3 to DIF core against neighbor core4, through lower DIF 730
+    I am going to enroll ser1 to DIF core against neighbor core1, through lower DIF 600
+    I am going to enroll ser1 to DIF core against neighbor core2, through lower DIF 610
+    I am going to enroll ser2 to DIF core against neighbor core1, through lower DIF 620
+    I am going to enroll ser2 to DIF core against neighbor core2, through lower DIF 630
+    I am going to enroll edge1 to DIF core against neighbor core3, through lower DIF 640
+    I am going to enroll edge1 to DIF core against neighbor core4, through lower DIF 650
+    I am going to enroll edge2 to DIF core against neighbor core3, through lower DIF 660
+    I am going to enroll edge2 to DIF core against neighbor core4, through lower DIF 670
+    I am going to enroll edge1 to DIF service against neighbor edge2, through lower DIF core
+    I am going to enroll edge1 to DIF service against neighbor ser1, through lower DIF core
+    I am going to enroll edge1 to DIF service against neighbor ser2, through lower DIF core
+    I am going to enroll edge2 to DIF service against neighbor ser1, through lower DIF core
+    I am going to enroll edge2 to DIF service against neighbor ser2, through lower DIF core
+    I am going to enroll ser1 to DIF service against neighbor ser2, through lower DIF core
+    I am going to enroll ar1 to DIF service against neighbor ser1, through lower DIF access
+    I am going to enroll ar1 to DIF service against neighbor ser2, through lower DIF access
+    I am going to enroll ar2 to DIF service against neighbor ser1, through lower DIF access
+    I am going to enroll ar2 to DIF service against neighbor ser2, through lower DIF access
+    I am going to enroll ar3 to DIF service against neighbor ser1, through lower DIF access
+    I am going to enroll ar3 to DIF service against neighbor ser2, through lower DIF access
+    I am going to enroll cpe13 to DIF emall2 against neighbor ar1, through lower DIF 130
+    I am going to enroll cpe23 to DIF emall2 against neighbor ar2, through lower DIF 230
+    I am going to enroll cpe32 to DIF emall2 against neighbor ar3, through lower DIF 320
+    I am going to enroll cpe33 to DIF emall2 against neighbor ar3, through lower DIF 330
+    I am going to enroll ar1 to DIF emall2 against neighbor edge1, through lower DIF service
+    I am going to enroll ar1 to DIF emall2 against neighbor edge2, through lower DIF service
+    I am going to enroll ar2 to DIF emall2 against neighbor edge1, through lower DIF service
+    I am going to enroll ar2 to DIF emall2 against neighbor edge2, through lower DIF service
+    I am going to enroll ar3 to DIF emall2 against neighbor edge1, through lower DIF service
+    I am going to enroll ar3 to DIF emall2 against neighbor edge2, through lower DIF service
+    I am going to enroll edge1 to DIF emall2 against neighbor edge2, through lower DIF service
+    I am going to enroll isp3 to DIF emall2 against neighbor edge1, through lower DIF 810
+    I am going to enroll isp5 to DIF emall2 against neighbor edge2, through lower DIF 830
+    I am going to enroll cpe11 to DIF emall1 against neighbor ar1, through lower DIF 110
+    I am going to enroll cpe12 to DIF emall1 against neighbor ar1, through lower DIF 120
+    I am going to enroll cpe21 to DIF emall1 against neighbor ar2, through lower DIF 210
+    I am going to enroll cpe22 to DIF emall1 against neighbor ar2, through lower DIF 220
+    I am going to enroll cpe31 to DIF emall1 against neighbor ar3, through lower DIF 310
+    I am going to enroll ar1 to DIF emall1 against neighbor edge1, through lower DIF service
+    I am going to enroll ar1 to DIF emall1 against neighbor edge2, through lower DIF service
+    I am going to enroll ar2 to DIF emall1 against neighbor edge1, through lower DIF service
+    I am going to enroll ar2 to DIF emall1 against neighbor edge2, through lower DIF service
+    I am going to enroll ar3 to DIF emall1 against neighbor edge1, through lower DIF service
+    I am going to enroll ar3 to DIF emall1 against neighbor edge2, through lower DIF service
+    I am going to enroll edge1 to DIF emall1 against neighbor edge2, through lower DIF service
+    I am going to enroll isp2 to DIF emall1 against neighbor edge1, through lower DIF 800
+    I am going to enroll isp4 to DIF emall1 against neighbor edge2, through lower DIF 820
