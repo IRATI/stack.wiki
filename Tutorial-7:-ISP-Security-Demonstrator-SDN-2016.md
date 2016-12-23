@@ -282,3 +282,36 @@ This will generate a number of configuration files and two scripts: _up.sh_ and 
     I am going to enroll edge1 to DIF emall1 against neighbor edge2, through lower DIF service
     I am going to enroll isp2 to DIF emall1 against neighbor edge1, through lower DIF 800
     I am going to enroll isp4 to DIF emall1 against neighbor edge2, through lower DIF 820
+
+## 4. Running the scenario
+Just execute the _up.sh_ script. This will create all required software bridges and virtual Ethernet interfaces in the hosts, create the VMs, copy the configuration files to each machine, run RINA and trigger enrollments. Since this scenario is quite large it may take something in the 5-10 minutes region for the _up.sh_ script to finalize. 
+
+## 5. Accessing the machines
+The demonstrator has a convenient script for ssh'ing into each one of the machines, called _access.sh_ and located at the main _demonstrator_ folder. To access any given machine, you just need to call the script passing the name of the machine as argument (name of the machine as specified in the demonstrator configuration file). For example, let's access _isp2_ and start a rina-tgen server:
+
+    ./access.sh isp2
+    ./access.sh: 3: ./access.sh: source: not found
+    ./access.sh: 6: [: tor1: unexpected operator
+    ./access.sh: 12: [: 2257: unexpected operator
+    Accessing buildroot VM isp2
+    Warning: Permanently added '[localhost]:2257' (ECDSA) to the list of known hosts.
+    # rina-tgen -l
+
+And now we will access cpe11 and allocate a flow
+
+    ./access.sh cpe11
+    ./access.sh: 3: ./access.sh: source: not found
+    ./access.sh: 6: [: tor1: unexpected operator
+    ./access.sh: 12: [: 2257: unexpected operator
+    Accessing buildroot VM cpe11
+    Warning: Permanently added '[localhost]:2257' (ECDSA) to the list of known hosts.
+    # rina-tgen --duration 20 -s 1450
+    4529(1482498219)#librina.logs (DBG): New log level: INFO
+    4529(1482498219)#librina.nl-manager (INFO): Netlink socket connected to local port 4529 
+    4529(1482498219)#traffic-generator (INFO): starting test
+    4529(1482498239)#traffic-generator (INFO): sent statistics:     64946 SDUs,     90924400 bytes in  20006525 us, 36.3579 Mb/s
+
+To quit the machine we just need to type the _exit_ command from the machine's command prompt.
+
+## 7. Tearing down the scenario
+To stop the VMs and destroy any virtual interfaces and software bridges create by _up.sh_, we just need to execute the _down.sh_ script from the main _demonstrator_ folder. If we also want to clean up all the config files generated for the scenario (to be able to generate files for other ones, for example), we just need to call the _clean.sh_ script.
