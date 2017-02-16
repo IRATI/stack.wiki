@@ -37,12 +37,7 @@ To install IRATI, start by cloning the repository
 Now make sure you have the latest tags of the repository by typing
     `git pull --tags`
 
-Then run `make menuconfig` in the [linux directory](https://github.com/IRATI/stack/tree/master/linux). The IRATI parts can be found at:
-
-* Networking support
-   * RINA support 
-
-To get a functioning stack, at least the ‘Default Personality Support’ has to be built as a module, and one or more IPC processes as well. If you are using the shim Ethernet IPC process, it is also required to build the RFC-826 ARP compliant implementation and the RINA ARP implementation. In order to fully be able to use IRATI, we advise to also build the normal IPC process.
+Within the "linux" folder, save the "config-IRATI" file as ".config". If you wish to further customize the kernel configuration, run "make menuconfig". 
 
 To install both the kernel and userspace, you can use the `install-from-scratch` script. The script takes one parameter, the location where to install the user-space parts; if left empty, they will be installed in the root of the filesystem. Installation will take a while, since a Linux kernel has to be compiled and the user-space parts have to be installed as well. After IRATI has been installed, reboot the machine. You can use `uname -a` to check if the new kernel was loaded, and you can browse to the folder where you installed the user-space parts to verify they are there.
 
