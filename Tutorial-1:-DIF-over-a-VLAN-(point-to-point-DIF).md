@@ -23,138 +23,17 @@ For this simple experiment we will use the _shim DIF over 802.1q_ and the _norma
     modprobe rina-default-plugin
     modprobe normal-ipcp
 
-### Editing the configuration file
-The IPC Manager configuration file is located at `$INSTALLATION_PATH/etc/ipcmanager.conf`. Edit the file with your preferred editor and look for the section _ipcProcessesToCreate_.
+### Configuration files
+Copy the following files to the `$INSTALLATION_PATH`/etc folder (ipcm.conf file assumes INSTALLATION_PATH=/usr/local/irati)
 
-    "ipcProcessesToCreate" : [ {
-      "type" : "shim-eth-vlan",
-      "apName" : "test-eth-vlan",
-      "apInstance" : "1",
-      "difName" : "100"
-     }, {
-      "type" : "normal-ipc",
-      "apName" : "test1.IRATI",
-      "apInstance" : "1",
-      "difName" : "normal.DIF",
-      "difsToRegisterAt" : ["100"]
-     } ],
-
-Here we have instructed the configuration file to create two IPC Processes:
-* The first one of type _shim-eth-vlan_, to be assigned to the DIF _100_.
-* The second one of type _normal_ipc_, named "test1.IRATI", to be asssigned to the DIF _normal.DIF_ and to be registered at the DIF _100_.
-
-Now we have to define the configuration of these two DIFs, so that the IPC Processes can be properly assigned to them. To do so, you have to look for the section _difConfigurations_. Let's look first at the configuration of the DIF _100_.
-
-    "difName" : "100",
-    "difType" : "shim-eth-vlan",
-    "configParameters" : {
-       "interface-name" : "eth1"
-     }
-
-The only configuration parameter required by this DIF is the _interface-name_ where the VLAN _100_ has **already** been configured (_eth1_ in this case). Now let's take a look at the configuration of the _normal.DIF_, which is more complex. Since it is very long, we will look at it step by step, starting with the _dataTransferConstants_ section.
-
-    "difName" : "normal.DIF",
-    "difType" : "normal-ipc",
-    "dataTransferConstants" : {
-    	"addressLength" : 2,
-    	"cepIdLength" : 2,
-    	"lengthLength" : 2,
-    	"portIdLength" : 2,
-    	"qosIdLength" : 2,
-    	"sequenceNumberLength" : 4,
-    	"maxPduSize" : 10000,
-    	"maxPduLifetime" : 30
-    },
-
-This section is used to configure the constants of the Error and Flow Control Protocol used in the DIF, like the length of the fields in the PCI of DTP PDUs (address, cepId, length, qosId, sequence numbers) or some DIF constants like the maximum PDU Size or the Maximum PDU lifetime (currently not enforced by the IRATI implementation yet). Now let's go to the _qosCubes_ section:
-
-    "qosCubes" : [ {
-		 "name" : "unreliablewithflowcontrol",
-         "id" : 1,
-         "partialDelivery" : false,
-         "orderedDelivery" : true,
-         "efcpPolicies" : {
-              "initialATimer" : 300,
-              "dtcpPresent" : true,
-              "dtcpConfiguration" : {
-                   "rtxControl" : false,
-                   "flowControl" : true,
-                   "flowControlConfig" : {
-                       "rateBased" : false,
-                       "windowBased" : true,
-                       "windowBasedConfig" : {
-                         "maxClosedWindowQueueLength" : 50,
-                         "initialCredit" : 50
-                        }
-                   }
-              }
-          } 
-       }, { 
-     	 "name" : "reliablewithflowcontrol",
-         "id" : 2,
-         "partialDelivery" : false,
-         "orderedDelivery" : true,
-         "maxAllowableGap": 0,
-         "efcpPolicies" : {
-              "initialATimer" : 300,
-              "dtcpPresent" : true,
-              "dtcpConfiguration" : {
-                   "rtxControl" : true,
-                   "rtxControlConfig" : {
-                       "dataRxmsNmax" : 5,
-                       "initialRtxTime" : 1000
-                   },
-                   "flowControl" : true,
-                   "flowControlConfig" : {
-                       "rateBased" : false,
-                       "windowBased" : true,
-                       "windowBasedConfig" : {
-                         "maxClosedWindowQueueLength" : 50,
-                         "initialCredit" : 50
-               		    }
-             		}
-           	  }
-         }
-     } ], 
-
-Each DIF can provide one or more QoS cubes that define the different classes of service a DIF can provide. When an application requests the allocation of a flow it provides a high-level specification of the characteristics the flow must honour. When the DIF receives the allocation request, it matches the application requirements against the QoS cubes the DIF supports. If there is one or more that can fulfill the request, the DIF chooses one of them, and uses the EFCP policies associated to that particular QoS cube in order to instantiate and configure the EFCP connection supporting the flow. 
-
-In the above example there are two QoS cubes, labelled _unreliableWithFlowControl_ and _reliableWithFlowControl_ respectively. The first one doesn't ensure that data written to the flow will not be lost or arrive in order at the other end of the flow. It configures EFCP connections with _window-based flow control_. The second QoS cube supports reliable and in-order-delivery of data; to do so it needs to configure EFCP connections with _retransmission control_ (**NOTE: the retransmission control functionality is still being debugged and can produce errors**). We're ready to move to the section where the addressing of IPC Processes is configured: _knownIPCProcessAddresses_.
-
-    "knownIPCProcessAddresses" : [ {
-    	 "apName" : "test1.IRATI",
-    	 "apInstance" : "1",
-    	 "address" : 16
-  	  }, {
-    	 "apName" : "test2.IRATI",
-    	 "apInstance" : "1",
-    	 "address" : 17
-  	} ],  
-
-Currently IRATI only supports static address assignment, meaning that the IPC Process needs to be configured with the mapping of IPC Process Name to address for all the IPC Processes in the system (obviously this limits scalability of a DIF considerably and makes configuration cumbersome, we are working on more dynamic addressing policies within the [FP7 PRISTINE](http://ict-pristine.eu)). In the case of this tutorial only two entries are required: one for _test1.IRATI_ (assigned address 16) and another one for _test2.IRATI_ (assigned address 17). 
-
-Finally, let's look at the _pduForwardingTableConfiguration_ section of the configuration file. This section is used to configure the routing policy that the DIF uses as input to generate the PDU Forwarding Table. IRATI currently supports a link-state based routing policy, described in [Deliverable D2.4.](http://irati.eu/wp-content/uploads/2012/07/IRATI-D2.4-bundle.zip).
-
-    "pdufTableGeneratorConfiguration" : {
-        "pduFtGeneratorPolicy" : {
-          "name" : "LinkState",
-          "version" : "0"
-        },
-        "linkStateRoutingConfiguration" : {
-          "objectMaximumAge" : 10000,
-          "waitUntilReadCDAP" : 5001,
-          "waitUntilError" : 5001,
-          "waitUntilPDUFTComputation" : 103,
-          "waitUntilFSODBPropagation" : 101,
-          "waitUntilAgeIncrement" : 997, 
-          "routingAlgorithm" : "Dijkstra"
-        }
-     }
+* [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/ipcm.conf)
+* [DIF (shim) 100 template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/shimeth.system1.100.dif)
+* [Default DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/normal.dif)
 
 ### Instantiating the IPC Manager
 Once the configuration file has the adequate contents, we can start the IPC Manager Daemon, which will trigger the creation of the two IPC Processes and assignment to its respective DIF as specified in the configuration file. To do so, we have to enter the following command in the `$INSTALLATION_PATH/bin` folder.
 
-    ./ipcm -c ../etc/ipcmanager.conf
+    ./ipcm -c ../etc/ipcm.conf
 
 If everything went well you should be able to open a telnet session to the IPC Manager console like this:
 
