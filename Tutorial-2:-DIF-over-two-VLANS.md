@@ -3,13 +3,23 @@ This tutorial explains how to configure IRATI to instantiate a normal DIF spanni
 
 ![Tutorial 2 scenario](https://github.com/IRATI/stack/wiki/images/irati-tutorial2-scenario.png)
 
-## Configuration of System 1
-Configuration of System 1 is exactly the same as [here](https://github.com/IRATI/stack/wiki/Tutorial-1:-DIF-over-a-VLAN-(point-to-point-DIF)#configuration-of-system-1).
+## System 1
 
-## Configuration of System 2
-Configuration of System 2 is the same as of System 1, except for the following changes.
+### Creation of VLAN
 
-### VLAN configuration
+    ip link add link eth1 name eth1.100 type vlan id 101
+    ip link set dev eth1 up
+    ip link set dev eth1.100 up
+
+### Configuration files
+
+* [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system1/ipcm.conf)
+* [DIF (shim) 100 template](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system1/shimeth.system1.100.dif)
+* [Normal DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system1/default.dif)
+
+## System 2
+
+### Creation of VLANs
 
     ip link add link eth1 name eth1.100 type vlan id 100
     ip link set dev eth1 up
@@ -20,53 +30,14 @@ Configuration of System 2 is the same as of System 1, except for the following c
 
 _**NOTE**: If you are installing IRATI in a VirtualBox VM, please do not use the Intel PRO/1000 net card adaptor since it strips the VLAN tags._
 
-### IPC Manager configuration
-The _ipcProcessesToCreate_ section has the following contents.
+### Configuration files
 
-    "ipcProcessesToCreate" : [ {
-      "type" : "shim-eth-vlan",
-      "apName" : "test-eth-vlan",
-      "apInstance" : "1",
-      "difName" : "100"
-     }, {
-      "type" : "shim-eth-vlan",
-      "apName" : "test-eth-vlan2",
-      "apInstance" : "1",
-      "difName" : "101"
-     }, {
-      "type" : "normal-ipc",
-      "apName" : "test2.IRATI",
-      "apInstance" : "1",
-      "difName" : "normal.DIF",
-      "difsToRegisterAt" : ["100", "101"]
-     } ],
+* [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system2/ipcm.conf)
+* [DIF (shim) 100 template](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system2/shimeth.system2.100.dif)
+* [DIF (shim) 101 template](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system2/shimeth.system2.101.dif)
+* [Normal DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system2/default.dif)
 
-The following DIF configuration has to be added in the _difConfigurations_ section.
-
-    "difName" : "101",
-    "difType" : "shim-eth-vlan",
-    "configParameters" : {
-       "interface-name" : "eth2"
-     }
-
-The _knownIPCProcessAddresses_ section needs to be expanded with the address mapping for _test3.IRATI_.
-
-    "knownIPCProcessAddresses" : [ {
-    	 "apName" : "test1.IRATI",
-    	 "apInstance" : "1",
-    	 "address" : 16
-  	  }, {
-    	 "apName" : "test2.IRATI",
-    	 "apInstance" : "1",
-    	 "address" : 17
-  	  }, {
-    	 "apName" : "test3.IRATI",
-    	 "apInstance" : "1",
-    	 "address" : 18
-  	} ],  
-
-## Configuration of System 3
-Configuration of System 3 is the same as of System 1, except for the following changes.
+## System 3
 
 ### VLAN configuration
 
@@ -74,52 +45,22 @@ Configuration of System 3 is the same as of System 1, except for the following c
     ip link set dev eth1 up
     ip link set dev eth1.101 up
 
-### IPC Manager configuration
-The _ipcProcessesToCreate_ section has the following contents.
+### Configuration files
 
-    "ipcProcessesToCreate" : [ {
-      "type" : "shim-eth-vlan",
-      "apName" : "test-eth-vlan",
-      "apInstance" : "1",
-      "difName" : "101"
-     }, {
-      "type" : "normal-ipc",
-      "apName" : "test3.IRATI",
-      "apInstance" : "1",
-      "difName" : "normal.DIF",
-      "difsToRegisterAt" : ["101"]
-     } ],
-
-The shim DIF configuration in the _difConfigurations_ section is the following.
-
-    "difName" : "101",
-    "difType" : "shim-eth-vlan",
-    "configParameters" : {
-       "interface-name" : "eth1"
-     }
-
-The _knownIPCProcessAddresses_ section needs to have the following contents.
-
-    "knownIPCProcessAddresses" : [ {
-    	 "apName" : "test2.IRATI",
-    	 "apInstance" : "1",
-    	 "address" : 17
-  	  }, {
-    	 "apName" : "test3.IRATI",
-    	 "apInstance" : "1",
-    	 "address" : 18
-  	} ], 
+* [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system3/ipcm.conf)
+* [DIF (shim) 101 template](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system3/shimeth.system3.101.dif)
+* [Normal DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial2/system3/default.dif)
 
 ## Enrollment of IPC Processes in the normal DIF
 Log in the IPC Manager console of System 1 and enter the following commands:
 
-    telnet localhost 32766
+    socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
     IPCM >>> enroll-to-dif 2 normal.DIF 100 test2.IRATI 1
     DIF enrollment succesfully completed
 
 Log in the IPC Manager console of System 3 and enter the following commands:
 
-    telnet localhost 32766
+    socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
     IPCM >>> enroll-to-dif 2 normal.DIF 101 test2.IRATI 1
     DIF enrollment succesfully completed
 
