@@ -14,6 +14,7 @@ Copy the following files into <installation_path>/etc. The configuration assumes
 * [Default DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/customer/default.dif)
 * [Access DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/customer/access.dif)
 * [Multi-provider DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/customer/multi-provider.dif)
+* [Application to DIF mappings](https://github.com/IRATI/stack/wiki/configurations/tutorial3/customer/da.map)
 * [Access DIF RSA key](https://github.com/IRATI/stack/wiki/configurations/tutorial3/customer/private_key.pem)
 * [Multi-provider DIF RSA key](https://github.com/IRATI/stack/wiki/configurations/tutorial3/customer/private_key2.pem)
 
@@ -27,6 +28,7 @@ Copy the following files into <installation_path>/etc. The configuration assumes
 * [Access DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb1/access.dif)
 * [Regional DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb1/regional.dif)
 * [Multi-provider DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb1/multi-provider.dif)
+* [Application to DIF mappings](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb1/da.map)
 * [Access DIF RSA key](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb1/private_key.pem)
 * [Multi-provider DIF RSA key](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb1/private_key2.pem)
 
@@ -38,6 +40,7 @@ Copy the following files into <installation_path>/etc. The configuration assumes
 * [Default DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/default.dif)
 * [Regional DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/regional.dif)
 * [Multi-provider DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/multi-provider.dif)
+* [Application to DIF mappings](https://github.com/IRATI/stack/wiki/configurations/tutorial3/providerb2/da.map)
 
 ## System initialization
 

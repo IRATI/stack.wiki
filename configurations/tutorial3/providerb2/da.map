@@ -1,0 +1,12 @@
+{
+   "applicationToDIFMappings": [
+    {
+        "encodedAppName": "rina.apps.echotime.server-1--",
+        "difName": "multi-provider.DIF"
+    },
+    {
+        "encodedAppName": "traffic.generator.server-1--",
+        "difName": "multi-provider.DIF"
+    }
+  ]
+}
