@@ -87,39 +87,37 @@ There are two ways of configuring the IPC Manager, either by using a configurati
 #### Main configuration file (ipcmanager.conf)
 The main configuration file is located in your `INSTALLATION_PATH/etc/ipcmanager.conf`. It contains instructions to optionally instantiate and configure a number of IPC Processes when the IPC Manager Daemon starts its execution.
 
-**Local configuration**. The first part of the configuration file contains the settings for IRATI, such as the port the telnet console will be listening on or the paths where to search for user-space or kernel plugins
+**Local configuration**. The first part of the configuration file contains the settings for IRATI, such as the paths to the  UNIX socket for the local console or the paths where to search for user-space or kernel plugins
 
-    "localConfiguration" : {
-        "installationPath" : "/usr/local/irati/bin",
-        "libraryPath" : "/usr/local/irati/lib",
-        "logPath" : "/usr/local/irati/var/log",
-        "consolePort" : 32766,
-        "pluginsPaths" : ["/usr/local/irati/lib/rinad/ipcp", "/lib/modules/4.1.16/extra/"]
-    },
+      "configFileVersion" : "1.4.1",
+      "localConfiguration" : {
+        "installationPath" : "/usr/bin",
+        "libraryPath" : "/usr/lib",
+        "logPath" : "/var/log",
+        "consoleSocket" : "/var/run/ipcm-console.sock",
+        "pluginsPaths" : ["/usr/lib/rinad/ipcp"]
+      },
 
 **IPC Processes to create**. The next section specifies which IPC processes should be created. It requires for each IPC process the type, which can be either a normal IPC process, or a certain shim IPC process. Here, the shim
-IPC process is always the shim IPC process for 802.1Q. The names of the IPC process and the DIF then have to be specified. The name of the DIF the IPC process should register with is also supplied. Enrollment however, will have to be done manually from the telnet console.
+IPC process is always the shim IPC process for 802.1Q. The names of the IPC process and the DIF then have to be specified. The name of the DIF the IPC process should register with is also supplied. Enrollment however, will have to be done manually from the local management console.
 
-    "ipcProcessesToCreate": [
-        {
-            "apName": "test-eth",
-            "apInstance": "1",
-            "difName": "300"
-        },
-        {
-            "apName": "test1.IRATI",
-            "apInstance": "1",
-            "difName": "normal.DIF",
-            "difsToRegisterAt": [
-                "300"
-            ]
-        }
-    ],
+    "ipcProcessesToCreate" : [ {
+      "type" : "shim-eth-vlan",
+      "apName" : "test-eth-vlan",
+      "apInstance" : "1",
+      "difName" : "110"
+     }, {
+      "type" : "normal-ipc",
+      "apName" : "test1.IRATI",
+      "apInstance" : "1",
+      "difName" : "normal.DIF",
+      "difsToRegisterAt" : ["110"]
+     } ],
 
 **DIF Configurations**. This only specifies what DIFs to create, but it does not yet provide how the DIFs should be configured. Thats why there is a section called difConfigurations, which specifies what is the DIF template file for each of the DIF names in the main configuration file (the same template file can be used for multiple DIFs). DIF template files contain the actual configuration of the DIF, including its policies.
 
     "difConfigurations" : [ {
-        "name" : "300",
+        "name" : "110",
         "template" : "shim-eth-vlan.dif"
     }, {
         "name" : "normal.DIF",
