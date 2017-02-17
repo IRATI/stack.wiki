@@ -153,10 +153,10 @@ DIF template files contain the configuration of the components of a DIF. There i
 
 For an example of different JSON configuration files, you can take a look in [tests/conf](https://github.com/IRATI/stack/tree/master/tests/conf).
 
-### The telnet console
+### The local management console
 A different way is to use the telnet console, which allows the same flexibility in configuring. After starting the IPC Manager Daemon, type
 
-    telnet localhost <port number specified in JSON config, deafult is 32766>
+    socat - UNIX:/<INSTALLATION_PATH>/var/run/ipcm-console.sock
 
 Type `help` to get an overview of all available commands:
 
