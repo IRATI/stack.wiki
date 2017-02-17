@@ -8,7 +8,10 @@
     	"qosIdLength" : 2,
     	"sequenceNumberLength" : 4,
     	"maxPduSize" : 10000,
-    	"maxPduLifetime" : 60000
+    	"maxPduLifetime" : 60000,
+        "ctrlSequenceNumberLength": 4,
+        "frameLength": 4,
+        "rateLength": 4
     },
     "qosCubes" : [ {
 	 "name" : "unreliablewithflowcontrol",
