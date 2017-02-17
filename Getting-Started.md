@@ -171,5 +171,26 @@ Type `help` to get an overview of all available commands:
 * **unregister-from-dif**: Unregister an IPC process from a DIF.
 * **enroll-to-dif**: Enroll an IPC process to a DIF.
 * **query-rib**. Display the information of the objects present at RIB of an IPC Processs.
+* **query-ma-rib**. Display the information of the objects present at the RIB of a management agent.
+* **show-dif-templates**. Display the DIF templates known by the IPC Manager.
+* **show-catalog**. Show the catalog of plugins available in the system, with their policy-sets.
+* **update-catalog**. Tell the IPC Manager to refresh its list of known plugins.
+* **plugin-get-info**. Get information about a plugin (policy-sets, versions)
+* **plugin-load**. Load a plugin.
+* **plugin-unload**. Unload a plugin.
+* **select-policy-set**. Select a policy set for a specific component of a specific IPC Process in the system.
+* **set-policy-set-param**. Select a parameter of a specific policy-set for a specific component of a specific IPC Process in the system.
 
+Example of IPCM console output:
+
+    IPCM >>> list-ipcps
+    Management Agent not started
+
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | eth.1.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 2003 | renumber.19.IPCP-1-- | 2
+        2 | eth.2.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 2005 | renumber.19.IPCP-1-- | 1
+        3 | eth.3.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 2006 | renumber.19.IPCP-1-- | 4
+        4 | eth.4.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 2007 | renumber.19.IPCP-1-- | 3
+        5 | renumber.19.IPCP:1:: | normal-ipc | ASSIGNED TO DIF renumber.DIF | - | -
+   
 Now applications can be run that use the IPC API. Look at the [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials) section for some step-by-step examples on how to use the _rina-echo-time_ test application to experiment with IRATI.
