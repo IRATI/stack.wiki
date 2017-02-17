@@ -1,0 +1,6 @@
+{
+    "configParameters": {
+        "interface-name": "eth1"
+    },
+    "difType": "shim-eth-vlan"
+}
