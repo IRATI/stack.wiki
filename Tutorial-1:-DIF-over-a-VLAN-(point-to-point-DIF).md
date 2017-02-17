@@ -28,7 +28,7 @@ Copy the following files to the `$INSTALLATION_PATH`/etc folder (ipcm.conf file 
 
 * [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/ipcm.conf)
 * [DIF (shim) 100 template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/shimeth.system1.100.dif)
-* [Normal DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/normal.dif)
+* [Normal DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/default.dif)
 
 ### Instantiating the IPC Manager
 Once the configuration file has the adequate contents, we can start the IPC Manager Daemon, which will trigger the creation of the two IPC Processes and assignment to its respective DIF as specified in the configuration file. To do so, we have to enter the following command in the `$INSTALLATION_PATH/bin` folder.
@@ -55,7 +55,7 @@ The configuration of system 2 is dual to the system 1 configuration, with only a
 
 * [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system2/ipcm.conf)
 * [DIF (shim) 100 template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system2/shimeth.system2.100.dif)
-* [Normal DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system2/normal.dif)
+* [Normal DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system2/default.dif)
 
 ## Enrollment of IPC Processes in the normal DIF
 Now we have two IPC Processes in two systems that belong to the _normal DIF_ but they don't know about the existence of each other. In order to so, we have to trigger the _enrollment_ procedure, which will make both IPC Processes to discover each other and to become neighbours in the _normal DIF_. We will trigger the enrollment procedure via the IPC Manager console of System 1 (could also be done from System 2 with a dual procedure). 
