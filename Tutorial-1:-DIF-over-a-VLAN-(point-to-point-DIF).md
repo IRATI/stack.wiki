@@ -28,7 +28,7 @@ Copy the following files to the `$INSTALLATION_PATH`/etc folder (ipcm.conf file 
 
 * [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/ipcm.conf)
 * [DIF (shim) 100 template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/shimeth.system1.100.dif)
-* [Default DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/normal.dif)
+* [Normal DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system1/normal.dif)
 
 ### Instantiating the IPC Manager
 Once the configuration file has the adequate contents, we can start the IPC Manager Daemon, which will trigger the creation of the two IPC Processes and assignment to its respective DIF as specified in the configuration file. To do so, we have to enter the following command in the `$INSTALLATION_PATH/bin` folder.
@@ -37,136 +37,35 @@ Once the configuration file has the adequate contents, we can start the IPC Mana
 
 If everything went well you should be able to open a telnet session to the IPC Manager console like this:
 
-    telnet localhost 32766
+    socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
 
 And once inside, type the `list-ipcps` command, the following output should be shown:
 
     IPCM >>> list-ipcps
-    Current IPC processes:
-        1: test-eth-vlan:1::
-        2: test1.IRATI:1::
+    Management Agent not started
 
-You can obtain more information about a **NORMAL** IPC Process by using the `query-rib` command (not supported by shim IPC Processes yet).
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | eth.1.IPCP:1:: | shim-eth-vlan | ASSIGNED TO DIF 100 | Normal.1.IPCP-1-- | -
+        2 | Normal.1.IPCP:1:: | normal-ipc | ASSIGNED TO DIF Normal.DIF | - | -
 
-    IPCM >>> query-rib 2
-    Name: /daf/management/enrollment; Class: enrollment information; Instance: 2
-    Value: -
-
-    Name: /daf/management/naming/address; Class: address; Instance: 4
-    Value: Address: 0
-
-    Name: /daf/management/naming/whatevercastnames; Class: whatname set; Instance: 8
-    Value: -
-
-    Name: /daf/management/neighbors; Class: neighbor set; Instance: 1
-    Value: -
-
-    Name: /daf/management/operationalStatus; Class: operationstatus; Instance: 3
-    Value: Assigned to DIF
-
-    Name: /dif/ipc/datatransfer/constants; Class: datatransfercons; Instance: 11
-    Value: Address length (bytes): 2; CEP-id length (bytes): 2; Length length (bytes): 2
-    Port-id length (bytes): 2; Qos-id length (bytes): 2; Seq number length(bytes): 4
-    Max PDU lifetime: 30; Max PDU size: 10000; Integrity?: 0; Initialized?: 1
-
-    Name: /dif/management/flowallocator/directoryforwardingtableentries; Class: directoryforwardingtableentry set;       Instance: 7
-    Value: -
-
-    Name: /dif/management/flowallocator/qoscubes; Class: qoscube set; Instance: 10
-    Value: -
-
-    Name: /dif/management/flowallocator/qoscubes/reliablewithflowcontrol; Class: qoscube; Instance: 13
-    Value: Name: /dif/management/flowallocator/qoscubes/reliablewithflowcontrol; Id: 2; Jitter: 0; Delay: 0
-    In oder delivery: 0; Partial delivery allowed: 0
-    Max allowed gap between SDUs: -1; Undetected bit error rate: 0
-    Average bandwidth (bytes/s): 0; Average SDU bandwidth (bytes/s): 0
-    Peak bandwidth duration (ms): 0; Peak SDU bandwidth duration (ms): 0
-    EFCP policies: Sder time inactivity policy (name/version): /; Rcvr time inactivity policy (name/version): /
-    DTCP present: 1; Initial A-timer: 300; Seq. num roll. threshold: 0; Initial seq. num policy (name/version): /
-    ; Partial delivery: 0; In order delivery: 0; Max allowed SDU gap: 0
-    DTCP Configuration: Flow control? 1; Retx control? 1; Lost control PDU policy (name/version): /
-    RTT estimator policy (name/version): /
-    Retx control config: Max time to retry the transmission of a PDU (R)0; Max number of retx attempts: 5; Initial     retx time: 700
-    ; Rtx timer expiry policy (name/version): /
-    Sender ACK policy (name/version): /; Receiving ACK list policy (name/version): /
-    Reciver ACK policy (name/version): /; Sending ACK list policy (name/version): /
-    Reciver Control ACK policy (name/version): /
-    Flow control config: Sent bytes threshold: 0; Sent bytes percent threshold: 0; Sent buffers threshold: 0
-    Received bytes threshold: 0; Received bytes percent threshold: 0; Received buffers threshold: 0
-    Closed window policy (name/version): /; Flow control overrun policy (name/version): /
-    Reconcile flow control policy (name/version): /; Window based? 1; Rate based? 0
-    Receiving flow control policy (name/version): /
-    Window based flow control config: Max closed window queue length: 200; Initial credit (PDUs): 50
-    Receiver flow control policy (name/version): /; Transmission control policy (name/version): /
-
-    Name: /dif/management/pduforwardingtable/linkstate/flowstateobjectgroup; Class: flowstateobject set; Instance: 12
-    Value: -
-
-    Name: /dif/resourceallocation/flowallocator/flows; Class: flow set; Instance: 9
-    Value: -
-
-    Name: /dif/resourceallocation/nminusoneflowmanager/difregistrations; Class: DIF registration set; Instance: 5
-    Value: -
-
-    Name: /dif/resourceallocation/nminusoneflowmanager/difregistrations/100; Class: DIF registration; Instance: 15
-    Value: N-1 DIF name: 100
-
-    Name: /dif/resourceallocation/nminusoneflowmanager/nminusoneflows; Class: nminusone flow set; Instance: 6
-    Value: -
-
-    Name: /difmanagement/watchdog; Class: watchdog timer; Instance: 14
-    Value: -
-
-By examining this information we can look at the naming and addressing properties of the IPC Process, the configuration of the DIF policies, its neighbors, the registrations to N-1 DIFs, the N-1 Flows it currently relies on, the N-flows it provides to applications, etc. You can exit the IPC Manager console via the ´exit´ or ´quit´ commands.
+You can obtain more information about a **NORMAL** IPC Process by using the `query-rib` command (not supported by shim IPC Processes yet). By examining this information we can look at the naming and addressing properties of the IPC Process, the configuration of the DIF policies, its neighbors, the registrations to N-1 DIFs, the N-1 Flows it currently relies on, the N-flows it provides to applications, etc. You can exit the IPC Manager console via the ´exit´ or ´quit´ commands.
 
 ## Configuration of System 2
 The configuration of system 2 is dual to the system 1 configuration, with only a minimal change in the IPC Manager configuration file:
 
-    "ipcProcessesToCreate" : [ {
-      "type" : "shim-eth-vlan",
-      "apName" : "test-eth-vlan",
-      "apInstance" : "1",
-      "difName" : "100"
-     }, {
-      "type" : "normal-ipc",
-      "apName" : "test2.IRATI",
-      "apInstance" : "1",
-      "difName" : "normal.DIF",
-      "difsToRegisterAt" : ["100"]
-     } ],
-
-The name of the normal IPC Process to create is **test2.IRATI** instead of **test1.IRATI**.
+* [IPCM config file](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system2/ipcm.conf)
+* [DIF (shim) 100 template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system2/shimeth.system2.100.dif)
+* [Normal DIF template](https://github.com/IRATI/stack/wiki/configurations/tutorial1/system2/normal.dif)
 
 ## Enrollment of IPC Processes in the normal DIF
 Now we have two IPC Processes in two systems that belong to the _normal DIF_ but they don't know about the existence of each other. In order to so, we have to trigger the _enrollment_ procedure, which will make both IPC Processes to discover each other and to become neighbours in the _normal DIF_. We will trigger the enrollment procedure via the IPC Manager console of System 1 (could also be done from System 2 with a dual procedure). 
 
-    telnet localhost 32766
+    socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
 
 The usage of the ´enroll-to-dif´ command is the following: ´USAGE: enroll-to-dif <ipcp-id> <dif-name> <supporting-dif-name> <neighbor-process-name><neighbor-process-instance>´. For our case:
 
     IPCM >>> enroll-to-dif 2 normal.DIF 100 test2.IRATI 1
     DIF enrollment succesfully completed
-
-If we know query the RIB of the normal IPC Processes we will see three differences: i) there is a new neighbor; ii) there is a new supporting N-1 flow; iii) there are two entries in the "Flow state database" used by the routing algorithm to compute the shortest path.
-
-    Name: /daf/management/neighbors/test2.IRATI; Class: neighbor; Instance: 17
-    Value: Name: test2.IRATI-1--; Address: 17; Enrolled: 1
-    ; Supporting DIF Name: 100; Underlying port-id: 1; Number of enroll. attempts: 0
-
-    Name: /dif/resourceallocation/nminusoneflowmanager/nminusoneflows/1; Class: nminusone flow; Instance: 16
-    Value: Local app name: test1.IRATI-1--Remote app name: test2.IRATI-1--
-    N-1 DIF name: 100; port-id: 1
-    Flow characteristics: Jitter: 0; Delay: 0
-    In oder delivery: 0; Partial delivery allowed: 1
-    Max allowed gap between SDUs: -1; Undetected bit error rate: 0
-    Average bandwidth (bytes/s): 0; Average SDU bandwidth (bytes/s): 0
-    Peak bandwidth duration (ms): 0; Peak SDU bandwidth duration (ms): 0
-
-    Name: /dif/management/pduforwardingtable/linkstate/flowstateobjectgroup/16-17; Class: flowstateobject; Instance: 18
-    Value: -
-
-    Name: /dif/management/pduforwardingtable/linkstate/flowstateobjectgroup/17-16; Class: flowstateobject; Instance: 19
-    Value: -
 
 ## Running the rina-echo-time application in 'ping' mode
 We will now use the rina-echo-time application in 'ping' mode to test a flow over the normal DIF. This application consists in two types of processes: servers and clients. In the 'ping' mode, the client sends a configurable number of packets (SDUs) at a configurable rate to the server, which echoes them back. The client reports the latency it perceives.
