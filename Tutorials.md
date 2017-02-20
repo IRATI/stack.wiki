@@ -7,3 +7,4 @@ The following set of tutorials will allow the user of the RINA prototype to setu
 * [5. Congestion control in multi-tenant DC](https://github.com/IRATI/stack/wiki/Tutorial-5:-Congestion-Control-in-Multi-tenant-DC)
 * [6. Multi-tenant Data Centre network with Demonstrator](https://github.com/IRATI/stack/wiki/Tutorial-6:-Multi-tenant-DCN-Demonstrator-SDN-2016)
 * [7. ISP Security with Demonstrator](https://github.com/IRATI/stack/wiki/Tutorial-7:-ISP-Security-Demonstrator-SDN-2016)
+* [8. Renumbering in a single DIF](https://github.com/IRATI/stack/wiki/Tutorial-8:-DIF-renumbering-SDN-2016)
