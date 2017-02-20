@@ -106,5 +106,6 @@ which **cannot be used as part of the process name, instance, entity name or ins
 examples of valid app names:
     * traffic.generator
     * traffic.generator|23
+    * traffic.generator||perf
     * traffic.generator|23|perf
     * traffic.generator|23|perf|12
