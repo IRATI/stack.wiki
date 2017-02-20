@@ -216,7 +216,7 @@ Go back to the main _demonstrator_ folder, and type the following command:
 
     ./gen.py -m 1024 -e manual --vhost -f virtio-net-pci -c examples/isp-sec.conf
 
-This will generate a number of configuration files and two scripts: _up.sh_ and _down.sh_. In this case we are using VMs with 1024 MBs of RAM, you can run smaller machines (512 or even 256 if you don't plan to run rina-tgen should be ok). We are also telling the script to enroll all IPCPs to each other (full-mesh option) as long as they have connectivity via an N-1 DIF. The text output after running this script should be the following one:
+This will generate a number of configuration files and two scripts: _up.sh_ and _down.sh_. In this case we are using VMs with 1024 MBs of RAM, you can run smaller machines (512 or even 256 if you don't plan to run rina-tgen should be ok). We are also telling the script to make the enrollments written down in the configuration file (manual option) as long as they have connectivity via an N-1 DIF. The text output after running this script should be the following one:
 
     ./gen.py --vhost -m 1024 -e manual -f virtio-net-pci -c examples/isp-sec.conf 
     You want to run a lot of nodes, so it's better if I give each node some time to boot (since the boot is CPU-intensive)
