@@ -184,3 +184,35 @@ the **RINA_F_NOWAIT** flag set. The _wfd_ file descriptor must match the one tha
 **rina_[un]register()**. 
 
 It returns 0 on success, -1 error, with the errno code properly set.
+
+### 3.5 rina_flow_accept
+#############################################################################
+    int rina_flow_accept(int fd,
+                         char **remote_appl,
+                         struct rina_flow_spec *spec,
+                         unsigned int flags)
+
+This function is called to accept an incoming flow request arrived on _fd_. If flags does not contain
+**RINA_F_NORESP**, it also sends a positive response to the requesting application; otherwise, the
+response (positive or negative) can be sent by a subsequent call to the **rina_flow_respond()**.
+On success, the char* pointed by remote_appl, if not NULL, is assigned the name of the
+requesting application. The memory for the requestor name is allocated by the callee and must be
+freed by the caller. Moreover, if spec is not NULL, the referenced data structure is filled with the
+QoS specification specified by the requesting application.
+
+If _flags_ does not contain **RINA_F_NORESP**, on success this function returns a file descriptor
+that can be subsequently used with standard I/O system calls (**write()**, **read()**, **select()**,
+...) to exchange SDUs on the flow and synchronize. If _flags_ does contain **RINA_F_NORESP**,
+on success a positive number is returned as an handle to be passed to a subsequent call to
+**rina_flow_respond()**.
+
+This code
+
+    cfd = rina_flow_accept(fd, &x, flags & ˜RINA_F_NORESP)
+
+is functionally equivalent to this code:
+
+    h = rina_flow_accept(sfd, &x, flags | RINA_F_NORESP);
+    cfd = rina_flow_respond(sfd, h, 0 /* positive response */);
+
+On error -1 is returned, with the errno code properly set.
