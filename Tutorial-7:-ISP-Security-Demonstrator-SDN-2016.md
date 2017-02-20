@@ -313,5 +313,5 @@ And now we will access cpe11 and allocate a flow
 
 To quit the machine we just need to type the _exit_ command from the machine's command prompt.
 
-## 7. Tearing down the scenario
+## 6. Tearing down the scenario
 To stop the VMs and destroy any virtual interfaces and software bridges create by _up.sh_, we just need to execute the _down.sh_ script from the main _demonstrator_ folder. If we also want to clean up all the config files generated for the scenario (to be able to generate files for other ones, for example), we just need to call the _clean.sh_ script.
