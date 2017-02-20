@@ -55,4 +55,4 @@ however covered by the API specification (section 2.2) and the examples (section
 ### 2.1 Server-side operations
 #############################################################################
 The first operation needed by the server, **(1)** in figure 1, is _rina-open_, which takes no arguments 
-and returns a listening file descriptor (an integer, as usual) to be used for subsequent server-side
+and returns a listening file descriptor (an integer, as usual) to be used for subsequent server-side 
