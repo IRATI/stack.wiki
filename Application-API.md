@@ -113,3 +113,11 @@ examples of valid app names:
 
 * The API functions typically return 0 or a positive value on success. On error, -1 is returned
 with the errno variable set accordingly to the specific error.
+
+     int rina_open(void)
+    
+This function opens a RINA control device that can be used to register/unregister names,
+and manage incoming flow allocation requests. On success, it returns a file descriptor that can
+be later passed to rina_register(), rina_unregister(), rina_flow_accept(), and
+rina_flow_respond(). On error -1 is returned with errno set properly. Applications typically
+call this function as a first step to implement server-side functionalities.
