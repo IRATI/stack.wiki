@@ -105,7 +105,6 @@ process name is mandatory. The API mandates a standard separator to allow applic
 to provide these 4 pieces of information using a single string. This separator is the **'|'** character, 
 which **cannot be used as part of the process name, instance, entity name or instance**. Some 
 examples of valid app names:
-
     * traffic.generator
     * traffic.generator|23
     * traffic.generator|23|perf
