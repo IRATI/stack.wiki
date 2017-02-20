@@ -130,7 +130,9 @@ with the errno variable set accordingly to the specific error.
 This function opens a RINA control device that can be used to register/unregister names,
 and manage incoming flow allocation requests. On success, it returns a file descriptor that can
 be later passed to **rina_register()**, **rina_unregister()**, **rina_flow_accept()**, and
-**rina_flow_respond()**. On error -1 is returned with errno set properly. Applications typically
+**rina_flow_respond()**. 
+
+On error -1 is returned with errno set properly. Applications typically
 call this function as a first step to implement server-side functionalities.
 
 ### 3.2 rina_register
@@ -170,3 +172,15 @@ flow allocation requests can no longer be received on _fd_. The meaning of the
 to be later completed by calling **rina_register_wait()**.
 
 Returns 0 on success, -1 on error, with the errno code properly set.
+
+### 3.4 rina_register_wait
+#############################################################################
+    int rina_register_wait(int fd,
+                           int wfd)
+
+This function is called to wait for the completion of a (un)registration procedure previously
+initiated with a call to **rina_register()** or **rina_unregister()** on _fd_ which had
+the **RINA_F_NOWAIT** flag set. The _wfd_ file descriptor must match the one that was returned by
+**rina_[un]register()**. 
+
+It returns 0 on success, -1 error, with the errno code properly set.
