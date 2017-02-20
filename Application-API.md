@@ -7,6 +7,7 @@
     * 2.1 Server-side operations
     * 2.2 Client-side operations
 * 3. API Specification
+    * 3.1 rina_open
 * 4. Running and configuring IRATI
     * 4.1 Loading the kernel modules
     * 4.2 The configuration files
@@ -114,6 +115,8 @@ examples of valid app names:
 * The API functions typically return 0 or a positive value on success. On error, -1 is returned
 with the errno variable set accordingly to the specific error.
 
+### 3.1 rina_open
+#############################################################################
      int rina_open(void)
     
 This function opens a RINA control device that can be used to register/unregister names,
