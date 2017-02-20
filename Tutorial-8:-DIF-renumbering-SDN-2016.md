@@ -103,3 +103,60 @@ Before running the scenario, we will take a look at the ISP security demo config
     #address-change
     policy renumber * namespace-manager address-change useNewTimeout=20001 deprecateOldTimeout=80001 changePeriod=120001 addressRange=100
     policy renumber * routing link-state objectMaximumAge=10000 waitUntilReadCDAP=5001 waitUntilError=5001 waitUntilPDUFTComputation=103 waitUntilFSODBPropagation=101 waitUntilAgeIncrement=997 waitUntilDeprecateAddress=20001 routingAlgorithm=Dijkstra
+
+## 3. Generating the configuration files for each machine and demonstrator scripts
+Go back to the main _demonstrator_ folder, and type the following command:
+
+    ./gen.py -g -m 512 -e full-mesh --vhost -f virtio-net-pci -c examples/geant2-renumber.conf
+
+This will generate a number of configuration files and two scripts: _up.sh_ and _down.sh_. In this case we are using VMs with 512 MBs of RAM, you can run smaller machines. We are also telling the script to enroll all IPCPs to each other (full-mesh option) as long as they have connectivity via an N-1 DIF. The text output after running this script should be the following one:
+
+    You want to run a lot of nodes, so it's better if I give each node some time to boot (since the boot is CPU-intensive)
+    I am going to enroll bucharest to DIF renumber against neighbor budapest, through lower DIF 2042
+    I am going to enroll bucharest to DIF renumber against neighbor sofia, through lower DIF 2041
+    I am going to enroll madrid to DIF renumber against neighbor paris, through lower DIF 2005
+    I am going to enroll praha to DIF renumber against neighbor viena, through lower DIF 2031
+    I am going to enroll praha to DIF renumber against neighbor warsaw, through lower DIF 2028
+    I am going to enroll london to DIF renumber against neighbor paris, through lower DIF 2003
+    I am going to enroll lisbon to DIF renumber against neighbor madrid, through lower DIF 2000
+    I am going to enroll lisbon to DIF renumber against neighbor london, through lower DIF 2001
+    I am going to enroll amsterdam to DIF renumber against neighbor copenhagen, through lower DIF 2017
+    I am going to enroll amsterdam to DIF renumber against neighbor berlin, through lower DIF 2016
+    I am going to enroll amsterdam to DIF renumber against neighbor brussels, through lower DIF 2011
+    I am going to enroll amsterdam to DIF renumber against neighbor valleta, through lower DIF 2013
+    I am going to enroll copenhagen to DIF renumber against neighbor oslo, through lower DIF 2019
+    I am going to enroll copenhagen to DIF renumber against neighbor tallin, through lower DIF 2023
+    I am going to enroll copenhagen to DIF renumber against neighbor moscow, through lower DIF 2048
+    I am going to enroll copenhagen to DIF renumber against neighbor stockholm, through lower DIF 2021
+    I am going to enroll vilnius to DIF renumber against neighbor warsaw, through lower DIF 2026
+    I am going to enroll bern to DIF renumber against neighbor roma, through lower DIF 2009
+    I am going to enroll bern to DIF renumber against neighbor paris, through lower DIF 2007
+    I am going to enroll oslo to DIF renumber against neighbor stockholm, through lower DIF 2020
+    I am going to enroll riga to DIF renumber against neighbor tallin, through lower DIF 2024
+    I am going to enroll riga to DIF renumber against neighbor vilnius, through lower DIF 2025
+    I am going to enroll athens to DIF renumber against neighbor nicosia, through lower DIF 2043
+    I am going to enroll athens to DIF renumber against neighbor roma, through lower DIF 2040
+    I am going to enroll athens to DIF renumber against neighbor sofia, through lower DIF 2039
+    I am going to enroll athens to DIF renumber against neighbor viena, through lower DIF 2038
+    I am going to enroll ljubljana to DIF renumber against neighbor viena, through lower DIF 2034
+    I am going to enroll ljubljana to DIF renumber against neighbor zagreb, through lower DIF 2035
+    I am going to enroll nicosia to DIF renumber against neighbor roma, through lower DIF 2044
+    I am going to enroll luxemburg to DIF renumber against neighbor paris, through lower DIF 2006
+    I am going to enroll ankara to DIF renumber against neighbor bucharest, through lower DIF 2046
+    I am going to enroll ankara to DIF renumber against neighbor sofia, through lower DIF 2045
+    I am going to enroll berlin to DIF renumber against neighbor warsaw, through lower DIF 2027
+    I am going to enroll berlin to DIF renumber against neighbor copenhagen, through lower DIF 2018
+    I am going to enroll berlin to DIF renumber against neighbor viena, through lower DIF 2030
+    I am going to enroll berlin to DIF renumber against neighbor luxemburg, through lower DIF 2015
+    I am going to enroll berlin to DIF renumber against neighbor bern, through lower DIF 2014
+    I am going to enroll berlin to DIF renumber against neighbor moscow, through lower DIF 2047
+    I am going to enroll berlin to DIF renumber against neighbor praha, through lower DIF 2029
+    I am going to enroll brussels to DIF renumber against neighbor london, through lower DIF 2004
+    I am going to enroll budapest to DIF renumber against neighbor sofia, through lower DIF 2037
+    I am going to enroll budapest to DIF renumber against neighbor zagreb, through lower DIF 2036
+    I am going to enroll budapest to DIF renumber against neighbor viena, through lower DIF 2032
+    I am going to enroll dublin to DIF renumber against neighbor london, through lower DIF 2002
+    I am going to enroll roma to DIF renumber against neighbor valleta, through lower DIF 2012
+
+## 4. Running the scenario
+Just execute the _up.sh_ script. This will create all required software bridges and virtual Ethernet interfaces in the hosts, create the VMs, copy the configuration files to each machine, run RINA and trigger enrollments. Since this scenario is quite large it may take something in the 5-10 minutes region for the _up.sh_ script to finalize. 
