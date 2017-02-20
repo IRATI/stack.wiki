@@ -81,3 +81,19 @@ may be different.
 Once the I/O session ends, the server can close the flow, triggering flow deallocation, using the
 _close_ system call **(5)**. The server can then decide whether to terminate or accept another flow
 allocation request **(3)**.
+
+### 2.2 Client-side operations
+#############################################################################
+Client operation is straightforward; the client calls _rina-flow-alloc_ **(1)** to issue a flow allocation
+request, passing as arguments the name of the DIF that is asked to support the flow (dif), the
+name of the client (src, i.e. the source application name), the name of the destination application
+(dst, i.e. the server name) and the required QoS parameters for the flow (qos). The call will block until the
+flow allocation completes successfully, returning an file descriptor (fd) to be used for data I/O.
+
+At this point the client can exchange SDUs with the server **(2)**, using the I/O file descriptor
+either in blocking or not blocking mode, similarly to what is possible to do with sockets. When the
+I/O session terminates, the client can deallocate the flow with the close system call.
+
+#############################################################################
+## 3. API Specification                                                     #
+#############################################################################
