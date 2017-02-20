@@ -101,7 +101,9 @@ I/O session terminates, the client can deallocate the flow with the **close** sy
 #############################################################################
 ## 3. API Specification                                                     #
 #############################################################################
-In the following, the API calls are listed and documented in depth. Some general considerations:
+The API is defined at the following file: https://github.com/IRATI/stack/blob/master/librina/wrap/rina-api/include/rina/api.h
+
+Some general considerations:
 
 * Names (e.g. for applications and DIFs) are specified using C strings. Application names are 
 composed of four components: process name, process instance, entity name and entity instance. Only 
