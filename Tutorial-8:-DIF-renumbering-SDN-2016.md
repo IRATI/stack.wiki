@@ -1,1 +1,4 @@
-TODO
+## Introduction
+The goal of this tutorial is to demonstrate how DIF renumbering (the procedure by which addresses of IPC Processes in a DIF are changed) is both a dynamic procedure and a non-service disrupting one. In this tutorial renumbering takes place in a single DIF of about 30 IPC Processes, with the structure of the GEANT European backbone network. This scenario, demonstrated at the [SDN World Congress 2016](https://tnc16.geant.org/core/event/53), has been setup with the demonstrator, using an IRATI image with the master branch snapshot.
+
+![Tutorial 8 scenario: DIF structure (up) and backbone DIF connectivity graph (down)](https://github.com/IRATI/stack/wiki/images/tutorial8-scenario.png)
