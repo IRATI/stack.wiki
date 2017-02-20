@@ -56,3 +56,28 @@ however covered by the API specification (section 2.2) and the examples (section
 #############################################################################
 The first operation needed by the server, **(1)** in figure 1, is _rina-open_, which takes no arguments 
 and returns a listening file descriptor (an integer, as usual) to be used for subsequent server-side 
+calls. This file descriptor is the handler for an instance of a RINA control device which acts as a
+receiver for incoming flow allocation requests.
+
+At **(2)**, the server calls _rina-register_ to register a name with the RINA control device,
+specifying the associated listening file descriptor (lfd), the name of the DIF to register to (dif)
+and the name to be registered (appl). The DIF argument is optional and advisory: the API
+implementation may choose to ignore it, and use some namespace management strategy to decide
+into which DIF the name should be registered.
+
+After a successful registration, the server can receive flow allocation requests, by calling
+_rina-flow-accept_ on the listening file descriptor **(3)**. Since the listening file descriptor was
+not put in non-blocking mode, this call will block until a flow request arrives. When this happens,
+the function returns a new file descriptor (cfd), the name of the remote application (src) and the
+QoS granted to the flow. The returned file descriptor is an handler for an instance of a RINA I/O
+device, to be used for data I/O.
+
+At this point **(4)**, the flow allocation is complete, and the server can exchange SDUs with the
+client, using the _write_ and _read_ blocking calls or working in non-blocking mode (possibly
+mutliplexing with other I/O devices, sockets, etc.) by means of _poll_ or _select_. This I/O phase
+is completely analogous to the I/O exchange that happens with TCP or UDP sockets, only the QoS
+may be different.
+
+Once the I/O session ends, the server can close the flow, triggering flow deallocation, using the
+_close_ system call **(5)**. The server can then decide whether to terminate or accept another flow
+allocation request **(3)**.
