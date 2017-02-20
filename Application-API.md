@@ -45,6 +45,8 @@ flow allocation procedure, while the term server refers to the other peer. The d
 other words, does not imply that the client/server paradigm must be applied; the walkthrough is more 
 general, being valid also for other distributed application paradigms (e.g. peer-to-peer).
 
+![dd](https://github.com/IRATI/stack/wiki/images/posix-api1.png)
+
 The workflow presented in this subsection, depicted in figure 1, refers to the case of blocking
 operation, that is the API calls may block waiting for asynchronous events; moreover, for the sake
 of exposition, we assume that the operations do not fail. Non-blocking operations and errors are
@@ -52,4 +54,5 @@ however covered by the API specification (section 2.2) and the examples (section
 
 ### 2.1 Server-side operations
 #############################################################################
-The first operation needed by the server, **(1)** in figure 1, is _rina open_, which takes no arguments and returns a listening file descriptor (an integer, as usual) to be used for subsequent server-side
+The first operation needed by the server, **(1)** in figure 1, is _rina-open_, which takes no arguments 
+and returns a listening file descriptor (an integer, as usual) to be used for subsequent server-side
