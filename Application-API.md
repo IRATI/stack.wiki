@@ -291,7 +291,6 @@ On error -1 is returned, with the errno code properly set.
 This function fills in the provided _spec_ with an implementation-specific default QoS, which
 should correspond to a best-effort QoS. The fields of the **rina_flow_spec** data structure specify
 the QoS of a RINA flow as follows:
-
 * **max_sdu_gap** specifies the maximum number of consecutive SDUs that can be lost without
 violating the QoS. Specifying -1 means that there is no maximum, and so the flow is
 unreliable; 0 means that no SDU can be lost and so the flow is reliable.
