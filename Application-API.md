@@ -16,12 +16,7 @@
     * 3.7 rina_flow_alloc
     * 3.8 rina_flow_alloc_wait
     * 3.9 rina_flow_spec_default
-* 4. Running and configuring IRATI
-    * 4.1 Loading the kernel modules
-    * 4.2 The configuration files
-    * 4.3 Running the IPC Manager Daemon
-* 5. Tutorials
-* 6. Overview of the software components
+* 4. Example applications
 
 #############################################################################
 ## 1. Introduction                                                          #
@@ -310,3 +305,9 @@ are used to exchange a stream of bytes, and the granularity of the exchange is t
 false, the flow is message-oriented, like UDP, and does preserve message boundaries. The
 I/O system calls are used to exchanges messages (SDUs), and the granularity of the exchange
 is the message.
+
+#############################################################################
+## 4. Example applications                                                  #
+#############################################################################
+Two example applications written to this API are available at the **rina-tools** folder:
+https://github.com/IRATI/stack/tree/master/rina-tools/src/rlite
