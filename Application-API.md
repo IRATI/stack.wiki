@@ -8,6 +8,14 @@
     * 2.2 Client-side operations
 * 3. API Specification
     * 3.1 rina_open
+    * 3.2 rina_register
+    * 3.3 rina_unregister
+    * 3.4 rina_register_wait
+    * 3.5 rina_flow_accept
+    * 3.6 rina_flow_respond
+    * 3.7 rina_flow_alloc
+    * 3.8 rina_flow_alloc_wait
+    * 3.9 rina_flow_spec_default
 * 4. Running and configuring IRATI
     * 4.1 Loading the kernel modules
     * 4.2 The configuration files
@@ -124,3 +132,26 @@ and manage incoming flow allocation requests. On success, it returns a file desc
 be later passed to **rina_register()**, **rina_unregister()**, **rina_flow_accept()**, and
 **rina_flow_respond()**. On error -1 is returned with errno set properly. Applications typically
 call this function as a first step to implement server-side functionalities.
+
+### 3.2 rina_register
+#############################################################################
+    int rina_register(int fd,
+                      const char *dif,
+                      const char *appl,
+                      int flags)
+
+This function registers the application name _appl_ to a DIF in the system. After a successful
+registration, flow allocation requests can be received on _fd_ by means of **rina_flow_accept()**.
+If _dif_ is not NULL, the system may register the application to _dif_. However, the _dif_ argument is
+only advisory and the implementation is free to ignore it. If _dif_ is NULL, the system autonomously
+decide to which DIF _appl_ will be registered to.
+
+If **RINA_F_NOWAIT** is not specified in flags, this function will block the caller until the
+operation completes, and 0 is returned on success.
+
+If **RINA_F_NOWAIT** is specified in flags, the function returns a file descriptor (different
+from _fd_) which can be used to wait for the operation to complete (e.g. using POLLIN with
+**poll()** or **select()**). In this case the operation can be completed by a subsequent call to
+**rina_register_wait()**.
+
+On error -1 is returned, with the errno code properly set.
