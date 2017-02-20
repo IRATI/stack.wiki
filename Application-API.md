@@ -216,3 +216,19 @@ is functionally equivalent to this code:
     cfd = rina_flow_respond(sfd, h, 0 /* positive response */);
 
 On error -1 is returned, with the errno code properly set.
+
+### 3.6 rina_flow_accept
+#############################################################################
+    int rina_flow_respond(int fd, int handle, int response)
+
+This function is called to emit a verdict on the flow allocation request identified by handle,
+that was previously received on _fd_ by calling **rina_flow_accept()** with the **RINA_F_NORESP**
+flag set. A zero response indicates a positive response, which completes the flow allocation
+procedure. A non-zero response indicates that the flow allocation request is denied. In both
+cases response is sent to the requesting application to inform it about the verdict. When the
+response is positive, on success this function returns a file descriptor that can be subsequently used
+with standard I/O system calls (**write()**, **read()**, **select()**, ...) to exchange SDUs on the
+flow and synchronize. 
+
+When the response is negative, 0 is returned on success. In any case, -1 is returned on error, with 
+the errno code properly set.
