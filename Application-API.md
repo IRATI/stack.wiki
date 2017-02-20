@@ -98,6 +98,7 @@ I/O session terminates, the client can deallocate the flow with the _close_ syst
 ## 3. API Specification                                                     #
 #############################################################################
 In the following, the API calls are listed and documented in depth. Some general considerations:
+
 * Names (e.g. for applications and DIFs) are specified using C strings. Application names are 
 composed of four components: process name, process instance, entity name and entity instance. Only 
 process name is mandatory. The API mandates a standard separator to allow application developers 
@@ -109,3 +110,6 @@ examples of valid app names:
     * traffic.generator||perf
     * traffic.generator|23|perf
     * traffic.generator|23|perf|12
+
+* The API functions typically return 0 or a positive value on success. On error, -1 is returned
+with the errno variable set accordingly to the specific error.
