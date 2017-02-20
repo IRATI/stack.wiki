@@ -155,3 +155,18 @@ from _fd_) which can be used to wait for the operation to complete (e.g. using P
 **rina_register_wait()**.
 
 On error -1 is returned, with the errno code properly set.
+
+### 3.3 rina_unregister
+#############################################################################
+    int rina_unregister(int fd,
+                        const char *dif,
+                        const char *appl,
+                        int flags)
+
+This function unregisters the application name _appl_ from the DIF where it was registered to.
+The _dif_ argument must match the one passed to **rina_register()**. After a successful unregistration,
+flow allocation requests can no longer be received on _fd_. The meaning of the
+**RINA_F_NOWAIT** flag is the same as in **rina_register()**, allowing non-blocking unregistration,
+to be later completed by calling **rina_register_wait()**.
+
+Returns 0 on success, -1 on error, with the errno code properly set.
