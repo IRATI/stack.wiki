@@ -98,13 +98,13 @@ I/O session terminates, the client can deallocate the flow with the _close_ syst
 ## 3. API Specification                                                     #
 #############################################################################
 In the following, the API calls are listed and documented in depth. Some general considerations:
-
-* Names (e.g. for applications and DIFs) are specified using C strings. Application names are 
+* Names (e.g. for applications and DIFs) are specified using C strings. Application names are 
 composed of four components: process name, process instance, entity name and entity instance. Only 
 process name is mandatory. The API mandates a standard separator to allow application developers 
 to provide these 4 pieces of information using a single string. This separator is the **'|'** character, 
 which **cannot be used as part of the process name, instance, entity name or instance**. Some 
 examples of valid app names:
+
     * traffic.generator
     * traffic.generator|23
     * traffic.generator|23|perf
