@@ -201,3 +201,78 @@ The demo is configured in a way that each IPC Process in the GEANT DIF changes i
 
 We should see that the forwarding table is periodically being recomputed (every time there is an address change event in a DIF).
 
+## 6. Creating the flows depicted in the figure
+Now we will use rina-echo-time to setup a number of flows and check that no data is lost even when renumbering is performed so often as in this scenario. We can access the VMs individually using the _access.sh_ script, but it is more convenient to automate the setup of rina-echo-time servers and clients via a script. This script leverages [byobu](http://byobu.co/) to open a number of terminals in the same screen.
+
+    #!/bin/bash
+
+    SESSION=ARCFIRE-renumber
+
+    # -2: forces 256 colors, 
+    byobu-tmux -2 new-session -d -s $SESSION
+
+    byobu-tmux rename-window -t $SESSION:0 'RIGA and LISBON'
+    byobu-tmux split-window  -h
+    byobu-tmux select-pane -t 0
+    byobu-tmux send-keys "ssh root@92.168.1.2" C-m
+    byobu-tmux send-keys "cd /home/i2cat/edu/demonstrator" C-m
+    byobu-tmux send-keys "./access.sh riga" C-m
+    byobu-tmux send-keys "rina-echo-time -l --server-api 1" C-m
+
+    byobu-tmux select-pane -t 1
+    byobu-tmux send-keys "ssh root@192.168.1.2" C-m
+    byobu-tmux send-keys "cd /home/i2cat/edu/demonstrator" C-m
+    byobu-tmux send-keys "./access.sh lisbon" C-m
+    byobu-tmux send-keys "rina-echo-time --client-api 1 --server-api 1 -w 2 -c 100000" C-m
+
+    byobu-tmux new-window -t $SESSION:1 -n 'DUBLIN and ANKARA'
+    byobu-tmux split-window  -h
+    byobu-tmux select-pane -t 0
+    byobu-tmux send-keys "ssh root@192.168.1.2" C-m
+    byobu-tmux send-keys "cd /home/i2cat/edu/demonstrator" C-m
+    byobu-tmux send-keys "./access.sh dublin" C-m
+    byobu-tmux send-keys "rina-echo-time -l --server-api 2" C-m
+
+    byobu-tmux select-pane -t 1
+    byobu-tmux send-keys "ssh root@192.168.1.2" C-m
+    byobu-tmux send-keys "cd /home/i2cat/edu/demonstrator" C-m
+    byobu-tmux send-keys "./access.sh ankara" C-m
+    byobu-tmux send-keys "rina-echo-time --client-api 2 --server-api 2 -w 2 -c 100000" C-m
+
+    byobu-tmux new-window -t $SESSION:2 -n 'VALLETTA and OSLO'
+    byobu-tmux split-window  -h
+    byobu-tmux select-pane -t 0
+    byobu-tmux send-keys "ssh root@192.168.1.2" C-m
+    byobu-tmux send-keys "cd /home/i2cat/edu/demonstrator" C-m
+    byobu-tmux send-keys "./access.sh valleta" C-m
+    byobu-tmux send-keys "rina-echo-time -l --server-api 3" C-m
+
+    byobu-tmux select-pane -t 1
+    byobu-tmux send-keys "ssh root@192.168.1.2" C-m
+    byobu-tmux send-keys "cd /home/i2cat/edu/demonstrator" C-m
+    byobu-tmux send-keys "./access.sh oslo" C-m
+    byobu-tmux send-keys "rina-echo-time --client-api 3 --server-api 3 -w 2 -c 100000" C-m
+
+    byobu-tmux new-window -t $SESSION:3 -n 'BRUSSELS and NICOSIA'
+    byobu-tmux split-window  -h
+    byobu-tmux select-pane -t 0
+    byobu-tmux send-keys "ssh root@192.168.1.2" C-m
+    byobu-tmux send-keys "cd /home/i2cat/edu/demonstrator" C-m
+    byobu-tmux send-keys "./access.sh brussels" C-m
+    byobu-tmux send-keys "rina-echo-time -l --server-api 4" C-m
+
+    byobu-tmux select-pane -t 1
+    byobu-tmux send-keys "ssh root@192.168.1.2" C-m
+    byobu-tmux send-keys "cd /home/i2cat/edu/demonstrator" C-m
+    byobu-tmux send-keys "./access.sh nicosia" C-m
+    byobu-tmux send-keys "rina-echo-time --client-api 4 --server-api 4 -w 2 -c 100000" C-m
+
+    byobu-tmux select-window -t $SESSION:0
+    byobu-tmux -2 attach-session -t $SESSION
+
+If everything goes well you should see a terminal splitted in two, with four tabs at the bottom. You can move from tab to tab by pressing 'F3'. Each tab shows a rina-echo-time server and a client sending the server an Echo request every 2 ms (each client will send 100000 Echo requests and then stop).
+
+![Screenshot of terminals configured by the script](https://github.com/IRATI/stack/wiki/images/tutorial8-byobu.png)
+
+## 7. Tearing down the scenario
+To stop the VMs and destroy any virtual interfaces and software bridges create by _up.sh_, we just need to execute the _down.sh_ script from the main _demonstrator_ folder. If we also want to clean up all the config files generated for the scenario (to be able to generate files for other ones, for example), we just need to call the _clean.sh_ script.
