@@ -15,7 +15,7 @@ To install the demonstrator you need a **physical Linux machine with support for
 After that cd into the _demonstrator_ directory.
 
 ## 2. Looking at the renumbering demo configuration file
-Before running the scenario, we will take a look at the ISP security demo configuration file, located at _examples/geant2-renumber.conf_.
+Before running the scenario, we will take a look at the GEANT2 DIF renumbering demo configuration file, located at _examples/geant2-renumber.conf_.
 
     eth 2000 100Mbps lisbon madrid
     eth 2001 100Mbps lisbon london
