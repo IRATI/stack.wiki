@@ -259,7 +259,7 @@ the flow and synchronize.
 
 In any case, -1 is returned on error, with the errno code properly set.
 
-### 3.8 rina_flow_alloc
+### 3.8 rina_flow_alloc_wait
 #############################################################################
     int rina_flow_alloc_wait(int wfd)
 
