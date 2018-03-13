@@ -191,5 +191,5 @@ First thing is to install IRATI according to the [instructions here] (https://gi
    * [Slice 1 DIF template: slice1.dif](https://github.com/IRATI/stack/wiki/tutorial9/ue/slice1.dif) 
    * [Shim DIF over WiFi 1 DIF template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial9/ue/shim-wifi.dif). NOTE: Edit it to make sure you use the proper interface name. 
    * [Shim DIF over WiFi 2 DIF template: shim-wifi2.dif](https://github.com/IRATI/stack/wiki/tutorial9/ue/shim-wifi2.dif). NOTE: Edit it to make sure you use the proper interface name.   
-   * [First instance of WPA Supplicant configuration file: wpa.conf](https://github.com/IRATI/stack/wiki/tutorial9/ue/wpa.conf) 
-   * [Second instance of WPA Supplicant configuration file: wpa2.conf](https://github.com/IRATI/stack/wiki/tutorial9/ue/wp2.conf)           
+   * [First instance of WPA Supplicant configuration file: wlan0.conf](https://github.com/IRATI/stack/wiki/tutorial9/ue/wlan0.conf) 
+   * [Second instance of WPA Supplicant configuration file: wlan2.conf](https://github.com/IRATI/stack/wiki/tutorial9/ue/wlan2.conf)           
