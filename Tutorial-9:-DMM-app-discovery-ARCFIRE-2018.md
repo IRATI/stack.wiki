@@ -197,3 +197,17 @@ First thing is to install IRATI according to the [instructions here] (https://gi
 Copy the IRATI initialization script to the home folder (e.g. _/home/i2cat_):      
 
    * [IRATI init script: init-rina.sh](https://github.com/IRATI/stack/wiki/tutorial9/ue/init-rina.sh)     
+
+Run the init script
+
+    # cd /home/i2cat
+    # ./init-rina.sh
+
+Start the IPC Manager Daemon with the proper configuration
+
+    # cd /usr/local/irati/bin
+    # ./ipcm -c ../etc/ipcm-berlin.conf -l DEBUG -a "console, scripting, mobman"
+
+Login to the management console, you should see the 2 shim WiFi IPCPs and one normal IPCP created.
+
+    # socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
