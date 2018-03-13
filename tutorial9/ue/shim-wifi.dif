@@ -1,0 +1,7 @@
+{
+    "difType" : "shim-wifi-sta",
+    "configParameters" : {
+    	"interface-name" : "wlan0",
+        "wpas-driver" : "nl80211"
+      }
+}
