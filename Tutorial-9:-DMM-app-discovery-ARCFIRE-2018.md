@@ -24,4 +24,12 @@ Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folde
 Now, assuming the _pi_ user exists on the Raspberry Pi, copy the following files to the _/home/pi_ folder:
 
    * [Host APD configuration file: hostapd.conf](https://github.com/IRATI/stack/wiki/tutorial9/pi1/hostapd.conf)
-   * [IRATI Initialization script](https://github.com/IRATI/stack/wiki/tutorial9/pi1/init-rina.sh)
+   * [IRATI Initialization script: init-rina.sh](https://github.com/IRATI/stack/wiki/tutorial9/pi1/init-rina.sh)
+
+Edit _/etc/rc.local_ and add a call to the IRATI init script at the end of the file (so that IRATI will be initialized at boot time).
+
+    /home/pi/init-rina.sh
+
+Edit the _/etc/default/hostapd_ file and point it to the /home/pi/hostapd.conf config file (edit the DAEMON_CONF variable):
+
+    DAEMON_CONF="/home/pi/hostapd.conf"
