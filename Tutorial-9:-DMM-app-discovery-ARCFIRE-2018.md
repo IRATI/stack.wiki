@@ -4,7 +4,7 @@ these systems (except for the Raspberry Pis) will be deployed as KVM/QEMU Virtua
 
 ![Tutorial 9 scenario: physical systems](https://github.com/IRATI/stack/wiki/images/tutorial9-systems2.png)
 
-Layer diagrams are shown in the Figure below. The right part of the Figure shows the layers (DIFs) involved in the case when the UE accesses an application via the Internet DIF. The Mobile Network DIF (in blue) features distributed mobility management, allowing the UE to move through the access network without impacting service continuity, while still providing shortest path routing.
+Layer diagrams are shown in the Figure below. The upper part of the Figure shows the layers (DIFs) involved in the case when the UE accesses an application via the Internet DIF. The Mobile Network DIF (in blue) features distributed mobility management, allowing the UE to move through the access network without impacting service continuity, while still providing shortest path routing.
 
 ![Tutorial 9 scenario: physical systems](https://github.com/IRATI/stack/wiki/images/tutorial9-difs2.png)
 
