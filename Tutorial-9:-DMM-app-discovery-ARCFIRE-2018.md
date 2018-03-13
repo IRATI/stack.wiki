@@ -20,4 +20,8 @@ Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folde
    * [Mobile DIF template: mobile-berlin.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/mobile-berlin.dif)
    * [Shim DIF over WiFi template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/shim-wifi.dif)
    * [Shim DIF over Ethernet template: shim-eth-vlan.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/shim-eth-vlan.dif)
-   * [WPA Supplicant configuration: wpa_supplicant.conf](https://github.com/IRATI/stack/wiki/tutorial9/pi1/wpa_supplicant.conf)
+
+Now, assuming the _pi_ user exists on the Raspberry Pi, copy the following files to the _/home/pi_ folder:
+
+   * [Host APD configuration file: hostapd.conf](https://github.com/IRATI/stack/wiki/tutorial9/pi1/hostapd.conf)
+   * [IRATI Initialization script](https://github.com/IRATI/stack/wiki/tutorial9/pi1/init-rina.sh)
