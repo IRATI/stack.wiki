@@ -177,4 +177,6 @@ Enter the _demonstrator/demonstrator_ folder and execute the _up.sh_ script:
 
     # cd demonstrator/demonstrator
     # ./up.sh
+
+The demonstrator will create the required Ethernet bridges, instantiate VMs, boot them, instantiate IRATI, configure DIFs, trigger enrollments and instantiate _rina-echo-time_ application processes at each one of the "Server" VMs (Figure 1).
     
