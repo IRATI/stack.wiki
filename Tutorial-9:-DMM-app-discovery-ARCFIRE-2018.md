@@ -16,4 +16,5 @@ Each Raspberry Pi acts as a WiFi Access Point, connected to and Edge Router. It 
 ### 1.1 Raspberry Pi 1
 Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folder:
 
-   * [Main IPCM configuration file](https://github.com/IRATI/stack/wiki/tutorial9/pi1/ipcm-berlin.conf)
+   * [Main IPCM configuration file: ipcm-berlin.conf](https://github.com/IRATI/stack/wiki/tutorial9/pi1/ipcm-berlin.conf)
+   * [Mobile DIF template: mobile-berlin.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/mobile-berlin.dif)
