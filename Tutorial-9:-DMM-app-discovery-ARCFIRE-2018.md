@@ -13,10 +13,11 @@ When the application requests a flow to a service, the RINA system will locate t
 ## 1. Configuration of the Raspberry Pis
 Each Raspberry Pi acts as a WiFi Access Point, connected to and Edge Router. It has two shim DIFs: one for the WiFi interface and another one that runs over a VLAN to connect to the AP to the "mobile network core". The first step to get RINA up and running on the Raspberry Pi is to install IRATI as explained in [IRATI Raspbian installation](https://github.com/IRATI/stack#23-building-on-raspbian). The rest of this section assumes IRATI has been installed within the _/usr/local/irati/_ folder.
 
-### 1.1 Raspberry Pi 1
+### 1.1 Raspberry Pi 1 (AP1)
 Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folder:
 
    * [Main IPCM configuration file: ipcm-berlin.conf](https://github.com/IRATI/stack/wiki/tutorial9/pi1/ipcm-berlin.conf)
    * [Mobile DIF template: mobile-berlin.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/mobile-berlin.dif)
    * [Shim DIF over WiFi template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/shim-wifi.dif)
    * [Shim DIF over Ethernet template: shim-eth-vlan.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/shim-eth-vlan.dif)
+   * [WPA Supplicant configuration: wpa_supplicant.conf](https://github.com/IRATI/stack/wiki/tutorial9/pi1/wpa_supplicant.conf)
