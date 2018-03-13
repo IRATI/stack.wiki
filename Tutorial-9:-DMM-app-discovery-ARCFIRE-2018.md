@@ -9,3 +9,5 @@ Layer diagrams are shown in the Figure below. The right part of the Figure shows
 ![Tutorial 9 scenario: physical systems](https://github.com/IRATI/stack/wiki/images/tutorial9-difs.png)
 
 When the application requests a flow to a service, the RINA system will locate that service (through which DIF is it available), make the UE join the appropriate DIF and allocate the flow to the destination application. If the service is available locally at the service provider DC, RINA will also locate the service and in this case make the UE join an Enterprise VPN DIF (which involves authentication and access control), and finally allocate the flow to the application hosted at the DC.
+
+## 1. Configuration of the Raspberry Pis
