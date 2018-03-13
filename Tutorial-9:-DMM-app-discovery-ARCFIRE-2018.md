@@ -170,3 +170,11 @@ Before starting the demonstrator, make sure that:
    * VLANs have been configured at the switch
 
 The machine where the demonstrator needs to be installed must be a Linux machine and have the _bridgeutils_ and _qemu-kvm_ packages installed. Then copy the [pre-configured demonstrator tar.gz file](https://github.com/IRATI/stack/wiki/tutorial9/demonstrator.tar.gz) to any folder of your choice, and extract it.
+
+    # tar xzvf demonstrator.tar.gz demonstrator
+
+Enter the _demonstrator/demonstrator_ folder and execute the _up.sh_ script:    
+
+    # cd demonstrator/demonstrator
+    # ./up.sh
+    
