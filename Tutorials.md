@@ -8,3 +8,4 @@ The following set of tutorials will allow the user of the RINA prototype to setu
 * [6. Multi-tenant Data Centre network with Demonstrator](https://github.com/IRATI/stack/wiki/Tutorial-6:-Multi-tenant-DCN-Demonstrator-SDN-2016)
 * [7. ISP Security with Demonstrator](https://github.com/IRATI/stack/wiki/Tutorial-7:-ISP-Security-Demonstrator-SDN-2016)
 * [8. Renumbering in a single DIF](https://github.com/IRATI/stack/wiki/Tutorial-8:-DIF-renumbering-SDN-2016)
+* [9. Application discovery and Distributed Mobility Management over WiFi](https://github.com/IRATI/stack/wiki/Tutorial-9:-DMM-app-discovery-ARCFIRE-2018)
