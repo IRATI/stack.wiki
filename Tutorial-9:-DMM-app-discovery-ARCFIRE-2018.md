@@ -150,3 +150,15 @@ Edit the _/etc/default/hostapd_ file and point it to the /home/pi/hostapd.conf c
     DAEMON_CONF="/home/pi/hostapd.conf"
 
 If you reboot the Raspberry Pi it should create the VLANs, configure the WiFi interface in AP mode and startup IRATI.
+
+## 2. Configuration of the VLAN-aware Ethernet Switch
+Make sure you create the VLANs indicated in Figure 1, and that you connect the Raspberry Pis and the Machine that will run the Demonstrator with IRATI VMs at the apropriate ports. For example, a possible configuration is:
+   * AP1 is connected to Eth. switch port 1.
+   * AP2 is connected to Eth. switch port 2.
+   * AP3 is connected to Eth. switch port 3.
+   * AP4 is connected to Eth. switch port 4.
+   * AP5 is connected to Eth. switch port 5.
+   * AP6 is connected to Eth. switch port 6.
+   * Demonstrator machine is connected to Eth. switch port 8.
+
+Then the following VLANs (which tag the traffic), have to be configured: VLAN 10 on port 1, VLAN 20 on port 2, VLAN 30 on port 3, VLAN 40 on port 4, VLAN 50 on port 5, VLAN 60 on port 6, VLANs 10, 20, 30, 40, 50, 60 on port 8.
