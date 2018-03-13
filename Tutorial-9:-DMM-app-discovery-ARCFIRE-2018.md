@@ -179,4 +179,7 @@ Enter the _demonstrator/demonstrator_ folder and execute the _up.sh_ script:
     # ./up.sh
 
 The demonstrator will create the required Ethernet bridges, instantiate VMs, boot them, instantiate IRATI, configure DIFs, trigger enrollments and instantiate _rina-echo-time_ application processes at each one of the "Server" VMs (Figure 1).
+
+## 4. Configuration of the UE machine (Mobile Host)
+In our setup we have used a Debian 9 Laptop to act as the UE, but it can be any type of Linux machine (as long as [its OS is supported by IRATI](https://github.com/IRATI/stack#2-build-instructions)). The important requirement is that the machine has two WiFi interfaces. Since most laptops come with a single built-in WiFi interface, the easiest way to get another one is to use a USB WiFi dongle, but care must be kept to make sure its drivers are compatible with the Linux OS of choice (we have used [this one](https://www.thinkpenguin.com/gnu-linux/penguin-wireless-n-usb-adapter-gnu-linux-tpe-n150usb)).
     
