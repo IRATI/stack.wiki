@@ -18,3 +18,5 @@ Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folde
 
    * [Main IPCM configuration file: ipcm-berlin.conf](https://github.com/IRATI/stack/wiki/tutorial9/pi1/ipcm-berlin.conf)
    * [Mobile DIF template: mobile-berlin.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/mobile-berlin.dif)
+   * [Shim DIF over WiFi template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/shim-wifi.dif)
+   * [Shim DIF over Ethernet template: shim-eth-vlan.dif](https://github.com/IRATI/stack/wiki/tutorial9/pi1/shim-eth-vlan.dif)
