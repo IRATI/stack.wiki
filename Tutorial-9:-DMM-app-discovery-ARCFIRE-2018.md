@@ -208,6 +208,6 @@ Start the IPC Manager Daemon with the proper configuration
     # cd /usr/local/irati/bin
     # ./ipcm -c ../etc/ipcm-berlin.conf -l DEBUG -a "console, scripting, mobman"
 
-Login to the management console, you should see the 2 shim WiFi IPCPs and one normal IPCP created.
+Open another terminal and login to the management console, you should see the 2 shim WiFi IPCPs and one normal IPCP created.
 
     # socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
