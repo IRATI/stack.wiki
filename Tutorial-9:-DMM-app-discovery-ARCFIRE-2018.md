@@ -185,4 +185,7 @@ In our setup we have used a Debian 9 Laptop to act as the UE, but it can be any 
 
 First thing is to install IRATI according to the [instructions here] (https://github.com/IRATI/stack#2-build-instructions). We assume IRATI has been installed in the _/usr/local/irati_ folder. Copy the following files to the _/usr/local/irati/etc_ folder:
 
-   * [Main IRATI configuration file: ipcm-berlin.conf](https://github.com/IRATI/stack/wiki/tutorial9/ue/ipcm-berlin.conf)    
+   * [Main IRATI configuration file: ipcm-berlin.conf](https://github.com/IRATI/stack/wiki/tutorial9/ue/ipcm-berlin.conf) 
+   * [Internet DIF template: internet-berlin.dif](https://github.com/IRATI/stack/wiki/tutorial9/ue/internet-berlin.dif) 
+   * [Mobile DIF template: mobile-berlin.dif](https://github.com/IRATI/stack/wiki/tutorial9/ue/mobile-berlin.dif)
+   * [Slice 1 DIF template: slice1.dif](https://github.com/IRATI/stack/wiki/tutorial9/ue/slice1.dif)   
