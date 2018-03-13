@@ -182,4 +182,7 @@ The demonstrator will create the required Ethernet bridges, instantiate VMs, boo
 
 ## 4. Configuration of the UE machine (Mobile Host)
 In our setup we have used a Debian 9 Laptop to act as the UE, but it can be any type of Linux machine (as long as [its OS is supported by IRATI](https://github.com/IRATI/stack#2-build-instructions)). The important requirement is that the machine has two WiFi interfaces. Since most laptops come with a single built-in WiFi interface, the easiest way to get another one is to use a USB WiFi dongle, but please make sure its drivers are compatible with the Linux distribution of choice (we have used [this one](https://www.thinkpenguin.com/gnu-linux/penguin-wireless-n-usb-adapter-gnu-linux-tpe-n150usb)).
-    
+
+First thing is to install IRATI according to the [instructions here] (https://github.com/IRATI/stack#2-build-instructions). We assume IRATI has been installed in the _/usr/local/irati_ folder. Copy the following files to the _/usr/local/irati/etc_ folder:
+
+   * [Main IRATI configuration file: ipcm-berlin.conf](https://github.com/IRATI/stack/wiki/tutorial9/ue/ipcm-berlin.conf)    
