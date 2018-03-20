@@ -64,7 +64,7 @@ Now we have two IPC Processes in two systems that belong to the _normal DIF_ but
 
 The usage of the ´enroll-to-dif´ command is the following: ´USAGE: enroll-to-dif <ipcp-id> <dif-name> <supporting-dif-name> <neighbor-process-name><neighbor-process-instance>´. For our case:
 
-    IPCM >>> enroll-to-dif 2 normal.DIF 100 test2.IRATI 1
+    IPCM >>> enroll-to-dif 2 normal.DIF 100
     DIF enrollment succesfully completed
 
 ## Running the rina-echo-time application in 'ping' mode
