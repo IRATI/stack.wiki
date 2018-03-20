@@ -5,7 +5,7 @@ This tutorial explains how to configure IRATI to instantiate a normal DIF spanni
 ![Tutorial 1 scenario](https://github.com/IRATI/stack/wiki/images/irati-tutorial1-scenario.png)
 
 ## Configuration of System 1
-Assumptions: IRATI has been successfully installed in the system as explained in [How to install the IRATI stack.](https://github.com/IRATI/stack/wiki/Getting-Started#how-to-install-the-irati-stack) The software is assumed to have been installed in `$INSTALLATION_PATH`.
+Assumptions: IRATI has been successfully installed in the system as explained in [How to install the IRATI stack.](https://github.com/IRATI/stack#2-build-instructions) The software is assumed to have been installed in `$INSTALLATION_PATH`.
 
 ### Configuring the VLAN
 In order to configure the VLAN, type the following command
