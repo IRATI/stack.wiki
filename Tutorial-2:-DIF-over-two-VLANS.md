@@ -55,13 +55,13 @@ _**NOTE**: If you are installing IRATI in a VirtualBox VM, please do not use the
 Log in the IPC Manager console of System 1 and enter the following commands:
 
     socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
-    IPCM >>> enroll-to-dif 2 normal.DIF 100 test2.IRATI 1
+    IPCM >>> enroll-to-dif 2 normal.DIF 100
     DIF enrollment succesfully completed
 
 Log in the IPC Manager console of System 3 and enter the following commands:
 
     socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
-    IPCM >>> enroll-to-dif 2 normal.DIF 101 test2.IRATI 1
+    IPCM >>> enroll-to-dif 2 normal.DIF 101
     DIF enrollment succesfully completed
 
 Now test1.IRATI can reach test3.IRATI via IPC Process test2.IRATI. If we check the RIB of IPC Process test2.IRATI we'll see that it has two neighbors and two N-1 flows over the different N-1 shim DIFS (100 and 101).
