@@ -3,7 +3,6 @@
 IRATI is an open source implementation of the [RINA architecture](http://irati.eu/education) targeted to the OS/Linux system, initially developed by the [FP7-IRATI project](http://irati.eu). The following wiki pages provide information on using IRATI and understanding its design:
 
 * [Software Architecture Overview](https://github.com/IRATI/stack/wiki/Software-architecture-overview): Explanation of the different components of IRATI.
-* [Getting Started](https://github.com/IRATI/stack/wiki/Getting-Started): How to install and run IRATI.
 * [IRATI in depth](https://github.com/IRATI/stack/wiki/IRATI-in-depth): Detailed explanation of how specific aspects of the IRATI implementation work.
 * [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials): Step-by-step experimentation scenarios.
 
