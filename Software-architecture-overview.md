@@ -1,4 +1,6 @@
-# Introduction
+Page temporarily offline
+
+<!--# Introduction
 
 This page provides an overview of the software architecture and components of IRATI. For a more detailed explanation we direct the reader to [FP7-IRATI's](http://irati.eu) [D3.1](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.1-v1.0.pdf), [D3.2](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.2-v1.0.pdf) and [D3.3](http://irati.eu/wp-content/uploads/2012/07/IRATI-D3.3-bundle.zip). The software architecture of IRATI is shown in Figure 1. 
 
@@ -138,4 +140,4 @@ The task of a shim DIF is to put as small as possible a veneer over a legacy pro
 
 * **Shim IPC Process for HV**.  The existing shared memory communication mechanisms between a VM and the HV supporting it are wrapped by the IPC API . In this way, the Shim DIF for HV can operate within IRATI and be deployed in arbitrary RINA setups. This is achieved without the need of complex device emulation, MAC addresses or artificial MTU limitations. The lower level communication mechanisms between a guest VM and its host can be modelled as a DIF with local scope, completely hidden within the physical machine (i.e. transparent to other DIFs from the outside). The transport functionalities necessary to exchange PDUs are provided by the Virtual Message Passing Interface (VMPI); an API for exchanging messages between a VM and the “Host” - the VMPI peers. Currently this shim DIF supports the KVM and XEN virtualization technologies.
 
-* **Shim IPC Process over TCP / UDP**.  The shim IPC Process over TCP/UDP module makes use of the socket layer and the DNS resolver functionalities available in the kernel. This shim DIF provides two types of flows: reliable - mapped to TCP connections -, and unreliable - mapped to UDP. The mapping of registered IPC Process names to IP addresses and port numbers can be performed by two means: statically (configured at the shim DIF’s initialization time) or dynamically (via the use of DNS SRV records). 
+* **Shim IPC Process over TCP / UDP**.  The shim IPC Process over TCP/UDP module makes use of the socket layer and the DNS resolver functionalities available in the kernel. This shim DIF provides two types of flows: reliable - mapped to TCP connections -, and unreliable - mapped to UDP. The mapping of registered IPC Process names to IP addresses and port numbers can be performed by two means: statically (configured at the shim DIF’s initialization time) or dynamically (via the use of DNS SRV records). -->
