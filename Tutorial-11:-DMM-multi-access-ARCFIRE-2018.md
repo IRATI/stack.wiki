@@ -7,6 +7,8 @@ The DIF structure in the mobile network provider is similar to the one shown in 
 
 ![Tutorial 11 scenario: DIFs](https://github.com/IRATI/stack/wiki/images/tutorial11-layers.png)
 
+A single UE device (a laptop) starts the experiment connected to one of the mobile provider's access routers. The user with the UE device is accessing two applications: one located at the edge datacentre of the mobile provider, running at _Server 1_ and reachable via the _Slice 1 DIF_; and the other one running at _Server 3_ and reachable over the _Internet DIF_. The user with the UE is travelling home and roams through the mobile provider wireless access routers executing two handovers: AR1 to AR2 and AR2 to AR3. When the user arrives home, it plugs its UE device to the cable that connects it to the fixed provider. The user has a policy configured in its UE device that, whenever the _Internet DIF_ is available through the home provider, this one must be used. Hence, the UE device executes a handover and now it uses the wired interface provider by the home provider to reach the _Internet DIF_. However, it continues connected to the mobile provider via the WiFi interface, since the home provider does not have access to the _Slice 1 DIF_.
+
 ## 1. Configuration of the Raspberry Pis
 TODO
 
