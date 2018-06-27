@@ -3,6 +3,10 @@ Figure 1 shows a detailed overview of the physical systems involved in the RINA 
 
 ![Tutorial 10 scenario: physical systems](https://github.com/IRATI/stack/wiki/images/tutorial10-systems.png)
 
+The different layers that are present in the experimental scenario are depicted in Figure 2. Each mobile network is composed by a _mobile network DIF _layer, which provides communication flows between the MH and the mobile network core router. Mobility through the operator's network is managed via this layer, which operates over point-to-point Ethernet links (between base stations and edge routers, and edge routers and the core router) and multi-access WiFi links (between the MH and the base stations). Each _mobile network DIF_ layer is modelled as a single subnet which runs a link-state routing policy, therefore MHs do not need to obtain a new address when attaching to different access points. On top of both _mobile network DIF_, the mobile operators and the ISPs are operating a common layer that we have labelled _Internet DIF_. This layer allows applications running in the MH to communicate with applications running at the servers. The _Internet DIF_ layer is only aware of mobility events across both operators; changes of access point within the same operator remain hidden to it.
+
+![Tutorial 10 scenario: DIFs](https://github.com/IRATI/stack/wiki/images/tutorial10-difs.png)
+
 ## 1. Configuration of the Raspberry Pis
 TODO
 
