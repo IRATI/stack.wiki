@@ -5,7 +5,7 @@ Figure 1 shows a view of the physical systems involved in the experiment. Three 
 
 The DIF structure in the mobile network provider is similar to the one shown in Tutorials 9 or 10, the only difference being that there are less access and edge routers. Figure 2 shows the DIF structure at the fixed provider network. The _fixed network DIF_ connects the UE to the core router of the provider, which provides access to the _Internet DIF_. When doing the handover, the UE is multi-homed to the core routers of the mobile access and the fixed access providers.
 
-![Tutorial 11 scenario: DIFs](https://github.com/IRATI/stack/wiki/images/tutorial11-difs.png)
+![Tutorial 11 scenario: DIFs](https://github.com/IRATI/stack/wiki/images/tutorial11-layers.png)
 
 ## 1. Configuration of the Raspberry Pis
 TODO
