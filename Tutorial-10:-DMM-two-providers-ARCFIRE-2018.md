@@ -8,6 +8,8 @@ The different layers that are present in the experimental scenario are depicted 
 ![Tutorial 10 scenario: DIFs](https://github.com/IRATI/stack/wiki/images/tutorial10-difs.png)
 
 ## 1. Configuration of the Raspberry Pis
+The first step to get RINA up and running on the Raspberry Pi is to install IRATI as explained in [IRATI Raspbian installation](https://github.com/IRATI/stack#23-building-on-raspbian). The rest of this section assumes IRATI has been installed within the _/usr/local/irati/_ folder.
+
 ### 1.1 Raspberry Pi 1 (AP1)
 Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folder:
 
