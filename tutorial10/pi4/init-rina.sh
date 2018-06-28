@@ -11,4 +11,4 @@ modprobe rina-default-plugin
 modprobe normal-ipcp
 modprobe shim-eth-vlan  
   
-/usr/local/irati/bin/ipcm -c /usr/local/irati/etc/ipcm-berlin.conf -l DEBUG &> log &
+/usr/local/irati/bin/ipcm -c /usr/local/irati/etc/ipcm.conf -l DEBUG &> log &
