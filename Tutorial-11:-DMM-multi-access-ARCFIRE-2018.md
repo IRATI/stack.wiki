@@ -13,7 +13,13 @@ A single UE device (a laptop) starts the experiment connected to one of the mobi
 TODO
 
 ## 2. Configuration of the VLAN-aware Ethernet Switch
-TODO
+Make sure you create the VLANs indicated in Figure 1, and that you connect the Raspberry Pis and the Machine that will run the Demonstrator with IRATI VMs at the apropriate ports. For example, a possible configuration is:
+   * AP1 is connected to Eth. switch port 1.
+   * AP2 is connected to Eth. switch port 2.
+   * AP3 is connected to Eth. switch port 3.
+   * Demonstrator machine is connected to Eth. switch port 8.
+
+Then the following VLANs (which tag the traffic), have to be configured: VLAN 10 on port 1, VLAN 20 on port 2, VLAN 30 on port 3, VLAN 40 on port 4, VLANs 10, 20, 30, 40 on port 8.
 
 ## 3. Configuration of the machine that runs the Demonstrator
 TODO
