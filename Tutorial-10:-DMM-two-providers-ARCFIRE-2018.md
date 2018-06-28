@@ -28,13 +28,13 @@ Before starting the demonstrator, make sure that:
    * You have connected all the Raspberry Pis to the VLAN Aware Ethernet switch and they are up and running
    * VLANs have been configured at the switch
 
-The machine where the demonstrator needs to be installed must be a Linux machine and have the _bridgeutils_ and _qemu-kvm_ packages installed. Then copy the [pre-configured demonstrator tar.gz file](https://github.com/IRATI/stack/wiki/tutorial10/demonstrator.tar.gz) to any folder of your choice, and extract it.
+The machine where the demonstrator needs to be installed must be a Linux machine and have the _bridgeutils_ and _qemu-kvm_ packages installed. Then copy the [pre-configured demonstrator tar.gz file](https://github.com/IRATI/stack/wiki/tutorial10/demonstrator-dmm.tar.gz) to any folder of your choice, and extract it.
 
-    # tar xzvf demonstrator.tar.gz demonstrator
+    # tar xzvf demonstrator-dmm.tar.gz demonstrator
 
-Enter the _demonstrator/demonstrator_ folder and execute the _up.sh_ script:    
+Enter the _demonstrator/demonstrator-dmm_ folder and execute the _up.sh_ script:    
 
-    # cd demonstrator/demonstrator
+    # cd demonstrator/demonstrator-dmm
     # ./up.sh
 
 The demonstrator will create the required Ethernet bridges, instantiate VMs, boot them, instantiate IRATI, configure DIFs, trigger enrollments and instantiate _rina-echo-time_ application processes at each one of the "Server" VMs (Figure 1).
