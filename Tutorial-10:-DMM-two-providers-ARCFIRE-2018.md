@@ -31,6 +31,120 @@ Edit the _/etc/default/hostapd_ file and point it to the /home/pi/hostapd.conf c
 
 If you reboot the Raspberry Pi it should create the VLANs, configure the WiFi interface in AP mode and startup IRATI.
 
+### 1.2 Raspberry Pi 2 (AP2)
+Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folder:
+
+   * [Main IPCM configuration file: ipcm.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi2/ipcm.conf)
+   * [Mobile DIF template: mobile.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi2/mobile.dif)
+   * [Shim DIF over WiFi template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi2/shim-wifi.dif)
+   * [Shim DIF over Ethernet template: shim-eth-vlan.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi2/shim-eth-vlan.dif)
+
+Now, assuming the _pi_ user exists on the Raspberry Pi, copy the following files to the _/home/pi_ folder:
+
+   * [Host APD configuration file: hostapd.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi2/hostapd.conf)
+   * [IRATI Initialization script: init-rina.sh](https://github.com/IRATI/stack/wiki/tutorial10/pi2/init-rina.sh)
+
+Edit _/etc/rc.local_ and add a call to the IRATI init script at the end of the file (so that IRATI will be initialized at boot time).
+
+    /home/pi/init-rina.sh
+
+Edit the _/etc/default/hostapd_ file and point it to the /home/pi/hostapd.conf config file (edit the DAEMON_CONF variable):
+
+    DAEMON_CONF="/home/pi/hostapd.conf"
+
+If you reboot the Raspberry Pi it should create the VLANs, configure the WiFi interface in AP mode and startup IRATI.
+
+### 1.3 Raspberry Pi 3 (AP3)
+Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folder:
+
+   * [Main IPCM configuration file: ipcm.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi3/ipcm.conf)
+   * [Mobile DIF template: mobile.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi3/mobile.dif)
+   * [Shim DIF over WiFi template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi3/shim-wifi.dif)
+   * [Shim DIF over Ethernet template: shim-eth-vlan.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi3/shim-eth-vlan.dif)
+
+Now, assuming the _pi_ user exists on the Raspberry Pi, copy the following files to the _/home/pi_ folder:
+
+   * [Host APD configuration file: hostapd.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi3/hostapd.conf)
+   * [IRATI Initialization script: init-rina.sh](https://github.com/IRATI/stack/wiki/tutorial10/pi3/init-rina.sh)
+
+Edit _/etc/rc.local_ and add a call to the IRATI init script at the end of the file (so that IRATI will be initialized at boot time).
+
+    /home/pi/init-rina.sh
+
+Edit the _/etc/default/hostapd_ file and point it to the /home/pi/hostapd.conf config file (edit the DAEMON_CONF variable):
+
+    DAEMON_CONF="/home/pi/hostapd.conf"
+
+If you reboot the Raspberry Pi it should create the VLANs, configure the WiFi interface in AP mode and startup IRATI.
+
+### 1.4 Raspberry Pi 4 (AP4)
+Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folder:
+
+   * [Main IPCM configuration file: ipcm.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi4/ipcm.conf)
+   * [Mobile DIF template: mobile.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi4/mobile.dif)
+   * [Shim DIF over WiFi template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi4/shim-wifi.dif)
+   * [Shim DIF over Ethernet template: shim-eth-vlan.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi4/shim-eth-vlan.dif)
+
+Now, assuming the _pi_ user exists on the Raspberry Pi, copy the following files to the _/home/pi_ folder:
+
+   * [Host APD configuration file: hostapd.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi4/hostapd.conf)
+   * [IRATI Initialization script: init-rina.sh](https://github.com/IRATI/stack/wiki/tutorial10/pi4/init-rina.sh)
+
+Edit _/etc/rc.local_ and add a call to the IRATI init script at the end of the file (so that IRATI will be initialized at boot time).
+
+    /home/pi/init-rina.sh
+
+Edit the _/etc/default/hostapd_ file and point it to the /home/pi/hostapd.conf config file (edit the DAEMON_CONF variable):
+
+    DAEMON_CONF="/home/pi/hostapd.conf"
+
+If you reboot the Raspberry Pi it should create the VLANs, configure the WiFi interface in AP mode and startup IRATI.
+
+### 1.5 Raspberry Pi 5 (AP5)
+Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folder:
+
+   * [Main IPCM configuration file: ipcm.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi5/ipcm.conf)
+   * [Mobile DIF template: mobile.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi5/mobile.dif)
+   * [Shim DIF over WiFi template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi5/shim-wifi.dif)
+   * [Shim DIF over Ethernet template: shim-eth-vlan.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi5/shim-eth-vlan.dif)
+
+Now, assuming the _pi_ user exists on the Raspberry Pi, copy the following files to the _/home/pi_ folder:
+
+   * [Host APD configuration file: hostapd.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi5/hostapd.conf)
+   * [IRATI Initialization script: init-rina.sh](https://github.com/IRATI/stack/wiki/tutorial10/pi5/init-rina.sh)
+
+Edit _/etc/rc.local_ and add a call to the IRATI init script at the end of the file (so that IRATI will be initialized at boot time).
+
+    /home/pi/init-rina.sh
+
+Edit the _/etc/default/hostapd_ file and point it to the /home/pi/hostapd.conf config file (edit the DAEMON_CONF variable):
+
+    DAEMON_CONF="/home/pi/hostapd.conf"
+
+If you reboot the Raspberry Pi it should create the VLANs, configure the WiFi interface in AP mode and startup IRATI.
+
+### 1.6 Raspberry Pi 6 (AP6)
+Copy the following IRATI configuration files to the _/usr/local/irati/etc_ folder:
+
+   * [Main IPCM configuration file: ipcm.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi6/ipcm.conf)
+   * [Mobile DIF template: mobile.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi6/mobile.dif)
+   * [Shim DIF over WiFi template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi6/shim-wifi.dif)
+   * [Shim DIF over Ethernet template: shim-eth-vlan.dif](https://github.com/IRATI/stack/wiki/tutorial10/pi6/shim-eth-vlan.dif)
+
+Now, assuming the _pi_ user exists on the Raspberry Pi, copy the following files to the _/home/pi_ folder:
+
+   * [Host APD configuration file: hostapd.conf](https://github.com/IRATI/stack/wiki/tutorial10/pi6/hostapd.conf)
+   * [IRATI Initialization script: init-rina.sh](https://github.com/IRATI/stack/wiki/tutorial10/pi6/init-rina.sh)
+
+Edit _/etc/rc.local_ and add a call to the IRATI init script at the end of the file (so that IRATI will be initialized at boot time).
+
+    /home/pi/init-rina.sh
+
+Edit the _/etc/default/hostapd_ file and point it to the /home/pi/hostapd.conf config file (edit the DAEMON_CONF variable):
+
+    DAEMON_CONF="/home/pi/hostapd.conf"
+
+If you reboot the Raspberry Pi it should create the VLANs, configure the WiFi interface in AP mode and startup IRATI.
 
 ## 2. Configuration of the VLAN-aware Ethernet Switch
 Make sure you create the VLANs indicated in Figure 1, and that you connect the Raspberry Pis and the Machine that will run the Demonstrator with IRATI VMs at the apropriate ports. For example, a possible configuration is:
