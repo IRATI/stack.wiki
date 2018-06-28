@@ -17,6 +17,7 @@ Make sure you create the VLANs indicated in Figure 1, and that you connect the R
    * AP1 is connected to Eth. switch port 1.
    * AP2 is connected to Eth. switch port 2.
    * AP3 is connected to Eth. switch port 3.
+   * UE (when connects to the fixed provider network) is connected to Eth. switch port 4.
    * Demonstrator machine is connected to Eth. switch port 8.
 
 Then the following VLANs (which tag the traffic), have to be configured: VLAN 10 on port 1, VLAN 20 on port 2, VLAN 30 on port 3, VLAN 40 on port 4, VLANs 10, 20, 30, 40 on port 8.
