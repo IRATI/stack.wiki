@@ -11,10 +11,33 @@ The different layers that are present in the experimental scenario are depicted 
 TODO
 
 ## 2. Configuration of the VLAN-aware Ethernet Switch
-TODO
+Make sure you create the VLANs indicated in Figure 1, and that you connect the Raspberry Pis and the Machine that will run the Demonstrator with IRATI VMs at the apropriate ports. For example, a possible configuration is:
+   * AP1 is connected to Eth. switch port 1.
+   * AP2 is connected to Eth. switch port 2.
+   * AP3 is connected to Eth. switch port 3.
+   * AP4 is connected to Eth. switch port 4.
+   * AP5 is connected to Eth. switch port 5.
+   * AP6 is connected to Eth. switch port 6.
+   * Demonstrator machine is connected to Eth. switch port 8.
+
+Then the following VLANs (which tag the traffic), have to be configured: VLAN 10 on port 1, VLAN 20 on port 2, VLAN 30 on port 3, VLAN 40 on port 4, VLAN 50 on port 5, VLAN 60 on port 6, VLANs 10, 20, 30, 40, 50, 60 on port 8.
 
 ## 3. Configuration of the machine that runs the Demonstrator
-TODO
+Before starting the demonstrator, make sure that:
+   * You have connected the machine to the VLAN-aware Ethernet switch via the _eth0_ interface
+   * You have connected all the Raspberry Pis to the VLAN Aware Ethernet switch and they are up and running
+   * VLANs have been configured at the switch
+
+The machine where the demonstrator needs to be installed must be a Linux machine and have the _bridgeutils_ and _qemu-kvm_ packages installed. Then copy the [pre-configured demonstrator tar.gz file](https://github.com/IRATI/stack/wiki/tutorial10/demonstrator.tar.gz) to any folder of your choice, and extract it.
+
+    # tar xzvf demonstrator.tar.gz demonstrator
+
+Enter the _demonstrator/demonstrator_ folder and execute the _up.sh_ script:    
+
+    # cd demonstrator/demonstrator
+    # ./up.sh
+
+The demonstrator will create the required Ethernet bridges, instantiate VMs, boot them, instantiate IRATI, configure DIFs, trigger enrollments and instantiate _rina-echo-time_ application processes at each one of the "Server" VMs (Figure 1).
 
 ## 4. Configuration of the UE machine (Mobile Host)
 TODO
