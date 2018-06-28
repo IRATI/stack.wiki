@@ -1,0 +1,6 @@
+{
+    "configParameters": {
+        "interface-name": "wlan0"
+    },
+    "difType": "shim-wifi-ap"
+}
