@@ -230,4 +230,15 @@ After 20 seconds the IPCM will instruct the wlan2 shim IPC Process to enroll to 
         4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
         5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | -
 
-After 20 seconds more the IPCM will handover from the access point AR1 to access po
+After 20 seconds more the IPCM will handover from the access router AP1 to access router AP2. To do so first the _wlan0_ IPCP will attach to the _arcfire_ SSID. Next the _ue.mobile_ IPCP will connect to the IPCP in AP2 belonging to the _mobile DIF_, becoming multi-homed. After that the _ue.mobile_ IPCP will disconnect from the IPCP in AP1 belonging to the _mobile DIF_ and the _wlan2_ IPCP will detach from the _pristine_ SSID.
+
+    IPCM >>> list-ipcps
+    Management Agent not started
+
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF pristine | ue.mobile-1-- | -
+        2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue.mobile-1-- | 3
+        3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | 2
+        4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
+        5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | -
+
