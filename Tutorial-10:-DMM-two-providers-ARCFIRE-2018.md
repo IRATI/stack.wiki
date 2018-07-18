@@ -190,6 +190,8 @@ First thing is to install IRATI according to the [instructions here] (https://gi
    * [Shim DIF over WiFi 2 DIF template: shim-wifi2.dif](https://github.com/IRATI/stack/wiki/tutorial10/ue/shim-wifi2.dif). NOTE: Edit it to make sure you use the proper interface name.   
    * [First instance of WPA Supplicant configuration file: wlan0.conf](https://github.com/IRATI/stack/wiki/tutorial10/ue/wlan0.conf) 
    * [Second instance of WPA Supplicant configuration file: wlan2.conf](https://github.com/IRATI/stack/wiki/tutorial10/ue/wlan2.conf)     
+   * [Application to DIF mappings: da.map]
+(https://github.com/IRATI/stack/wiki/tutorial10/ue/da.map)  
 
 Copy the IRATI initialization script to the home folder (e.g. _/home/i2cat_):      
 
@@ -242,3 +244,52 @@ After 20 seconds more the IPCM will handover from the access router AP1 to acces
         4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
         5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | -
 
+In another terminal we start a _rina-echo-time_ client and allocate a flow to the echo time server named _server1_ (instantiated at the Server1 VM).
+
+    root@debian:/usr/local/irati/bin# ./rina-echo-time --server-api server1 -c 10000 -s 200 -w 50
+    13663(1531914650)#librina.logs (DBG): New log level: INFO
+    Flow allocation time = 19.115 ms
+    SDU size = 200, seq = 0, RTT = 3.6983 ms
+    SDU size = 200, seq = 1, RTT = 2.8362 ms
+    SDU size = 200, seq = 2, RTT = 10.104 ms
+    SDU size = 200, seq = 3, RTT = 6.7816 ms
+    SDU size = 200, seq = 4, RTT = 7.0986 ms
+    SDU size = 200, seq = 5, RTT = 5.7187 ms
+
+And yet in another terminal we start another _rina-echo-time_ client and allocate a flow to the echo time server named _server2_ (instantiated at the Server2 VM).
+
+    root@debian:/usr/local/irati/bin# ./rina-echo-time --server-api server2 -c 10000 -s 200 -w 50
+    11384(1531914609)#librina.logs (DBG): New log level: INFO
+    Flow allocation time = 20.743 ms
+    SDU size = 200, seq = 0, RTT = 5.8698 ms
+    SDU size = 200, seq = 1, RTT = 14.662 ms
+    SDU size = 200, seq = 2, RTT = 18.398 ms
+    SDU size = 200, seq = 3, RTT = 14.772 ms
+    SDU size = 200, seq = 4, RTT = 15.627 ms
+    SDU size = 200, seq = 5, RTT = 38.988 ms
+    SDU size = 200, seq = 6, RTT = 7.4919 ms
+    SDU size = 200, seq = 7, RTT = 19.446 ms
+
+If we look at the IPCM console, we should see that the _internet DIF_ is supporting two flows. In this screenshot the UE is now attached to the _ocarina_ SSID and _mobile2.DIF_.
+
+IPCM >>> list-ipcps
+Management Agent not started
+
+Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+    1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF rinaisense | ue.mobile-1-- | -
+    2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF ocarina | ue.mobile-1-- | 18
+    3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | -
+    4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | 16
+    5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | 17, 20
+
+After a while, the UE will handover from AP6 to AP1, executing a handover between different providers and preserving both flows (flows are not destroyed, impact on packet loss and delay is minimal).
+
+IPCM >>> list-ipcps
+Management Agent not started
+
+Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+    1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF pristine | ue.mobile-1-- | 21
+    2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF ocarina | ue.mobile-1-- | -
+    3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | 22
+    4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
+    5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | 17, 20
