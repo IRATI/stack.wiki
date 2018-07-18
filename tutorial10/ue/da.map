@@ -1,0 +1,21 @@
+{
+  "applicationToDIFMappings" : [ {
+    "encodedAppName" : "perf.aneto---",
+    "difName" : "slice2.DIF"
+  }, {
+    "encodedAppName" : "perf.montblanc---",
+    "difName" : "slice1.DIF"
+  }, {
+    "encodedAppName" : "rina.apps.echotime.server-aneto--",
+    "difName" : "slice2.DIF"
+  }, {
+    "encodedAppName" : "rina.apps.echotime.server-montblanc--",
+    "difName" : "slice1.DIF"
+  }, {
+    "encodedAppName" : "rina.apps.echotime.server-server1--",
+    "difName" : "internet.DIF"
+   }, {
+    "encodedAppName" : "rina.apps.echotime.server-server2--",
+    "difName" : "internet.DIF"
+  }]
+}
