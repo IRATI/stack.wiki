@@ -190,8 +190,7 @@ First thing is to install IRATI according to the [instructions here] (https://gi
    * [Shim DIF over WiFi 2 DIF template: shim-wifi2.dif](https://github.com/IRATI/stack/wiki/tutorial10/ue/shim-wifi2.dif). NOTE: Edit it to make sure you use the proper interface name.   
    * [First instance of WPA Supplicant configuration file: wlan0.conf](https://github.com/IRATI/stack/wiki/tutorial10/ue/wlan0.conf) 
    * [Second instance of WPA Supplicant configuration file: wlan2.conf](https://github.com/IRATI/stack/wiki/tutorial10/ue/wlan2.conf)     
-   * [Application to DIF mappings: da.map]
-(https://github.com/IRATI/stack/wiki/tutorial10/ue/da.map)  
+   * [Application to DIF mappings: da.map](https://github.com/IRATI/stack/wiki/tutorial10/ue/da.map)  
 
 Copy the IRATI initialization script to the home folder (e.g. _/home/i2cat_):      
 
