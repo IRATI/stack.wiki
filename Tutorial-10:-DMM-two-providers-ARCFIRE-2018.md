@@ -178,4 +178,33 @@ Enter the _demonstrator/demonstrator-dmm_ folder and execute the _up.sh_ script:
 The demonstrator will create the required Ethernet bridges, instantiate VMs, boot them, instantiate IRATI, configure DIFs, trigger enrollments and instantiate _rina-echo-time_ application processes at each one of the "Server" VMs (Figure 1).
 
 ## 4. Configuration of the UE machine (Mobile Host)
-TODO
+In our setup we have used a Debian 9 Laptop to act as the UE, but it can be any type of Linux machine (as long as [its OS is supported by IRATI](https://github.com/IRATI/stack#2-build-instructions)). The important requirement is that the machine has two WiFi interfaces. Since most laptops come with a single built-in WiFi interface, the easiest way to get another one is to use a USB WiFi dongle, but please make sure its drivers are compatible with the Linux distribution of choice (we have used [this one](https://www.thinkpenguin.com/gnu-linux/penguin-wireless-n-usb-adapter-gnu-linux-tpe-n150usb)).
+
+First thing is to install IRATI according to the [instructions here] (https://github.com/IRATI/stack#2-build-instructions). We assume IRATI has been installed in the _/usr/local/irati_ folder. Copy the following files to the _/usr/local/irati/etc_ folder:
+
+   * [Main IRATI configuration file: ipcm.conf](https://github.com/IRATI/stack/wiki/tutorial10/ue/ipcm.conf) 
+   * [Internet DIF template: internet.dif](https://github.com/IRATI/stack/wiki/tutorial10/ue/internet.dif) 
+   * [Mobile DIF template: mobile.dif](https://github.com/IRATI/stack/wiki/tutorial10/ue/mobile.dif)
+   * [Mobile 2 DIF template: mobile2.dif](https://github.com/IRATI/stack/wiki/tutorial10/ue/mobile2.dif) 
+   * [Shim DIF over WiFi 1 DIF template: shim-wifi.dif](https://github.com/IRATI/stack/wiki/tutorial10/ue/shim-wifi.dif). NOTE: Edit it to make sure you use the proper interface name. 
+   * [Shim DIF over WiFi 2 DIF template: shim-wifi2.dif](https://github.com/IRATI/stack/wiki/tutorial10/ue/shim-wifi2.dif). NOTE: Edit it to make sure you use the proper interface name.   
+   * [First instance of WPA Supplicant configuration file: wlan0.conf](https://github.com/IRATI/stack/wiki/tutorial10/ue/wlan0.conf) 
+   * [Second instance of WPA Supplicant configuration file: wlan2.conf](https://github.com/IRATI/stack/wiki/tutorial10/ue/wlan2.conf)     
+
+Copy the IRATI initialization script to the home folder (e.g. _/home/i2cat_):      
+
+   * [IRATI init script: init-rina.sh](https://github.com/IRATI/stack/wiki/tutorial10/ue/init-rina.sh)     
+
+Run the init script
+
+    # cd /home/i2cat
+    # ./init-rina.sh
+
+Start the IPC Manager Daemon with the proper configuration
+
+    # cd /usr/local/irati/bin
+    # ./ipcm -c ../etc/ipcm.conf -l DEBUG -a "console, scripting, mobman"
+
+Open another terminal and login to the management console, you should see the 2 shim WiFi IPCPs and one normal IPCP created.
+
+    # socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
