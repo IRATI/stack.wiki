@@ -229,3 +229,5 @@ After 20 seconds the IPCM will instruct the wlan2 shim IPC Process to enroll to 
         3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | 2
         4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
         5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | -
+
+After 20 seconds more the IPCM will handover from the access point AR1 to access po
