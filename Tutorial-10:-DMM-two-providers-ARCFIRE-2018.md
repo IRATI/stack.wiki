@@ -272,24 +272,25 @@ And yet in another terminal we start another _rina-echo-time_ client and allocat
 
 If we look at the IPCM console, we should see that the _internet DIF_ is supporting two flows. In this screenshot the UE is now attached to the _ocarina_ SSID and _mobile2.DIF_.
 
-IPCM >>> list-ipcps
-Management Agent not started
+    IPCM >>> list-ipcps
+    Management Agent not started
 
-Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
-    1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF rinaisense | ue.mobile-1-- | -
-    2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF ocarina | ue.mobile-1-- | 18
-    3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | -
-    4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | 16
-    5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | 17, 20
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF rinaisense | ue.mobile-1-- | -
+        2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF ocarina | ue.mobile-1-- | 18
+        3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | -
+        4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | 16
+        5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | 17, 20
 
 After a while, the UE will handover from AP6 to AP1, executing a handover between different providers and preserving both flows (flows are not destroyed, impact on packet loss and delay is minimal).
 
-IPCM >>> list-ipcps
-Management Agent not started
+    IPCM >>> list-ipcps
+    Management Agent not started
 
-Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
-    1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF pristine | ue.mobile-1-- | 21
-    2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF ocarina | ue.mobile-1-- | -
-    3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | 22
-    4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
-    5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | 17, 20
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF pristine | ue.mobile-1-- | 21
+        2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF ocarina | ue.mobile-1-- | -
+        3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | 22
+        4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
+        5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | 17, 20
+ 
