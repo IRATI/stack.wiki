@@ -205,6 +205,15 @@ Start the IPC Manager Daemon with the proper configuration
     # cd /usr/local/irati/bin
     # ./ipcm -c ../etc/ipcm.conf -l DEBUG -a "console, scripting, mobman"
 
-Open another terminal and login to the management console, you should see the 2 shim WiFi IPCPs and one normal IPCP created.
+Open another terminal and login to the management console, you should see the 2 shim WiFi IPCPs and three normal IPCPs created (one for each DIF: mobile.DIF, mobile2.DIF and internet.DIF). But no flows have been created yet.
 
     # socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
+    # IPCM >>> list-ipcps 
+      Management Agent not started
+
+      Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+          1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue.mobile-1-- | -
+          2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF pristine | ue.mobile-1-- | -
+          3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | -
+          4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
+          5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | -
