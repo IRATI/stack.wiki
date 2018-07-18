@@ -217,3 +217,15 @@ Open another terminal and login to the management console, you should see the 2 
           3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | -
           4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
           5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | -
+
+After 20 seconds the IPCM will instruct the wlan2 shim IPC Process to enroll to the _pristine DIF_. Once it is done the IPCP _ue.mobile_ will also join the _mobile DIF_ and after that the IPCP _ue.internet_ will join the _internet DIF_.
+
+    IPCM >>> list-ipcps
+    Management Agent not started
+
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF pristine | ue.mobile-1-- | 1
+        2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF pristine | ue.mobile-1-- | -
+        3 | ue.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | ue.internet-1-- | 2
+        4 | ue.mobile2:1:: | normal-ipc | ASSIGNED TO DIF mobile2.DIF | ue.internet-1-- | -
+        5 | ue.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | - | -
