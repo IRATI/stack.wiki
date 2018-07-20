@@ -284,7 +284,3 @@ Flow continuity is preserved after a handover, and impact to packet loss and del
         3 | ue1.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | da-ue1.arcfire-1--, ue1.slice1-1--, ue1.internet-1-- | 116, 117, 119
         4 | ue1.slice1:1:: | normal-ipc | ASSIGNED TO DIF slice1.DIF | da-ue1.arcfire-1-- | 118
         5 | ue1.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | da-ue1.arcfire-1-- | 120
-c | ASSIGNED TO DIF internet.DIF | da-ue1.arcfire-1-- | 120
-
-
-
