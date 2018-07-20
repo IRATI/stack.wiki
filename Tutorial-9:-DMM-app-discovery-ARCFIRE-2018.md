@@ -208,6 +208,35 @@ Start the IPC Manager Daemon with the proper configuration
     # cd /usr/local/irati/bin
     # ./ipcm -c ../etc/ipcm-berlin.conf -l DEBUG -a "console, scripting, mobman"
 
-Open another terminal and login to the management console, you should see the 2 shim WiFi IPCPs and one normal IPCP created.
+Open another terminal and login to the management console, you should see the 2 shim WiFi IPCPs and one normal IPCP created (belonging to the _mobile.DIF_ dif).
 
     # socat - UNIX:/usr/local/irati/var/run/ipcm-console.sock
+    # IPCM >>> list-ipcps
+     Management Agent not started
+     Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF pristine | ue1.mobile-1-- | -
+        2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue1.mobile-1-- | -
+        3 | ue1.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | da-ue1.arcfire-1-- | -
+
+After 20 seconds the UE will join the _mobile DIF_ by attaching to the _pristine_ SSID and making the IPCP _ue1.mobile_ enroll to the _mobile DIF_.
+
+    IPCM >>> list-ipcps
+    Management Agent not started
+
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue1.mobile-1-- | 115
+        2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue1.mobile-1-- | -
+        3 | ue1.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | da-ue1.arcfire-1-- | -
+
+When the IPCM detects this event, it instructs the DIF Allocator instance to allocate a flow to join the DIF Allocator DAF and get access to the application to DIF mappings known by the operator (only those that can be disclosed to the UE).
+
+    IPCM >>> list-ipcps
+    Management Agent not started
+
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue1.mobile-1-- | 115
+        2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue1.mobile-1-- | -
+        3 | ue1.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | da-ue1.arcfire-1-- | 116
+
+
+
