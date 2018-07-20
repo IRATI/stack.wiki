@@ -238,5 +238,53 @@ When the IPCM detects this event, it instructs the DIF Allocator instance to all
         2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue1.mobile-1-- | -
         3 | ue1.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | da-ue1.arcfire-1-- | 116
 
+We open another terminal and instantiate a _rina-echo-time_ client that will connect to the _aneto_ _rina-echo-time_ server. To do so, _UE1_ will need to find out that this application is reachable via the _slice 1 DIF_, create an IPCP, join this DIF and ask it to allocate a flow. These operations impact the flow allocation time (which takes into account all of them), as it can be seen in the screen capture below.
+
+    root@debian:/usr/local/irati/bin# ./rina-echo-time --server-api aneto -c 10000 -s 200 -w 50
+    4470(1531998761)#librina.logs (DBG): New log level: INFO
+    Flow allocation time = 1075.9 ms
+    SDU size = 200, seq = 0, RTT = 7.9345 ms
+    SDU size = 200, seq = 1, RTT = 5.9728 ms
+    SDU size = 200, seq = 2, RTT = 5.9617 ms
+    SDU size = 200, seq = 3, RTT = 7.0413 ms
+    SDU size = 200, seq = 4, RTT = 9.2504 ms
+
+We open yet another terminal and instantiate a _rina-echo-time_ client that will connect to the _montblanc_ _rina-echo-time_ server. This time _UE1_ will need to join the _Internet DIF_, carrying out the actions explained in the last paragraph.
+
+    root@debian:/usr/local/irati/bin# ./rina-echo-time --server-api montblanc -c 10000 -s 200 -w 50
+    12278(1532000341)#librina.logs (DBG): New log level: INFO
+    Flow allocation time = 1142 ms
+    SDU size = 200, seq = 0, RTT = 52.459 ms
+    SDU size = 200, seq = 1, RTT = 52.882 ms
+    SDU size = 200, seq = 2, RTT = 53.038 ms
+    SDU size = 200, seq = 3, RTT = 52.837 ms
+    SDU size = 200, seq = 4, RTT = 60.684 ms
+    SDU size = 200, seq = 5, RTT = 58.707 ms
+
+If we list the IPCPs in the _UE1_ system via the IPC Manager Console, we'll see that there are two new IPCPs (one for the _slice1 DIF_ and another for the _Internet DIF_), and a number of flows that have been created as a consequence of the _rina-echo-time_ clients flow allocation requests.
+
+    IPCM >>> list-ipcps
+    Management Agent not started
+
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue1.mobile-1-- | 115
+        2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue1.mobile-1-- | -
+        3 | ue1.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | da-ue1.arcfire-1--, ue1.slice1-1--, ue1.internet-1-- | 116, 117, 119
+        4 | ue1.slice1:1:: | normal-ipc | ASSIGNED TO DIF slice1.DIF | da-ue1.arcfire-1-- | 118
+        5 | ue1.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | da-ue1.arcfire-1-- | 120
+
+Flow continuity is preserved after a handover, and impact to packet loss and delay is minimal.
+
+    IPCM >>> list-ipcps
+    Management Agent not started
+
+    Current IPC processes (id | name | type | state | Registered applications | Port-ids of flows provided)
+        1 | wlan2.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF arcfire | ue1.mobile-1-- | -
+        2 | wlan0.ue:1:: | shim-wifi-sta | ASSIGNED TO DIF rinaisense | ue1.mobile-1-- | 121
+        3 | ue1.mobile:1:: | normal-ipc | ASSIGNED TO DIF mobile.DIF | da-ue1.arcfire-1--, ue1.slice1-1--, ue1.internet-1-- | 116, 117, 119
+        4 | ue1.slice1:1:: | normal-ipc | ASSIGNED TO DIF slice1.DIF | da-ue1.arcfire-1-- | 118
+        5 | ue1.internet:1:: | normal-ipc | ASSIGNED TO DIF internet.DIF | da-ue1.arcfire-1-- | 120
+c | ASSIGNED TO DIF internet.DIF | da-ue1.arcfire-1-- | 120
+
 
 
