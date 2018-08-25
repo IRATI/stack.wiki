@@ -1,6 +1,5 @@
 * [Home](https://github.com/IRATI/stack/wiki)
 * [Software Architecture Overview](https://github.com/IRATI/stack/wiki/Software-architecture-overview)
-* [Getting started](https://github.com/IRATI/stack/wiki/Getting-Started)
 * [IRATI in depth](https://github.com/IRATI/stack/wiki/IRATI-in-depth)
    * [Application API](https://github.com/IRATI/stack/wiki/Application-API)
    * [Flow allocation](https://github.com/IRATI/stack/wiki/Flow-Allocation)
