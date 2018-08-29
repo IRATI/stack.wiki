@@ -3,7 +3,7 @@
  1. Introduction
  2. User-space plugins tutorial
     * 2.1 Plugin.cc
-    * 2.2 Client-side operations
+    * 2.2 sm-example.cc
 
 ## 1. Introduction
 The purpose of this section is to present some simple but complete examples that illustrate how
@@ -64,9 +64,54 @@ directory of the IRATI repository, is made of the following files:
 
     } // namespace rinad
 
-This class carries out the following important tasks:
+This file carries out the following important tasks:
 
 * Inclusion of _components.h_, which contains the definitions of several IPC Process Daemon base classes and data structures. Among the others, there are the definitions of the base class for the Security Manager policy-sets, and the base class for all IPCP components.
 * For each policy-set that the plugin contributes (one in this example), plugin.cc declares one function to create an instance of the policy-set.
 * For each policy-set that the plugin contributes (one in this example), plugin.cc declares one function to destroy an instance of the policy-set.
 * The definition of a get_factories function to export the policy-set factories. For each factory to be exported (in this case only one), a _rina::PsFactory_ object instance is added to the output array passed as argument. Each entry in the array is built with the policy-set name, the IPC Process component (Application Entity) the policy set is part of (Security Manager in this case), and the references to the factory’s create and destroy functions.
+
+### 2.2 sm-example.cc
+    #include <string>
+    #include <sstream>
+
+    #define IPCP_MODULE "security-manager-example-ps"
+    #include "ipcp-logging.h"
+    #include "components.h"
+
+    namespace rinad {
+
+    class SecurityManagerExamplePs: public ISecurityManagerPs {
+    public:
+        SecurityManagerExamplePs(IPCPSecurityManager * dm);
+        bool isAllowedToJoinDIF(const rina::Neighbor& newMember);
+        bool acceptFlow(const Flow& newFlow);
+        int set_policy_set_param(const std::string& name, const std::string& value);
+        virtual ~SecurityManagerExamplePs() {}
+    private:
+        // Data model of the security manager component.
+        IPCPSecurityManager * dm;
+        int max_retries;
+    };
+
+    // [...]
+
+    extern "C" rina::IPolicySet * createSecurityManagerExamplePs(rina::ApplicationEntity * ctx)
+    {
+        IPCPSecurityManager * sm = dynamic_cast<IPCPSecurityManager *>(ctx);
+
+        if (!sm) {
+            return NULL;
+        }
+
+        return new SecurityManagerExamplePs(sm);
+    }
+
+    extern "C" void destroySecurityManagerExamplePs(rina::IPolicySet * ps)
+    {
+        if (ps) {
+            delete ps;
+        }
+    }
+
+    } // namespace rinad
