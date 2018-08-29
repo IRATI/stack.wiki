@@ -9,6 +9,8 @@
  3. Kernel-space plugins tutorial
     * 3.1 plugin.c
     * 3.2 lfa-ps.c
+    * 3.3 pff-lfa.manifest
+    * 3.4 Makefile
 
 ## 1. Introduction
 The purpose of this section is to present some simple but complete examples that illustrate how
@@ -441,3 +443,50 @@ This file carries out the following tasks:
 * The definition of the factory’s destroy function, to be exported to the SDK. This function flushes (deallocates) the entries in the forwarding table, deallocates the memory of the policy-set instance and of the private data structure.
 * The definition of the LFA factory, as a global variable in the kernel module. The owner field must be set to THIS_MODULE to correctly support reference counting, so that the module cannot be unloaded while LFA policy-set instances are being used.  The create and destroy factory callbacks are initialised with the locally defined functions described above.
 
+### 3.3 pff-lfa.manifest
+    {
+        "PluginName": "pff-lfa",
+        "PluginVersion": "1",
+        "PolicySets" : [ {
+            "Name": "lfa",
+            "Component": "pff",
+            "Version" : "1"
+        } ]
+    }
+
+The plugin manifest contains the name and version of the plugin as well as the name, component and version of the LFA PFF policy-set.
+
+### 3.4 Makefile
+    KDIR=../../linux
+    KREL=`uname -r`
+
+    ifneq ($(KERNELRELEASE),)
+
+    ccflags-y = -Wtype-limits -Inet/rina
+
+    obj-m := pff-lfa.o
+
+    pff-lfa-y := lfa-ps.o plugin.o
+
+    else
+
+    all:
+     $(MAKE) -C $(KDIR) M=$$PWD
+
+    clean:
+     rm -rf *.o *.ko *.mod.c *.mod.o
+
+    install:
+     $(MAKE) -C $(KDIR) M=$$PWD modules_install
+     cp pff-lfa.manifest /lib/modules/$(KREL)/extra/
+
+    endif
+
+This file carries out the following tasks:
+
+* Defines a new module called pff-lfa ,
+* Specifies what compilation units the pff-lfa module is made of.
+* Invokes the Linux build system to compile and link the module, while
+* Installs the built module, together with the manifest file, in a system directory dedicated to out-of-tree modules.
+
+The Makefile is written to be integrated into the Linux build system.
