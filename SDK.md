@@ -23,9 +23,19 @@ that are usually contained in a directory dedicated to the plugin:
 
 * _plugin.cc_. The source file containing code that exports the policy-set factories for all the
 policy-sets contributed by the plugin.
-* _<implementation>.cc_. A number of .cc and .h files containing the implementation of the
+* _implementation.cc_. A number of .cc and .h files containing the implementation of the
 policy-sets contributed by the plugin.
-* _<plugin-name>.manifest_. A text file in JSON format that provides information on the
+* _plugin-name.manifest_. A text file in JSON format that provides information on the
 policy-sets contributed by the plugin (see Section 4.3).
-* _<makefiles>_. A build system to compile, link and install the plugin. For example, it may be
+* _makefiles_. A build system to compile, link and install the plugin. For example, it may be
 a single Makefile, or more files for autoconf/automake ([autoconf],[autoconf]) or CMake.
+
+In order to understand better how all pieces works together, this section will walk through
+an example of a simple plugin that contributes a single policy-set to the Security-Manager
+component of the IPCP Daemon. The plugin, which can be found in the _plugins/example-smplugin_
+directory of the IRATI repository, is made of the following files:
+
+* _plugin.cc_
+* _sm-example.cc_
+* _sm-example.manifest_
+* _Makefile_
