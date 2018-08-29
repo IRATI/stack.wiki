@@ -4,6 +4,7 @@
  2. User-space plugins tutorial
     * 2.1 Plugin.cc
     * 2.2 sm-example.cc
+    * 2.3 sm-example.manifest
 
 ## 1. Introduction
 The purpose of this section is to present some simple but complete examples that illustrate how
@@ -115,3 +116,25 @@ This file carries out the following important tasks:
     }
 
     } // namespace rinad
+
+This file carries out the following tasks:
+
+* Definition of a class that inherits from the abstract class _ISecurityManagerPS_, which is the base class for all the Security Manager policy-sets. Such a class needs to provide an implementation for the _isAllowedToJoinDIF_ and _acceptFlow_ operations. We have omitted those dummy implementations from the listing since it is not important for the purpose of illustrating the SDK usage.
+* Definition of the policy factory’s create function, declared in _plugin.cc_. An IPCP component (or application entity) is passed as a parameter, and is downcasted to the object of type _IPCPSecurityManager_. Then a new instance of the _SecurityManagerExamplePs_ class is created and returned to the caller.
+* Definition of the destroy operation that deletes the instance of the policy set.
+
+### 2.3 sm-example.manifest
+    {
+        "PluginName": "sm-example",
+        "PluginVersion": "1",
+        "PolicySets" : [
+        {
+            "Name": "example",
+            "Component": "security-manager",
+            "Version" : "1"
+        }
+        ]
+    }
+
+The plugin manifest contains the name and version of the plugin as well as the name, component
+and version of all the policy-sets contributed by the plugin (just one in this case).
