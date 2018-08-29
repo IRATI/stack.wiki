@@ -7,6 +7,7 @@
     * 2.3 sm-example.manifest
     * 2.4 Makefile
  3. Kernel-space plugins tutorial
+    * 3.1 plugin.c
 
 ## 1. Introduction
 The purpose of this section is to present some simple but complete examples that illustrate how
@@ -199,3 +200,61 @@ Similarly to what presented in Section 2, this section will walk through a concr
 * _lfa-ps.c_
 * _pff-lfa.manifest_
 * _Makefile_
+
+### 3.1 plugin.c
+    #include <linux/export.h>
+    #include <linux/module.h>
+    #include <linux/string.h>
+
+    #define RINA_PREFIX "pff-lfa"
+
+    #include "logs.h"
+    #include "rds/rmem.h"
+    #include "rds/rtimer.h"
+    #include "pff-ps.h"
+    #include "debug.h"
+
+    #define RINA_PFF_LFA_NAME "lfa"
+
+    extern struct ps_factory pff_factory;
+
+    static int __init mod_init(void)
+    {
+        int ret;
+
+        strcpy(pff_factory.name, RINA_PFF_LFA_NAME);
+
+        ret = pff_ps_publish(&pff_factory);
+        if (ret) {
+            LOG_ERR("Failed to publish policy set factory");
+            return -1;
+        }
+        LOG_INFO("PFF LFA policy set loaded successfully");
+
+        return 0;
+    }
+
+    static void __exit mod_exit(void)
+    {
+        int ret;
+
+        ret = pff_ps_unpublish(RINA_PFF_LFA_NAME); 
+        if (ret) {
+            LOG_ERR("Failed to unpublish policy set factory");
+            return;
+        }
+
+        LOG_INFO("PFF LFA policy set unloaded successfully");
+    }
+
+    module_init(mod_init);
+    module_exit(mod_exit);
+    MODULE_DESCRIPTION("PFF LFA policy set");
+    MODULE_LICENSE("GPL");
+
+This file carries out the following tasks:
+
+* Inclusion of _pff-ps.h_, which contains the declaration of struct pff_ps , that is the base class for all PFF policy-sets.
+* For each policy-set that the plugin contributes (one in this example), plugin.c declares the corresponding policy-set factory, which is defined in one of the implementation files, in this case _lfa-ps.c_.
+* In the module loading function, the plugin publishes all the factories to the kernel-space SDK. In this case, there is only one policy-set, for the PFF component, and so the PFFspecific publishing routine is used.
+* In the module unloading function, the plugin un-publishes all the factories published to the kernel-space SDK (only one in this case).
