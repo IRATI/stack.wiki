@@ -1,6 +1,4 @@
-#############################################################################
-## Table of contents                                                        #
-#############################################################################
+## Table of contents                                                        
 
 * 1. Introduction
 * 2. API Walkthrough
@@ -18,9 +16,8 @@
     * 3.9 rina_flow_spec_default
 * 4. Example applications
 
-#############################################################################
-## 1. Introduction                                                          #
-#############################################################################
+
+## 1. Introduction                                                          
 Since existing network applications are written using the socket API, it comes natural to design
 a C RINA API which closely resembles the socket API, provided that the differences in the naming
 and addressing scheme and the QoS support are taken into account. The socket API is currently
@@ -39,9 +36,7 @@ also be used directly by C++ programs.
 
 This C POSIX-like API was originally designed for the [rlite RINA implementation](https://github.com/vmaffione/rlite). 
 
-#############################################################################
-## 2. API Walkthrough                                                       #
-#############################################################################
+## 2. API Walkthrough                                                       
 A convenient way to introduce the API is to show how a simple application would use the client-side
 and server-side API calls. This also eases the comparison with sockets, where a similar walkthrough
 is often presented. Note that in this context the term client simply refers to the initiator of the
@@ -57,7 +52,6 @@ of exposition, we assume that the operations do not fail. Non-blocking operation
 however covered by the API specification (section 2.2) and the examples (section 2.4).
 
 ### 2.1 Server-side operations
-#############################################################################
 The first operation needed by the server, **(1)** in figure 1, is **rina_open**, which takes no arguments 
 and returns a listening file descriptor (an integer, as usual) to be used for subsequent server-side 
 calls. This file descriptor is the handler for an instance of a RINA control device which acts as a
@@ -87,7 +81,6 @@ Once the I/O session ends, the server can close the flow, triggering flow deallo
 allocation request **(3)**.
 
 ### 2.2 Client-side operations
-#############################################################################
 Client operation is straightforward; the client calls **rina_flow_alloc** **(1)** to issue a flow allocation
 request, passing as arguments the name of the DIF that is asked to support the flow (dif), the
 name of the client (src, i.e. the source application name), the name of the destination application
@@ -98,9 +91,7 @@ At this point the client can exchange SDUs with the server **(2)**, using the I/
 either in blocking or not blocking mode, similarly to what is possible to do with sockets. When the
 I/O session terminates, the client can deallocate the flow with the **close** system call.
 
-#############################################################################
-## 3. API Specification                                                     #
-#############################################################################
+## 3. API Specification                                                     
 The API is defined at the following file: https://github.com/IRATI/stack/blob/master/librina/wrap/rina-api/include/rina/api.h
 
 Some general considerations:
@@ -121,7 +112,6 @@ examples of valid app names:
 with the errno variable set accordingly to the specific error.
 
 ### 3.1 rina_open
-#############################################################################
      int rina_open(void)
     
 This function opens a RINA control device that can be used to register/unregister names,
@@ -133,7 +123,6 @@ On error -1 is returned with errno set properly. Applications typically
 call this function as a first step to implement server-side functionalities.
 
 ### 3.2 rina_register
-#############################################################################
     int rina_register(int fd,
                       const char *dif,
                       const char *appl,
@@ -156,7 +145,6 @@ from _fd_) which can be used to wait for the operation to complete (e.g. using P
 On error -1 is returned, with the errno code properly set.
 
 ### 3.3 rina_unregister
-#############################################################################
     int rina_unregister(int fd,
                         const char *dif,
                         const char *appl,
@@ -171,7 +159,6 @@ to be later completed by calling **rina_register_wait()**.
 Returns 0 on success, -1 on error, with the errno code properly set.
 
 ### 3.4 rina_register_wait
-#############################################################################
     int rina_register_wait(int fd,
                            int wfd)
 
@@ -183,7 +170,6 @@ the **RINA_F_NOWAIT** flag set. The _wfd_ file descriptor must match the one tha
 It returns 0 on success, -1 error, with the errno code properly set.
 
 ### 3.5 rina_flow_accept
-#############################################################################
     int rina_flow_accept(int fd,
                          char **remote_appl,
                          struct rina_flow_spec *spec,
@@ -215,7 +201,6 @@ is functionally equivalent to this code:
 On error -1 is returned, with the errno code properly set.
 
 ### 3.6 rina_flow_accept
-#############################################################################
     int rina_flow_respond(int fd, int handle, int response)
 
 This function is called to emit a verdict on the flow allocation request identified by handle,
@@ -231,7 +216,6 @@ When the response is negative, 0 is returned on success. In any case, -1 is retu
 the errno code properly set.
 
 ### 3.7 rina_flow_alloc
-#############################################################################
     int rina_flow_alloc(const char *dif,
                         const char *local_appl,
                         const char *remote_appl,
@@ -260,7 +244,6 @@ the flow and synchronize.
 In any case, -1 is returned on error, with the errno code properly set.
 
 ### 3.8 rina_flow_alloc_wait
-#############################################################################
     int rina_flow_alloc_wait(int wfd)
 
 This function waits for the completion of a flow allocation procedure previosuly initiated with a
@@ -272,7 +255,6 @@ exchange SDUs on the flow and synchronize.
 On error -1 is returned, with the errno code properly set.
 
 ### 3.9 rina_flow_spec_default
-#############################################################################
     struct rina_flow_spec {
         uint64_t max_sdu\_gap; /* in SDUs */
         uint64_t avg_bandwidth; /* in bits per second */
@@ -308,8 +290,6 @@ false, the flow is message-oriented, like UDP, and does preserve message boundar
 I/O system calls are used to exchanges messages (SDUs), and the granularity of the exchange
 is the message.
 
-#############################################################################
-## 4. Example applications                                                  #
-#############################################################################
+## 4. Example applications                                                  
 Two example applications written to this API are available at the **rina-tools** folder:
 https://github.com/IRATI/stack/tree/master/rina-tools/src/rlite
