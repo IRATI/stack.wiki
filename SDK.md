@@ -2,7 +2,7 @@
 
  1. Introduction
  2. User-space plugins tutorial
-    * 2.1 Server-side operations
+    * 2.1 Plugin.cc
     * 2.2 Client-side operations
 
 ## 1. Introduction
@@ -39,3 +39,27 @@ directory of the IRATI repository, is made of the following files:
 * _sm-example.cc_
 * _sm-example.manifest_
 * _Makefile_
+
+### 2.1 Plugin.cc
+    #include <string>
+    #include <sstream>
+    #define IPCP_MODULE "security-manager-example-ps"
+    #include "ipcp-logging.h"
+    #include "components.h"
+
+    namespace rinad {
+
+    extern "C" rina::IPolicySet * createSecurityManagerExamplePs(rina::ApplicationEntity * ctx);
+    extern "C" void destroySecurityManagerExamplePs(rina::IPolicySet * ps);
+    extern "C" int get_factories(std::vector<struct rina::PsFactory>& factories)
+    {
+        struct rina::PsFactory factory;
+        factory.info.name = "example";
+        factory.info.app_entity = rina::ApplicationEntity::SECURITY_MANAGER_AE_NAME;
+        factory.create = createSecurityManagerExamplePs;
+        factory.destroy = destroySecurityManagerExamplePs;
+        factories.push_back(factory);
+        return 0;
+    }
+
+    } // namespace rinad
