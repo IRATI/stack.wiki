@@ -6,6 +6,7 @@
     * 2.2 sm-example.cc
     * 2.3 sm-example.manifest
     * 2.4 Makefile
+ 3. Kernel-space plugins tutorial
 
 ## 1. Introduction
 The purpose of this section is to present some simple but complete examples that illustrate how
@@ -181,3 +182,20 @@ and version of all the policy-sets contributed by the plugin (just one in this c
      -rm $(INSTALLDIR)/lib/rinad/ipcp/$(PLUGIN_NAME).so $(INSTALLDIR)/lib/rinad/ipcp/$(PLUGIN_NAME).manifest
 
 When invoking make in the plugin directory, the INSTALLDIR environment variable must be set to the absolute path of the IRATI installation (could be "/", if IRATI is installed systemwide). The PLUGIN_NAME variable contains the name of the plugin to be built, while the SOURCES variable contains the list of the C++ sources that are to be compiled and linked together in order to build the shared object.
+
+## 3. Kernel-space plugins tutorial
+Custom plugins for the kernel-space part of the IPC Process are developed as out-of-tree loadable Linux kernel modules. A kernel-space plugin contains the implementation of one or more policy-sets that can be published to the kernel-space SDK at runtime by dynamically loading the associated kernel module.
+
+The recommended structure of a kernel-space plugin contains the following files, that are usually put in a same directory dedicated to the plugin:
+
+* _plugin.c_. The source file that contains the module init() and exit() functions that are in charge of respectively publishing and un-publishing the policy-set factories for all the policy-sets contributed by the plugin.
+* _implementation.c_. A number of .c and .h files containing the implementation of the policy-sets hooks (methods), and the implementation of the constructor and destructor factory callbacks.
+* _plugin-name.manifest_. A text file in JSON format that provides information about the plugin itself and the list of the policy-sets contributed by the plugin.
+* _Makefile_. A makefile to build the plugin as an out-of-tree kernel module.
+
+Similarly to what presented in Section 2, this section will walk through a concrete example of a simple plugin that contributes a single policy-set to the PDU Forwarding Function (PFF) component of the IPCP Daemon. The plugin, which can be found in the plugins/lfa directory of IRATI repositoru, is made up of the following files:
+
+* _plugin.c_
+* _lfa-ps.c_
+* _pff-lfa.manifest_
+* _Makefile_
