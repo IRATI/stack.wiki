@@ -1,10 +1,10 @@
 ## Table of contents                                                        
 
-* 1. Introduction
-* 2. API Walkthrough
+ 1. Introduction
+ 2. API Walkthrough
     * 2.1 Server-side operations
     * 2.2 Client-side operations
-* 3. API Specification
+ 3. API Specification
     * 3.1 rina_open
     * 3.2 rina_register
     * 3.3 rina_unregister
@@ -14,7 +14,7 @@
     * 3.7 rina_flow_alloc
     * 3.8 rina_flow_alloc_wait
     * 3.9 rina_flow_spec_default
-* 4. Example applications
+ 4. Example applications
 
 
 ## 1. Introduction                                                          
