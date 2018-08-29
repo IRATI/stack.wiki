@@ -2,6 +2,7 @@
 * [Software Architecture Overview](https://github.com/IRATI/stack/wiki/Software-architecture-overview)
 * [IRATI in depth](https://github.com/IRATI/stack/wiki/IRATI-in-depth)
    * [Application API](https://github.com/IRATI/stack/wiki/Application-API)
+   * [Plugins Developer Guide](https://github.com/IRATI/stack/wiki/SDK)
    * [Flow allocation](https://github.com/IRATI/stack/wiki/Flow-Allocation)
 * [Tutorials](https://github.com/IRATI/stack/wiki/Tutorials)
    * [1. DIF-over-a-VLAN-(point-to-point-DIF)](https://github.com/IRATI/stack/wiki/Tutorial-1:-DIF-over-a-VLAN-(point-to-point-DIF))
