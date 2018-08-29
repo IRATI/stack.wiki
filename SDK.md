@@ -63,3 +63,10 @@ directory of the IRATI repository, is made of the following files:
     }
 
     } // namespace rinad
+
+This class carries out the following important tasks:
+
+* Inclusion of _components.h_, which contains the definitions of several IPC Process Daemon base classes and data structures. Among the others, there are the definitions of the base class for the Security Manager policy-sets, and the base class for all IPCP components.
+* For each policy-set that the plugin contributes (one in this example), plugin.cc declares one function to create an instance of the policy-set.
+* For each policy-set that the plugin contributes (one in this example), plugin.cc declares one function to destroy an instance of the policy-set.
+* The definition of a get_factories function to export the policy-set factories. For each factory to be exported (in this case only one), a _rina::PsFactory_ object instance is added to the output array passed as argument. Each entry in the array is built with the policy-set name, the IPC Process component (Application Entity) the policy set is part of (Security Manager in this case), and the references to the factory’s create and destroy functions.
