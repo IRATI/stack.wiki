@@ -5,6 +5,7 @@
     * 2.1 Plugin.cc
     * 2.2 sm-example.cc
     * 2.3 sm-example.manifest
+    * 2.4 Makefile
 
 ## 1. Introduction
 The purpose of this section is to present some simple but complete examples that illustrate how
@@ -127,14 +128,56 @@ This file carries out the following tasks:
     {
         "PluginName": "sm-example",
         "PluginVersion": "1",
-        "PolicySets" : [
-        {
+        "PolicySets" : [ {
             "Name": "example",
             "Component": "security-manager",
             "Version" : "1"
-        }
-        ]
+        } ]
     }
 
 The plugin manifest contains the name and version of the plugin as well as the name, component
 and version of all the policy-sets contributed by the plugin (just one in this case).
+
+### 2.4 Makefile
+    # Set INSTALLDIR environment variable to the directory containing
+    # the IRATI installation
+
+    ifndef INSTALLDIR
+    $(error The INSTALLDIR environment variable is not set)
+    endif
+
+    PLUGIN_NAME = sm-example
+    SOURCES = \
+     plugin.cc \
+     sm-example.cc
+
+    CXX = g++
+    CXXFLAGS = -Wall -Werror -fPIC
+    LDFLAGS = -shared -L $(INSTALLDIR)/lib
+    LIBS = -lrina
+
+    CXXFLAGS += -I $(INSTALLDIR)/include/rinad/ipcp
+    CXXFLAGS += -I $(INSTALLDIR)/include/rinad
+    CXXFLAGS += -I $(INSTALLDIR)/include
+
+    OBJECTS = $(SOURCES:.cc=.o)
+
+    all: $(PLUGIN_NAME).so
+
+    $(PLUGIN_NAME).so: $(OBJECTS)
+     $(CXX) $(LDFLAGS) $(OBJECTS) -o $@
+
+    .cc.o:
+     $(CXX) -c $(CXXFLAGS) $< -o $@
+
+    clean:
+     rm -f $(OBJECTS)
+
+    install:
+     install $(PLUGIN_NAME).so $(INSTALLDIR)/lib/rinad/ipcp
+     install -m 0644 $(PLUGIN_NAME).manifest $(INSTALLDIR)/lib/rinad/ipcp
+
+    uninstall:
+     -rm $(INSTALLDIR)/lib/rinad/ipcp/$(PLUGIN_NAME).so $(INSTALLDIR)/lib/rinad/ipcp/$(PLUGIN_NAME).manifest
+
+When invoking make in the plugin directory, the INSTALLDIR environment variable must be set to the absolute path of the IRATI installation (could be "/", if IRATI is installed systemwide). The PLUGIN_NAME variable contains the name of the plugin to be built, while the SOURCES variable contains the list of the C++ sources that are to be compiled and linked together in order to build the shared object.
