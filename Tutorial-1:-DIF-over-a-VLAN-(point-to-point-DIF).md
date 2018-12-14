@@ -19,9 +19,11 @@ _**NOTE**: If you are installing IRATI in a VirtualBox VM, please do not use the
 ### Loading the RINA kernel modules
 For this simple experiment we will use the _shim DIF over 802.1q_ and the _normal DIF_, therefore we need to load the modules that provide kernel support for these functionalities.
 
-    modprobe shim-eth-vlan
+    modprobe rina-irati-core irati_verbosity=7
     modprobe rina-default-plugin
     modprobe normal-ipcp
+    modprobe shim-eth-vlan
+    modprobe shim-tcp-udp
 
 ### Configuration files
 Copy the following files to the `$INSTALLATION_PATH`/etc folder (ipcm.conf file assumes INSTALLATION_PATH=/usr/local/irati)
