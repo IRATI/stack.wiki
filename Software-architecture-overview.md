@@ -1,5 +1,3 @@
-Page temporarily offline
-
 # Introduction
 
 This page provides an overview of the software architecture and components of IRATI. For a more detailed explanation we direct the reader to [Pouzin Society website, IRATI implementation](https://pouzinsociety.org/implementations/irati). The software architecture of IRATI is shown in Figure 1. 
