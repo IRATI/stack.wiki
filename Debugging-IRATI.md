@@ -9,6 +9,7 @@
     2.3 Creation of an IPC Process
     2.4 Assignment of an IPC Process to a DIF
     2.5 Registration of an IPC Process to an N-1 DIF
+    2.6 Enrollment of an IPC Process to another DIF member (neighbor discovery)
 ````
 
 # 1. Logging system
@@ -333,4 +334,462 @@ You should also see the following messages on the IPC Process Daemon log file (_
 58565(1623235388)#ipcp[4].resource-allocator (INFO): IPC Process registered to N-1 DIF 500
 58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9f3c0) with fqn: '/ipcm/irm/uregs/dif=500' (parent '/ipcm/irm/uregs')
 58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9f3c0) with fqn: '/ipcm/irm/uregs/dif=500', succeeded. Instance id: '33'
+````
+
+## 2.6 Enrollment to a neighbor IPC Process that is a DIF member (neighbor discovery)
+### 2.6.1 Requesting IPC Process
+You should see the following messages in the _ipcm.log_ file:
+````
+57892(1623239643)#librina.core (DBG): Added event of type(0) 0_FLOW_ALLOCATION_REQUESTED and sequence number 2 to events queue
+57892(1623239643)#ipcm (DBG): Got event of type 0_FLOW_ALLOCATION_REQUESTED and sequence number 2
+57892(1623239643)#ipcm.flow-alloc (INFO)[flow_allocation_requested_local]: IPC process tor1.500:1:: requested to allocate flow between tor1.normal.DIF:1:: and normal.DIF:::
+
+57892(1623239643)#librina.core (DBG): Added event of type(24) 24_IPCM_ALLOCATE_FLOW_RESULT and sequence number 13 to events queue
+57892(1623239643)#ipcm (DBG): Got event of type 24_IPCM_ALLOCATE_FLOW_RESULT and sequence number 13
+57892(1623239643)#ipcm.flow-alloc (INFO)[ipcm_allocate_flow_request_result_handler]: Informing IPC process tor1.500:1:: about flow allocation from application tor1.normal.DIF:1:: to application normal.DIF::: in DIF 500::: [success = 1, port-id = 1]
+
+57892(1623239643)#librina.ipc-manager (DBG): ApplicationManager::flowAllocated called
+57892(1623239643)#ipcm.flow-alloc (INFO)[ipcm_allocate_flow_request_result_handler]: Applications tor1.normal.DIF:1:: and normal.DIF::: informed about flow allocation result
+````
+
+You should also see the following messages on the IPC Process Daemon log file (_tor1.normal.DIF-1.log_ in this example):
+````
+57904(1623239643)#librina.core (DBG): Added event of type(1) 1_ALLOCATE_FLOW_REQUEST_RESULT and sequence number 2 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 1_ALLOCATE_FLOW_REQUEST_RESULT and sequence number 2
+57904(1623239643)#rib (DBG): Starting add object operation over RIB(0x564a89728a90), of object(0x564a897367e0) with fqn: '/ipcm/irm/uflows/pid=1' (parent '/ipcm/irm/uflows')
+57904(1623239643)#rib (DBG): Add object operation over RIB(0x564a89728a90), of object(0x564a897367e0) with fqn: '/ipcm/irm/uflows/pid=1', succeeded. Instance id: '35'
+57904(1623239643)#internal-events (INFO): Event N_MINUS_1_FLOW_ALLOCATED has just happened. Notifying event listeners.
+57904(1623239643)#ipcp[5].enrollment-task-ps-default (INFO): initiate_enrollment at -257994281
+57904(1623239643)#ipcp[5].enrollment-task-ps-default (DBG): Created a new Enrollment state machine for remote IPC process: normal.DIF---
+57904(1623239643)#librina.timer (DBG): Timer with ID -1988926960 started
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Sent CDAP message of size 124 through port-id 1: 
+Opcode: 0_M_CONNECT
+Abstract syntax: 115
+Authentication policy: Policy name: PSOC_authentication-none
+Supported versions: 1;
+
+Source AP name: tor1.normal.DIF
+Source AP instance: 1
+Source AE name: Management
+Destination AP name: normal.DIF
+Destination AE name: Management
+Flags: 0
+Invoke id: 1
+Version: 1
+
+57904(1623239643)#cdap (DBG): Waiting timeout 10000 to receive a connection response
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Send message at -257994280
+57904(1623239643)#rib (DBG): Starting add object operation over RIB(0x564a89728a90), of object(0x564a89730bb0) with fqn: '/rmt/n1flows/pid=1' (parent '/rmt/n1flows')
+57904(1623239643)#rib (DBG): Add object operation over RIB(0x564a89728a90), of object(0x564a89730bb0) with fqn: '/rmt/n1flows/pid=1', succeeded. Instance id: '36'
+57904(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 3 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 3
+57904(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Got message of 103 bytes, handling to CDAP Provider
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received message at -257994275
+57904(1623239643)#cdap (DBG): Connection response received
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 1_M_CONNECT_R
+Abstract syntax: 115
+Authentication policy: Policy name: 
+Supported versions: 
+
+Source AP name: tor2.normal.DIF
+Source AP instance: 1
+Source AE name: Management
+Destination AP name: tor1.normal.DIF
+Destination AP instance: 1
+Destination AE name: Management
+Flags: 0
+Invoke id: 1
+Result: 0
+Version: 1
+
+57904(1623239643)#ipcp[5].enrollment-task (DBG): M_CONNECT_R cdapMessage from portId 1
+57904(1623239643)#librina.ipc-api (DBG): IPCManager.getRegisteredApplications called
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Sent CDAP message of size 105 through port-id 1: 
+Opcode: 14_M_START
+Flags: 0
+Invoke id: 1
+Object class: Enrollment
+Object name: /difm/enr
+Scope: 0
+
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Send message at -257994275
+57904(1623239643)#ipcp[5].enrollment-task-ps-default (DBG): Sent a M_START Message to portid: 1
+57904(1623239643)#rib (INFO): Bound port_id: 1 CDAP connection to RIB version 1 (AE Management)
+57904(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 4 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 4
+57904(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Got message of 70 bytes, handling to CDAP Provider
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received message at -257994275
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 15_M_START_r
+Flags: 0
+Invoke id: 1
+Object class: Enrollment
+Object name: /difm/enr
+Result: 0
+
+57904(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Got message of 123 bytes, handling to CDAP Provider
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received message at -257994275
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 4_M_CREATE
+Flags: 0
+Object class: Neighbors
+Object name: /difm/enr/neighs
+Scope: 0
+
+57904(1623239643)#librina.ipc-api (DBG): IPCManager.getRegisteredApplications called
+57904(1623239643)#librina.ipc-api (DBG): IPCManager.getRegisteredApplications called
+57904(1623239643)#librina.ipc-api (DBG): IPCManager.getRegisteredApplications called
+57904(1623239643)#rib (DBG): Starting add object operation over RIB(0x564a89728a90), of object(0x564a89739dd0) with fqn: '/difm/enr/neighs/pn=tor2.normal.DIF' (parent '/difm/enr/neighs')
+57904(1623239643)#rib (DBG): Add object operation over RIB(0x564a89728a90), of object(0x564a89739dd0) with fqn: '/difm/enr/neighs/pn=tor2.normal.DIF', succeeded. Instance id: '37'
+57904(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Got message of 115 bytes, handling to CDAP Provider
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received message at -257994273
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 16_M_STOP
+Flags: 0
+Invoke id: 1
+Object class: Enrollment
+Object name: /difm/enr
+Scope: 0
+
+57904(1623239643)#ipcp[5].enrollment-task-ps-default (DBG): Allowed to start early: 0 
+ Token: 1804289383
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Sent CDAP message of size 51 through port-id 1: 
+Opcode: 17_M_STOP_R
+Flags: 0
+Invoke id: 1
+Result: 0
+
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Send message at -257994272
+57904(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 5 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 5
+57904(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Got message of 77 bytes, handling to CDAP Provider
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received message at -257994272
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 14_M_START
+Flags: 0
+Invoke id: 1
+Object class: OperationalStatus
+Object name: /difm/ops
+Scope: 0
+
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Sent CDAP message of size 127 through port-id 1: 
+Opcode: 15_M_START_r
+Flags: 0
+Invoke id: 1
+Object class: OperationalStatus
+Object name: /difm/ops
+Result: 0
+
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Send message at -257994272
+57904(1623239643)#ipcp[5].enrollment-task-ps-default (DBG): No DFT entries to be sent
+57904(1623239643)#internal-events (INFO): Event NEIGHBOR_ADDED has just happened. Notifying event listeners.
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Adding new FSO to neighbor
+57904(1623239643)#rib (DBG): Starting add object operation over RIB(0x564a89728a90), of object(0x564a8973a490) with fqn: '/ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF' (parent '/ra/fsos')
+57904(1623239643)#rib (DBG): Add object operation over RIB(0x564a89728a90), of object(0x564a8973a490) with fqn: '/ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF', succeeded. Instance id: '38'
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Sent CDAP message of size 127 through port-id 1: 
+Opcode: 12_M_WRITE
+Flags: 0
+Object class: FlowStateObjects
+Object name: /ra/fsos
+Scope: 0
+
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Send message at -257994270
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Processing flow state object: /ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Computed new Next Hop and PDU Forwarding Tables
+57904(1623239643)#ipcp[5].resource-allocator-ps-default (DBG): Got 0 entries in the routing table
+57904(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 6 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 6
+57904(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 7 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 7
+57904(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Got message of 127 bytes, handling to CDAP Provider
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received message at -257994268
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 12_M_WRITE
+Flags: 0
+Object class: FlowStateObjects
+Object name: /ra/fsos
+Scope: 0
+
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Update objects from DB launched
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): New object added
+57904(1623239643)#rib (DBG): Starting add object operation over RIB(0x564a89728a90), of object(0x564a8973a7e0) with fqn: '/ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF' (parent '/ra/fsos')
+57904(1623239643)#rib (DBG): Add object operation over RIB(0x564a89728a90), of object(0x564a8973a7e0) with fqn: '/ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF', succeeded. Instance id: '39'
+57904(1623239643)#ipcp (DBG): Propagation: Check modified object /ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF with age 0 and status 1
+57904(1623239643)#ipcp (DBG): Propagation: Check modified object /ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF with age 0 and status 1
+57904(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 9 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 9
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Sent CDAP message of size 175 through port-id 1: 
+Opcode: 12_M_WRITE
+Flags: 0
+Object class: FlowStateObjects
+Object name: /ra/fsos
+Scope: 0
+
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Send message at -257994135
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Processing flow state object: /ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Processing flow state object: /ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Added entry to routing table: destination tor2.normal.DIF, next-hop tor2.normal.DIF
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Computed new Next Hop and PDU Forwarding Tables
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Dest. addresses: 4; ; QoS-id: 0; Next hops: 4; ; 
+57904(1623239643)#ipcp[5].resource-allocator-ps-default (DBG): Got 1 entries in the routing table
+57904(1623239643)#ipcp[5].resource-allocator-ps-default (DBG): Processing entry for destination 4 and qos-id 0
+57904(1623239643)#ipcp[5].resource-allocator-ps-default (DBG): NHOP tor2.normal.DIF qos-id 0 --> N-1 port-id: 1
+57904(1623239643)#rib (DBG): Starting add object operation over RIB(0x564a89728a90), of object(0x7f0de4002510) with fqn: '/ra/nhopt/key=tor2.normal.DIF-0-1-tor2.normal.DIF' (parent '/ra/nhopt')
+57904(1623239643)#rib (DBG): Add object operation over RIB(0x564a89728a90), of object(0x7f0de4002510) with fqn: '/ra/nhopt/key=tor2.normal.DIF-0-1-tor2.normal.DIF', succeeded. Instance id: '40'
+57904(1623239643)#rib (DBG): Starting add object operation over RIB(0x564a89728a90), of object(0x7f0de4002bb0) with fqn: '/ra/pduft/key=4-0-1' (parent '/ra/pduft')
+57904(1623239643)#rib (DBG): Add object operation over RIB(0x564a89728a90), of object(0x7f0de4002bb0) with fqn: '/ra/pduft/key=4-0-1', succeeded. Instance id: '41'
+57904(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+57904(1623239643)#ipcp[5].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Got message of 175 bytes, handling to CDAP Provider
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received message at -257994112
+57904(1623239643)#ipcp[5].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 12_M_WRITE
+Flags: 0
+Object class: FlowStateObjects
+Object name: /ra/fsos
+Scope: 0
+
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Update objects from DB launched
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Found the object in the DB. Object: /ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF
+57904(1623239643)#ipcp[5].routing-ps-link-state (DBG): Found the object in the DB. Object: /ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF
+````
+
+### 2.6.2 Requested IPC Process
+You should see the following messages in the _ipcm.log_ file:
+````
+58553(1623239643)#librina.core (DBG): Added event of type(0) 0_FLOW_ALLOCATION_REQUESTED and sequence number 0 to events queue
+58553(1623239643)#ipcm (DBG): Got event of type 0_FLOW_ALLOCATION_REQUESTED and sequence number 0
+58553(1623239643)#ipcm.flow-alloc (INFO)[flow_allocation_requested_remote]: Arrived request for flow allocation between tor2.normal.DIF:1:: and tor1.normal.DIF:1::
+
+58553(1623239643)#librina.core (DBG): Added event of type(2) 2_ALLOCATE_FLOW_RESPONSE and sequence number 11 to events queue
+58553(1623239643)#ipcm (DBG): Got event of type 2_ALLOCATE_FLOW_RESPONSE and sequence number 11
+58553(1623239643)#ipcm.flow-alloc (INFO)[allocate_flow_response_event_handler]: : Informing IPC process tor2.500:1:: about flow allocation from application tor2.normal.DIF:1:: to application tor1.normal.DIF:1:: in DIF 500::: [success = 1, port-id = 1] 
+````
+
+You should also see the following messages on the IPC Process Daemon log file (_tor2.normal.DIF-1.log_ in this example):
+````
+58565(1623239643)#librina.core (DBG): Added event of type(0) 0_FLOW_ALLOCATION_REQUESTED and sequence number 11 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 0_FLOW_ALLOCATION_REQUESTED and sequence number 11
+58565(1623239643)#librina.irm (INFO): Accepted new flow from Application tor1.normal.DIF-1
+58565(1623239643)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda4a20) with fqn: '/ipcm/irm/uflows/pid=1' (parent '/ipcm/irm/uflows')
+58565(1623239643)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda4a20) with fqn: '/ipcm/irm/uflows/pid=1', succeeded. Instance id: '34'
+58565(1623239643)#internal-events (INFO): Event N_MINUS_1_FLOW_ALLOCATED has just happened. Notifying event listeners.
+58565(1623239643)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda4dc0) with fqn: '/rmt/n1flows/pid=1' (parent '/rmt/n1flows')
+58565(1623239643)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda4dc0) with fqn: '/rmt/n1flows/pid=1', succeeded. Instance id: '35'
+58565(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Got message of 124 bytes, handling to CDAP Provider
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received message at -257994276
+58565(1623239643)#librina.timer (DBG): Timer with ID -841329808 started
+58565(1623239643)#cdap (DBG): Created a new CDAP session for port 1
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 0_M_CONNECT
+Abstract syntax: 115
+Authentication policy: Policy name: PSOC_authentication-none
+Supported versions: 1;
+
+Source AP name: tor1.normal.DIF
+Source AP instance: 1
+Source AE name: Management
+Destination AP name: normal.DIF
+Destination AE name: Management
+Flags: 0
+Invoke id: 1
+Version: 1
+
+58565(1623239643)#ipcp[4].enrollment-task (DBG): M_CONNECT CDAP message from port-id 1
+58565(1623239643)#ipcp[4].enrollment-task-ps-default (DBG): Created a new Enrollment state machine for remote IPC process: tor1.normal.DIF-1-Management-
+58565(1623239643)#ipcp[4].enrollment-task-ps-default (DBG): Authenticating IPC process tor1.normal.DIF-1 ...
+58565(1623239643)#ipcp[4].enrollment-task-ps-default (DBG): Authentication successful, deciding if new member can join the DIF...
+58565(1623239643)#ipcp[4].enrollment-task-ps-default (DBG): START ENROLLMENT -257994276 ms
+58565(1623239643)#ipcp[4].security-manager-ps-default (DBG): Allowing IPC Process tor1.normal.DIF to join the DIF
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Sent CDAP message of size 103 through port-id 1: 
+Opcode: 1_M_CONNECT_R
+Abstract syntax: 115
+Authentication policy: Policy name: 
+Supported versions: 
+
+Source AP name: tor2.normal.DIF
+Source AP instance: 1
+Source AE name: Management
+Destination AP name: tor1.normal.DIF
+Destination AP instance: 1
+Destination AE name: Management
+Flags: 0
+Invoke id: 1
+Result: 0
+Version: 1
+
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Send message at -257994276
+58565(1623239643)#ipcp[4].enrollment-task-ps-default (DBG): M_CONNECT_R sent to portID 1. Waiting for start enrollment request message
+58565(1623239643)#rib (INFO): Bound port_id: 1 CDAP connection to RIB version 1 (AE Management)
+58565(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 2 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 2
+58565(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Got message of 105 bytes, handling to CDAP Provider
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received message at -257994275
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 14_M_START
+Flags: 0
+Invoke id: 1
+Object class: Enrollment
+Object name: /difm/enr
+Scope: 0
+
+58565(1623239643)#ipcp[4].enrollment-task-ps-default (DBG): Remote IPC Process address: 16
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Sent CDAP message of size 70 through port-id 1: 
+Opcode: 15_M_START_r
+Flags: 0
+Invoke id: 1
+Object class: Enrollment
+Object name: /difm/enr
+Result: 0
+
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Send message at -257994275
+58565(1623239643)#ipcp[4].enrollment-task-ps-default (DBG): No DFT entries to be sent
+58565(1623239643)#librina.ipc-api (DBG): IPCManager.getRegisteredApplications called
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Sent CDAP message of size 123 through port-id 1: 
+Opcode: 4_M_CREATE
+Flags: 0
+Object class: Neighbors
+Object name: /difm/enr/neighs
+Scope: 0
+
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Send message at -257994275
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Sent CDAP message of size 115 through port-id 1: 
+Opcode: 16_M_STOP
+Flags: 0
+Invoke id: 1
+Object class: Enrollment
+Object name: /difm/enr
+Scope: 0
+
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Send message at -257994275
+58565(1623239643)#ipcp[4].enrollment-task-ps-default (DBG): Waiting for stop enrollment response message
+58565(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 3 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 3
+58565(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 4 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 4
+58565(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 5 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 5
+58565(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Got message of 51 bytes, handling to CDAP Provider
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received message at -257994272
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 17_M_STOP_R
+Flags: 0
+Invoke id: 1
+Result: 0
+
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Sent CDAP message of size 77 through port-id 1: 
+Opcode: 14_M_START
+Flags: 0
+Invoke id: 1
+Object class: OperationalStatus
+Object name: /difm/ops
+Scope: 0
+
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Send message at -257994272
+58565(1623239643)#ipcp[4].enrollment-task-ps-default (DBG): Waiting for start response message
+58565(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 6 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 6
+58565(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Got message of 127 bytes, handling to CDAP Provider
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received message at -257994272
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 15_M_START_r
+Flags: 0
+Invoke id: 1
+Object class: OperationalStatus
+Object name: /difm/ops
+Result: 0
+
+58565(1623239643)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda64d0) with fqn: '/difm/enr/neighs/pn=tor1.normal.DIF' (parent '/difm/enr/neighs')
+58565(1623239643)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda64d0) with fqn: '/difm/enr/neighs/pn=tor1.normal.DIF', succeeded. Instance id: '36'
+58565(1623239643)#internal-events (INFO): Event NEIGHBOR_ADDED has just happened. Notifying event listeners.
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Adding new FSO to neighbor
+58565(1623239643)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda7560) with fqn: '/ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF' (parent '/ra/fsos')
+58565(1623239643)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda7560) with fqn: '/ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF', succeeded. Instance id: '37'
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Sent CDAP message of size 127 through port-id 1: 
+Opcode: 12_M_WRITE
+Flags: 0
+Object class: FlowStateObjects
+Object name: /ra/fsos
+Scope: 0
+
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Send message at -257994268
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Processing flow state object: /ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Computed new Next Hop and PDU Forwarding Tables
+58565(1623239643)#ipcp[4].resource-allocator-ps-default (DBG): Got 0 entries in the routing table
+58565(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Got message of 127 bytes, handling to CDAP Provider
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received message at -257994268
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 12_M_WRITE
+Flags: 0
+Object class: FlowStateObjects
+Object name: /ra/fsos
+Scope: 0
+
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Update objects from DB launched
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): New object added
+58565(1623239643)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda7970) with fqn: '/ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF' (parent '/ra/fsos')
+58565(1623239643)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda7970) with fqn: '/ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF', succeeded. Instance id: '38'
+58565(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 7 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 7
+58565(1623239643)#librina.core (DBG): Added event of type(48) 48_READ_MGMT_SDU_NOTIF and sequence number 0 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 48_READ_MGMT_SDU_NOTIF and sequence number 0
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Got message of 175 bytes, handling to CDAP Provider
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received message at -257994135
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Received CDAP message from N-1 port 1 
+Opcode: 12_M_WRITE
+Flags: 0
+Object class: FlowStateObjects
+Object name: /ra/fsos
+Scope: 0
+
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Update objects from DB launched
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Found the object in the DB. Object: /ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Found the object in the DB. Object: /ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Processing flow state object: /ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Processing flow state object: /ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Added entry to routing table: destination tor1.normal.DIF, next-hop tor1.normal.DIF
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Computed new Next Hop and PDU Forwarding Tables
+58565(1623239643)#ipcp[4].routing-ps-link-state (DBG): Dest. addresses: 16; ; QoS-id: 0; Next hops: 16; ; 
+58565(1623239643)#ipcp[4].resource-allocator-ps-default (DBG): Got 1 entries in the routing table
+58565(1623239643)#ipcp[4].resource-allocator-ps-default (DBG): Processing entry for destination 16 and qos-id 0
+58565(1623239643)#ipcp[4].resource-allocator-ps-default (DBG): NHOP tor1.normal.DIF qos-id 0 --> N-1 port-id: 1
+58565(1623239643)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x7fc968001e60) with fqn: '/ra/nhopt/key=tor1.normal.DIF-0-1-tor1.normal.DIF' (parent '/ra/nhopt')
+58565(1623239643)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x7fc968001e60) with fqn: '/ra/nhopt/key=tor1.normal.DIF-0-1-tor1.normal.DIF', succeeded. Instance id: '39'
+58565(1623239643)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x7fc968002500) with fqn: '/ra/pduft/key=16-0-1' (parent '/ra/pduft')
+58565(1623239643)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x7fc968002500) with fqn: '/ra/pduft/key=16-0-1', succeeded. Instance id: '40'
+58565(1623239643)#ipcp (DBG): Propagation: Check modified object /ra/fsos/key=tor1.normal.DIF-tor2.normal.DIF with age 0 and status 1
+58565(1623239643)#ipcp (DBG): Propagation: Check modified object /ra/fsos/key=tor2.normal.DIF-tor1.normal.DIF with age 0 and status 1
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Sent CDAP message of size 175 through port-id 1: 
+Opcode: 12_M_WRITE
+Flags: 0
+Object class: FlowStateObjects
+Object name: /ra/fsos
+Scope: 0
+
+58565(1623239643)#ipcp[4].rib-daemon (DBG): Send message at -257994112
+58565(1623239643)#librina.core (DBG): Added event of type(47) 47_WRITE_MGMT_SDU_RESPONSE and sequence number 10 to events queue
+58565(1623239643)#ipcp[4].ipc-process (DBG): Got event of type 47_WRITE_MGMT_SDU_RESPONSE and sequence number 10
 ````
