@@ -10,6 +10,8 @@
     2.4 Assignment of an IPC Process to a DIF
     2.5 Registration of an IPC Process to an N-1 DIF
     2.6 Enrollment of an IPC Process to another DIF member (neighbor discovery)
+        2.6.1 Requesting IPC Process
+        2.6.2 Requested IPC Process
 ````
 
 # 1. Logging system
