@@ -12,4 +12,4 @@ The log files of user space daemons are located at the path specified in the mai
     "pluginsPaths" : ["//lib/rinad/ipcp"]
   },
 ````
-For each IPC Process Daemon there will be a log file called _<process name>-<process instance>.log_ (for example _test1.IRATI.DIF-1.log_). The IPC Manager Daemon logs are stored in the log file called _ipcm.log_.
+For each IPC Process Daemon there will be a log file called _(process name)-(process instance).log_ (for example _test1.IRATI.DIF-1.log_). The IPC Manager Daemon logs are stored in the log file called _ipcm.log_.
