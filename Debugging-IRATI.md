@@ -7,6 +7,8 @@
     2.1 Loading the Kernel modules
     2.2 IPCM Daemon startup
     2.3 Creation of an IPC Process
+    2.4 Assignment of an IPC Process to a DIF
+    2.5 Registration of an IPC Process to an N-1 DIF
 ````
 
 # 1. Logging system
@@ -233,4 +235,102 @@ You should also see the following messages on the IPC Process Daemon log file (_
 58565(1623235388)#librina.application (INFO): Pluggable component 'enrollment-task/default' [default] published
 58565(1623235388)#librina.application (INFO): Pluggable component 'routing/link-state' [default] published
 58565(1623235388)#librina.application (INFO): Pluggable component 'routing/static' [default] published
+````
+
+And the following messages in the system log (_/var/log/syslog_):
+````
+Jun  9 10:43:08 tor2 kernel: [ 4353.059207] rina-cidm(INFO): Instance initialized successfully (2047 cep-ids)
+Jun  9 10:43:08 tor2 kernel: [ 4353.117629] rina-rmt(INFO): RMT PS to be selected: default
+Jun  9 10:43:08 tor2 kernel: [ 4353.117638] rina-rmt-ps-default(WARN): No PS param q_max, setting default
+Jun  9 10:43:08 tor2 kernel: [ 4353.117639] rina-rmt(INFO): PFF PS to be selected: default
+Jun  9 10:43:08 tor2 kernel: [ 4353.117640] rina-ps-factory(INFO): Policy-set 'default' already selected 
+````
+
+## 2.4 Assignment of an IPC Process to a DIF
+You should see the following messages in the _ipcm.log_ file:
+````
+58553(1623235388)#ipcm (INFO)[assign_to_dif]: Requested DIF assignment of IPC process tor2.normal.DIF:1:: to DIF normal.DIF:::
+
+58553(1623235388)#librina.core (DBG): Added event of type(13) 13_ASSIGN_TO_DIF_RESPONSE and sequence number 5 to events queue
+58553(1623235388)#ipcm (DBG): Got event of type 13_ASSIGN_TO_DIF_RESPONSE and sequence number 5
+58553(1623235388)#ipcm.ipcp (INFO)[assign_to_dif_response_event_handler]: DIF assignment operation completed for IPC process tor2.normal.DIF:1:: [success=1]
+````
+
+You should also see the following messages on the IPC Process Daemon log file (_tor2.normal.DIF-1.log_ in this example):
+````
+58565(1623235388)#librina.core (DBG): Added event of type(12) 12_ASSIGN_TO_DIF_REQUEST and sequence number 5 to events queue
+58565(1623235388)#ipcp[4].ipc-process (DBG): Got event of type 12_ASSIGN_TO_DIF_REQUEST and sequence number 5
+58565(1623235388)#librina.core (DBG): Added event of type(13) 13_ASSIGN_TO_DIF_RESPONSE and sequence number 1 to events queue
+58565(1623235388)#ipcp[4].ipc-process (DBG): Got event of type 13_ASSIGN_TO_DIF_RESPONSE and sequence number 1
+58565(1623235388)#ipcp[4].rib-daemon (DBG): Configuration set: 4
+58565(1623235388)#ipcp (INFO): PDUFT Generator policy-set default added to the resource-allocator
+58565(1623235388)#ipcp[4].resource-allocator (DBG): DIF configuration set 4
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda0f80) with fqn: '/ra/qoscubes/id=1' (parent '/ra/qoscubes')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda0f80) with fqn: '/ra/qoscubes/id=1', succeeded. Instance id: '22'
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9d550) with fqn: '/ra/qoscubes/id=2' (parent '/ra/qoscubes')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9d550) with fqn: '/ra/qoscubes/id=2', succeeded. Instance id: '23'
+58565(1623235388)#librina.application (INFO): Policy-set link-state selected for component routing
+58565(1623235388)#internal-events (INFO): EventListener subscribed to event N_MINUS_1_FLOW_DEALLOCATED
+58565(1623235388)#internal-events (INFO): EventListener subscribed to event N_MINUS_1_FLOW_ALLOCATED
+58565(1623235388)#internal-events (INFO): EventListener subscribed to event NEIGHBOR_ADDED
+58565(1623235388)#internal-events (INFO): EventListener subscribed to event CONNECTIVITY_TO_NEIGHBOR_LOST
+58565(1623235388)#internal-events (INFO): EventListener subscribed to event ADDRESS_CHANGE
+58565(1623235388)#internal-events (INFO): EventListener subscribed to event NEIGHBOR_ADDRESS_CHANGE
+58565(1623235388)#librina.timer (DBG): Timer with ID -841361408 started
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9fb00) with fqn: '/ra/fsos' (parent '/ra')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9fb00) with fqn: '/ra/fsos', succeeded. Instance id: '24'
+58565(1623235388)#ipcp[4].routing-ps-link-state (DBG): Using Dijkstra as routing algorithm
+58565(1623235388)#librina.application (INFO): Policy-set default selected for component namespace-manager
+58565(1623235388)#ipcp (DBG): IPCPSecurityManager: No Auth policy Set specified, use AUTH-NONE
+58565(1623235388)#librina.application (INFO): Policy-set default selected for component security-manager
+58565(1623235388)#librina.security-manager (INFO): Authentication policy-set PSOC_authentication-none added to the security-manager
+58565(1623235388)#librina.application (INFO): Policy-set default selected for component flow-allocator
+58565(1623235388)#librina.timer (DBG): Timer with ID -841356368 started
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9ed40) with fqn: '/difm/enr' (parent '/difm')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9ed40) with fqn: '/difm/enr', succeeded. Instance id: '25'
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9fcc0) with fqn: '/difm/enr/neighs' (parent '/difm/enr')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9fcc0) with fqn: '/difm/enr/neighs', succeeded. Instance id: '26'
+58565(1623235388)#rib (DBG): Added create callback (specific) for class 'Neighbor' and path '/difm/enr/neighs'
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda0030) with fqn: '/difm/ops' (parent '/difm')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda0030) with fqn: '/difm/ops', succeeded. Instance id: '27'
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9de00) with fqn: '/difm/nam' (parent '/difm')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9de00) with fqn: '/difm/nam', succeeded. Instance id: '28'
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda2250) with fqn: '/difm/nam/addr' (parent '/difm/nam')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda2250) with fqn: '/difm/nam/addr', succeeded. Instance id: '29'
+58565(1623235388)#librina.application (INFO): Policy-set default selected for component enrollment-task
+58565(1623235388)#ipcp[4].enrollment-task (INFO): Could not parse use_reliable_n_flow, using default value: 0
+58565(1623235388)#ipcp[4].enrollment-task (INFO): Could not parse peer_discovery_period_ms, using default value: 0
+58565(1623235388)#ipcp[4].enrollment-task (INFO): Could not parse max_peer_discovery_attempts, using default value: 2147483647
+58565(1623235388)#librina.timer (DBG): Timer with ID -841341344 started
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd8db10) with fqn: '/difm/enr/wd' (parent '/difm/enr')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd8db10) with fqn: '/difm/enr/wd', succeeded. Instance id: '30'
+58565(1623235388)#librina.core (DBG): Added event of type(18) 18_DIF_REGISTRATION_NOTIFICATION and sequence number 0 to events queue
+58565(1623235388)#ipcp[4].ipc-process (DBG): Got event of type 18_DIF_REGISTRATION_NOTIFICATION and sequence number 0
+58565(1623235388)#ipcp[4].resource-allocator (INFO): IPC Process registered to N-1 DIF 200
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda0590) with fqn: '/ipcm/irm/uregs/dif=200' (parent '/ipcm/irm/uregs')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda0590) with fqn: '/ipcm/irm/uregs/dif=200', succeeded. Instance id: '31'
+58565(1623235388)#librina.core (DBG): Added event of type(18) 18_DIF_REGISTRATION_NOTIFICATION and sequence number 0 to events queue
+58565(1623235388)#ipcp[4].ipc-process (DBG): Got event of type 18_DIF_REGISTRATION_NOTIFICATION and sequence number 0
+58565(1623235388)#ipcp[4].resource-allocator (INFO): IPC Process registered to N-1 DIF 210
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda09f0) with fqn: '/ipcm/irm/uregs/dif=210' (parent '/ipcm/irm/uregs')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdda09f0) with fqn: '/ipcm/irm/uregs/dif=210', succeeded. Instance id: '32'
+````
+
+## 2.5 Register IPC Process to N-1 DIF
+You should see the following messages in the _ipcm.log_ file:
+````
+58553(1623235388)#ipcm (INFO)[register_at_dif]: Requested DIF registration of IPC process tor2.normal.DIF:1:: at DIF 500::: through IPC process tor2.500:1::
+
+58553(1623235388)#librina.core (DBG): Added event of type(22) 22_IPCM_REGISTER_APP_RESPONSE and sequence number 8 to events queue
+58553(1623235388)#ipcm (DBG): Got event of type 22_IPCM_REGISTER_APP_RESPONSE and sequence number 8
+58553(1623235388)#ipcm.ipcp (INFO)[ipcm_register_response_ipcp]: IPC process tor2.normal.DIF:1:: informed about its registration to N-1 DIF 500:::
+````
+
+You should also see the following messages on the IPC Process Daemon log file (_tor2.normal.DIF-1.log_ in this example):
+````
+58565(1623235388)#librina.core (DBG): Added event of type(18) 18_DIF_REGISTRATION_NOTIFICATION and sequence number 0 to events queue
+58565(1623235388)#ipcp[4].ipc-process (DBG): Got event of type 18_DIF_REGISTRATION_NOTIFICATION and sequence number 0
+58565(1623235388)#ipcp[4].resource-allocator (INFO): IPC Process registered to N-1 DIF 500
+58565(1623235388)#rib (DBG): Starting add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9f3c0) with fqn: '/ipcm/irm/uregs/dif=500' (parent '/ipcm/irm/uregs')
+58565(1623235388)#rib (DBG): Add object operation over RIB(0x5613cdd95a90), of object(0x5613cdd9f3c0) with fqn: '/ipcm/irm/uregs/dif=500', succeeded. Instance id: '33'
 ````
