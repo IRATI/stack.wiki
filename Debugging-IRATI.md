@@ -36,7 +36,16 @@ The default logging level is "INFO", but this level can be changed via the "-l" 
 ipcm -c /etc/ipcm.conf -l DEBUG
 ````
 ## 1.2 Kernel components
-The kernel components log their output to the system log (accessible in _/var/log/messages_ or _/var/log/syslog_).
+The kernel components log their output to the system log (accessible in _/var/log/messages_ or _/var/log/syslog_). 
+
+The default log level of the kernel components is *INFO*. If you want to change the log level to *DEBUG*, do the following:
+1. Stop the IPC Manager daemon (if it is running on background, run kill -s SIGINT <IPC Manager pid>)
+2. Execute the *unload_irati_modules* script (this will unload the IRATI kernel modules)
+3. Edit the *load_irati_modules* script, and change the *irati_verbosity* value from *7* to *8*
+4. Execute the *load_irati_modules* script
+5. Run the IPC Manager daemon again
+
+To change the log level back to *INFO*, just do the same again and switch the value of *irati_verbosity* from *8* to *7*
 
 # 2. Specific situations
 ## 2.1 Loading the kernel modules
